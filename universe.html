@@ -13,7 +13,7 @@
     if (entry.has('from') || (entry.has('scene') && entry.get('scene') !== 'hero') || +entry.get('at') > 0 || (restoring && history.state?.universeScene && history.state.universeScene !== 'hero')) {
       document.documentElement.classList.add('scene-entry')
     } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // The entrance waits behind a short loader until the sky is ready (see releaseEntrance).
+      // The entrance is rehearsed unseen behind the loader, which stays up at least 2 s (see releaseEntrance).
       document.documentElement.classList.add('first-flight', 'entrance-hold')
       requestAnimationFrame(() => { window.entranceFirstFrame = performance.now() })
       setTimeout(() => window.releaseEntrance ? window.releaseEntrance() : document.documentElement.classList.remove('entrance-hold'), 4000)
@@ -143,15 +143,18 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes first-flight-ui { from { opacity: 0; } to { opacity: 1; } }
-  /* Entrance hold: paused until the sky is ready. Loader: transform/opacity only, so it stays
-     smooth while the page works behind it. */
+  /* Entrance hold: paused until the sky is ready, then played once at near-zero opacity behind the
+     loader, so the browser builds the GPU programs for its filters before the reveal. Loader:
+     transform/opacity only; its entrance mirrors its exit so the exit is ready too. */
   html.entrance-hold .camera, html.entrance-hold .sky-art, html.entrance-hold .title .object, html.entrance-hold .title .name,
   html.entrance-hold .title .rolechip, html.entrance-hold .title h1, html.entrance-hold .title .cue,
   html.entrance-hold nav, html.entrance-hold .starmap { animation-play-state: paused; }
+  html.entrance-hold .camera, html.entrance-hold nav, html.entrance-hold .starmap { opacity: .004 !important; }
   .loader { display: none; }
   html.first-flight .loader { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; animation: ld-in .15s ease-out both; }
   .ld-bg { position: absolute; inset: 0; transition: opacity .9s ease; }
-  .ld { position: relative; width: 96px; height: 96px; transition: opacity .4s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+  .ld { position: relative; width: 96px; height: 96px; transition: opacity .4s ease, transform .6s cubic-bezier(.16,1,.3,1);
+    animation: ld-pop .4s ease-out backwards; }
   html.first-flight:not(.entrance-hold) .ld { opacity: 0; transform: scale(1.15); }
   html.first-flight:not(.entrance-hold) .ld-bg { opacity: 0; }
   .ld-ring { position: absolute; inset: 14px; border-radius: 50%; border: 1.5px solid rgba(223,232,255,.3);
@@ -176,6 +179,7 @@
   @keyframes ld-nudge { 0%, 50%, 100% { transform: none; } 64% { transform: translateX(-3px); } 76% { transform: none; } }
   @keyframes ld-squash { 0%, 62%, 100% { transform: none; } 68% { transform: scale(.9, .94); } 80% { transform: none; } }
   @keyframes ld-in { from { opacity: 0; } }
+  @keyframes ld-pop { from { opacity: 0; transform: scale(1.15); } }
   @keyframes ld-spin { to { transform: rotate(1turn); } }
   .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 2;
     background: radial-gradient(90% 80% at 50% 45%, transparent 55%, rgba(3,8,24,.55)), linear-gradient(180deg, rgba(3,8,24,.4), transparent 22%); }
@@ -1078,7 +1082,7 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
   import { NOW, PLANETS, MAJOR, STOPS } from './site/js/universe-data.js'
   import { createUniverseShaders } from './site/js/universe-shaders.js?v=2'
   import { createSkyCulling } from './site/js/universe-sky-culling.js?v=1'
-  import { createSceneSnap } from './site/js/universe-scroll.js?v=5'
+  import { createSceneSnap } from './site/js/universe-scroll.js?v=6'
   import { createSceneMotion } from './site/js/universe-motion.js?v=3'
   import { createPlanetSurfaces } from './site/js/universe-planets.js?v=1'
   performance.mark('universe:boot')
@@ -2120,7 +2124,7 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
         firstFlightLines.style.opacity = '0'
       })
     }
-    if (arriving && arrivalProgress === 1) endFirstFlight()
+    if (arriving && arrivalProgress === 1 && !root.classList.contains('entrance-hold')) endFirstFlight()
     const travel = reduce ? 0 : u * 1.3
     warps.forEach((w, i) => { const f = (travel + i / warps.length) % 1
       writeStyle(w, 'transform', `translate3d(${cx * -60}px, ${cy * -40}px, 0) scale(${0.6 + f * f * 3.4})`); writeStyle(w, 'opacity', String(Math.sin(Math.PI * f) * 0.9)) })
@@ -2592,10 +2596,14 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
   performance.mark('universe:ready')
   performance.measure('universe:setup', 'universe:boot', 'universe:ready')
 
-  // First visit: release the entrance once the sky has drawn and the hero images are in (2 s
-  // after the first frame at most), resuming just before its reveal so a quick load keeps its timing.
+  // First visit: once the entrance has played unseen behind the loader and the loader has shown for
+  // 2 s, restart the entrance, resuming just before its reveal.
   window.releaseEntrance = () => {
     if (!root.classList.contains('entrance-hold')) return
+    const replay = document.querySelectorAll('.camera, .sky-art, .title .object, .title .name, .title .rolechip, .title h1, .title .cue, nav, .starmap')
+    replay.forEach(el => { el.style.animation = 'none' })
+    void root.offsetWidth
+    replay.forEach(el => el.style.removeProperty('animation'))
     for (const a of document.getAnimations()) {
       if (!/^(first-flight-|hero-)/.test(a.animationName)) continue
       if ((a.currentTime ?? 0) < 600) a.currentTime = 600
@@ -2610,13 +2618,22 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
     navigator.gpu?.requestAdapter().then(adapter => { gpuUsable = !!adapter }).catch(() => { gpuUsable = false })
     const skyReady = () => !gpuUsable || root.classList.contains('theme-toon') ||
       (auroraEl.classList.contains('effect-ready') && farEl.classList.contains('effect-ready'))
-    let readyAt = null
+    // Once the sky is drawing, play the entrance once, unseen, so the browser builds the GPU
+    // programs for every frame of it now rather than during the reveal.
+    let readyAt = null, rehearsedAt = null
     const waitForSky = () => {
       const now = performance.now(), since = now - (window.entranceFirstFrame ?? 0)
       readyAt = skyReady() && heroImagesReady ? readyAt ?? now : null
-      // Give the sky's first GPU frames a moment to settle before the scene appears.
-      // The loader stays fully visible for at least half a second (it fades in over 0.15 s).
-      if ((readyAt !== null && now - readyAt >= 150 && since >= 650) || since >= 2000) window.releaseEntrance()
+      if (rehearsedAt === null && ((readyAt !== null && now - readyAt >= 150) || since >= 2000)) {
+        rehearsedAt = now
+        for (const a of document.getAnimations()) {
+          if (!/^(first-flight-|hero-)/.test(a.animationName)) continue
+          if ((a.currentTime ?? 0) < 600) a.currentTime = 600
+          a.play()
+        }
+      }
+      // The loader stays up for at least 2 s, and until the rehearsal has played through.
+      if (rehearsedAt !== null && now - rehearsedAt >= 1500 && since >= 2000) window.releaseEntrance()
       else setTimeout(waitForSky, 50)
     }
     waitForSky()
