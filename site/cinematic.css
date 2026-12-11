@@ -12,7 +12,7 @@ img { max-width: 100%; }
 /* ---------- Nav ---------- */
 nav.top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px 48px; transition: background .4s, backdrop-filter .4s; }
 /* Solid, not blurred: a backdrop blur repaints every frame while the page scrolls. */
-nav.top.solid { background: rgba(0,0,0,.86); }
+nav.top.solid { background: linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.45) 60%, transparent); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Inter Tight", sans-serif; letter-spacing: .01em; white-space: nowrap; }
 .brand svg { height: 22px; width: auto; }
 .links { display: flex; gap: 30px; font-size: 18px; }
