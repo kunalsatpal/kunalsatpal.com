@@ -1,0 +1,37 @@
+{
+  "key": "nba",
+  "title": "Designing for holistic care",
+  "blocks": [
+    { "t": "h", "text": "My role" },
+    { "t": "p", "html": "CareHub is the workspace Hinge Health’s physical therapists and coaches use every day. I led its member-first redesign: <b>the member’s whole situation in one view</b>, then AI that helps clinicians understand it." },
+    { "t": "roles", "items": [
+      ["Lead IC", "Owned the redesign, end to end."],
+      ["Prompts", "Shaped what the AI summary shows, and when."],
+      ["Data", "Turned workflow and evaluation data into priorities."]
+    ] },
+
+    { "t": "h", "text": "The problem" },
+    { "t": "p", "html": "CareHub showed one workflow at a time, even when a member had several in progress. Clinicians searched across tabs to piece together the full picture." },
+    { "t": "stats", "items": [
+      ["2.8", "workflows open per member, on average"],
+      ["88%", "click rate on the Interactions tab"],
+      ["90–110", "members a clinician handles each day"]
+    ] },
+    { "t": "message", "time": "10:50 am", "who": "Amelia writes in", "text": "The neck pain is this constant dull ache that never really goes away, and it makes it hard to concentrate on anything." },
+
+    { "t": "h", "text": "The solution" },
+    { "t": "p", "html": "Meanwhile, her physical therapist opens her record. We brought her whole situation into one view, and rewrote the AI summary so it leads with what she needs, <b>with every point sourced.</b>" },
+    { "t": "compare", "labels": ["Before", "After"], "a": "./site/cases/media/nba/old-summary.jpg", "b": "./site/cases/media/nba/new-summary.jpg",
+      "notes": ["Age, job and hometown come first. Her pain is on line four.", "Her need is the first line, and every point is sourced."] },
+    { "t": "img", "src": "./site/cases/media/nba/final-view.jpg", "width": 2000, "height": 993, "size": "large", "cap": "The final member view, with Amelia’s message beside it." },
+
+    { "t": "h", "text": "Impact" },
+    { "t": "stats", "items": [
+      ["~6%", "less member-profile time", "Shipped · 5:40 → 5:20 per profile"],
+      ["220 hrs", "saved every day", "Across all 600 providers"],
+      ["$400k", "monthly savings", "Notional estimate"],
+      ["~4%", "less message-crafting time", "New AI context, in evaluation"]
+    ] },
+    { "t": "nda", "title": "The rest is under NDA", "text": "How we tested the AI’s accuracy, the ideas we dropped, and the recommendations still in design. Happy to walk you through it on a call." }
+  ]
+}

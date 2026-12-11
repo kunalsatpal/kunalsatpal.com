@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Kunal Satpal</title>
+<meta name="description" content="Kunal Satpal, Staff Product Designer at Hinge Health, based in Bangalore. The path so far, and life outside work." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./vendor/lenis.css" />
+<link rel="stylesheet" href="./site/cinematic.css" />
+<style>
+  /* ---------- Opening: Kunal, standing in the studio light ---------- */
+  .open { position: relative; height: min(100vh, 1000px); min-height: 700px; overflow: hidden; }
+  .open .inner { position: relative; z-index: 3; height: 100%; max-width: 1240px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; }
+  .open .copy { will-change: transform, opacity; }
+  .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(10,6,40,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .open h1 { margin-top: 22px; font: 700 clamp(46px, 6vw, 96px)/1 "Inter Tight", sans-serif; letter-spacing: -0.04em; text-shadow: 0 2px 40px rgba(20,10,80,.35); }
+  .open .sum { margin-top: 22px; max-width: 30ch; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.45; color: rgba(255,255,255,.82); }
+  .open .row { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .portrait { position: relative; align-self: end; justify-self: center; height: 88%; will-change: transform; }
+  .portrait img { display: block; height: 100%; width: auto; max-width: none;
+    filter: drop-shadow(-14px 0 30px rgba(53,240,168,.22)) drop-shadow(18px -6px 40px rgba(110,90,255,.55)) contrast(1.04); }
+  /* The bottom of the frame falls away to black. */
+  .open .floor { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(transparent, #000); pointer-events: none; }
+
+  /* ---------- Body ---------- */
+  section { max-width: 920px; margin: 0 auto; padding: 150px 32px 0; text-align: center; }
+  section.wide { max-width: 1240px; }
+  .lead { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.5; letter-spacing: -0.005em; text-wrap: pretty; }
+  .lead b { font-weight: 500; color: var(--mint); }
+
+  /* The path, set like end credits: role on the left of the axis, the studio on the right. */
+  .credits { margin-top: 20px; }
+  .credit { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 18px 0; align-items: baseline; }
+  .credit .role { text-align: right; color: var(--muted); font-size: 17px; line-height: 1.4; }
+  .credit .who { text-align: left; }
+  .credit .who b { display: block; font: 700 clamp(24px, 2.4vw, 32px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
+  .credit .who span { display: block; margin-top: 6px; color: var(--faint); font-size: 15px; }
+  .credit.now .who b { color: var(--mint); }
+  .also { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .also span { font-size: 15px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+  /* ---------- Scenes: each part of life gets its own light ---------- */
+  .scene { position: relative; margin-top: 28px; border-radius: 32px; overflow: hidden; text-align: left; isolation: isolate; }
+  .scene .light::before { transform: translate3d(0, var(--drift, 0px), 0) scale(1.1); }
+  .scene .in-scene { position: relative; z-index: 3; padding: clamp(36px, 5vw, 64px); }
+  .scene small { color: rgba(255,255,255,.7); font-size: 17px; }
+  .scene h3 { margin-top: 6px; font: 700 clamp(36px, 4.6vw, 68px)/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; }
+  .scene p { margin-top: 16px; max-width: 46ch; color: rgba(255,255,255,.8); font-size: 18px; }
+  .scene + .scene { margin-top: 28px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+  .gword { position: relative; display: inline-block; color: var(--mint); }
+  .gword::before, .gword::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .gword.glitch::before { opacity: 1; color: #ff2d78; animation: gslice .38s steps(1) both; transform: translate(-3px, 0); }
+  .gword.glitch::after  { opacity: 1; color: #2de9ff; animation: gslice2 .38s steps(1) both; transform: translate(3px, 0); }
+  .gword.glitch { animation: gshake .38s steps(1) both; }
+  @keyframes gslice  { 0% { clip-path: inset(10% 0 60% 0) } 25% { clip-path: inset(50% 0 20% 0) } 50% { clip-path: inset(0 0 75% 0) } 75% { clip-path: inset(70% 0 5% 0) } 100% { clip-path: inset(100% 0 0 0) } }
+  @keyframes gslice2 { 0% { clip-path: inset(60% 0 10% 0) } 25% { clip-path: inset(5% 0 70% 0) } 50% { clip-path: inset(40% 0 35% 0) } 75% { clip-path: inset(15% 0 60% 0) } 100% { clip-path: inset(100% 0 0 0) } }
+  @keyframes gshake { 0% { transform: translate(0) } 20% { transform: translate(-4px, 1px) skewX(-8deg) } 40% { transform: translate(3px, -1px) } 60% { transform: translate(-2px, 0) skewX(6deg) } 80% { transform: translate(2px, 1px) } 100% { transform: none } }
+  .lift .in-scene { padding-block: clamp(70px, 9vw, 120px); text-align: center; }
+  .lift h3 { font-size: clamp(48px, 7vw, 110px); }
+  .lift p { margin-left: auto; margin-right: auto; }
+
+  /* Film strips that slide past as you scroll. */
+  .strip { position: relative; z-index: 3; display: flex; gap: 14px; padding: 0 0 clamp(36px, 5vw, 56px); will-change: transform; }
+  .strip img { flex: none; border-radius: 6px; box-shadow: 0 18px 30px -12px rgba(0,0,0,.6); }
+  .books .strip img { height: clamp(150px, 16vw, 230px); width: auto; aspect-ratio: 300 / 454; object-fit: cover; }
+  .posters .strip img { height: clamp(260px, 30vw, 420px); width: auto; aspect-ratio: 1 / 3; object-fit: cover; }
+
+  .games .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .games figure { margin: 0; }
+  .games figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 50px -24px rgba(0,0,0,.7); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+  .games figure:hover img { transform: translateY(-6px) rotate(-1deg); }
+  .games figcaption { margin-top: 12px; font-size: 15px; color: rgba(255,255,255,.7); }
+  .games figcaption b { display: block; color: #fff; font: 600 19px/1.2 "Inter Tight", sans-serif; }
+  .psn { display: inline-block; margin-top: 22px; font: 500 15px/1 "JetBrains Mono", ui-monospace, monospace; padding: 10px 14px; border-radius: 12px; background: rgba(0,0,0,.35); }
+
+  .people .photos { position: relative; z-index: 3; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 14px; padding: 0 clamp(36px, 5vw, 64px) clamp(36px, 5vw, 64px); }
+  .people .photos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+  .people .photos img:first-child { grid-row: span 2; aspect-ratio: auto; }
+
+  .hello { padding-bottom: 20px; }
+  .email { display: inline-block; margin-top: 30px; font: 700 clamp(30px, 4.4vw, 64px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; border-bottom: 2px solid var(--mint); padding-bottom: 6px; word-break: break-word; }
+  .email:hover { color: var(--mint); }
+  .hello .row { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .open { height: auto; min-height: 0; }
+    .open .inner { grid-template-columns: 1fr; padding: 120px 20px 0; gap: 10px; text-align: center; }
+    .open .sum { margin-left: auto; margin-right: auto; } .open .row { justify-content: center; }
+    .portrait { height: 52vh; max-height: 440px; }
+    section { padding: 110px 20px 0; }
+    .credit { grid-template-columns: 1fr; gap: 4px; text-align: center; padding: 16px 0; }
+    .credit .role, .credit .who { text-align: center; }
+    .scene { border-radius: 22px; }
+    .split, .games .cards { grid-template-columns: 1fr; }
+    .games .cards { grid-template-columns: 1fr 1fr; }
+    .people .photos { grid-template-columns: 1fr 1fr; }
+    .people .photos img:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gword::before, .gword::after { display: none; } .strip { overflow-x: auto; padding-left: 32px; } }
+</style>
+</head>
+<body class="opening">
+<nav class="top">
+  <a class="brand" href="./cinematic.html">
+    <svg viewBox="0 0 33 31" aria-hidden="true"><rect y="1.09" width="7.68" height="28.36" rx="1.4" fill="currentColor"/><path fill="currentColor" d="M31.24.92c.77 0 1.4.63 1.4 1.4v25.52c0 .77-.63 1.4-1.4 1.4h-6.1c-.27 0-.52-.11-.7-.31L12.18 15.08 24.44 1.22c.18-.19.43-.3.7-.3z"/></svg>
+    KUNAL SATPAL
+  </a>
+  <div class="links"><a class="on" href="./cinematic-about.html">About</a><a href="./cinematic.html#work">Work</a><a class="wide-only" href="./cinematic.html#writing">Writing</a><a class="wide-only" href="https://kunalsatpal.com/kunalsatpal_resume.pdf" target="_blank" rel="noopener">Resume</a><a href="mailto:kunalsatpal1@gmail.com">Contact</a></div>
+</nav>
+
+<header class="open p-violet" id="open">
+  <div class="light" id="light"></div>
+  <div class="streaks"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="inner">
+    <div class="copy" id="copy">
+      <span class="kicker">Staff Product Designer · Bangalore</span>
+      <h1>Hi, I’m Kunal.</h1>
+      <p class="sum">I love solving problems, so much that I made a career out of it.</p>
+      <div class="row"><a class="btn solid" href="https://kunalsatpal.com/kunalsatpal_resume.pdf" target="_blank" rel="noopener">Resume ↗</a><a class="btn" href="mailto:kunalsatpal1@gmail.com">Say hello</a></div>
+    </div>
+    <div class="portrait" id="portrait"><img src="./site/img/about/me.png" width="393" height="553" alt="Kunal Satpal" fetchpriority="high" /></div>
+  </div>
+  <div class="floor"></div>
+</header>
+
+<section>
+  <span class="label">Now<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <p class="lead">Staff Product Designer at <b>Hinge Health</b>. I oversee CareHub, the tool therapists and coaches use to give the best care to 25 million members.</p>
+</section>
+
+<section>
+  <span class="label">The path<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <div class="credits">
+    <div class="credit now"><div class="role">Senior → Staff Product Designer</div><div class="who"><b>Hinge Health</b><span>2023 – now · CareHub</span></div></div>
+    <div class="credit"><div class="role">Senior Product Designer</div><div class="who"><b>Gojek</b><span>2022 – 2023 · GoFood growth and promos</span></div></div>
+    <div class="credit"><div class="role">Product Designer 2 → Senior</div><div class="who"><b>Cult.fit</b><span>2020 – 2022 · Marketplace, Wellness, design system</span></div></div>
+    <div class="credit"><div class="role">Contract Product Designer</div><div class="who"><b>West Agile Labs</b><span>2018 – 2019 · Remote</span></div></div>
+    <div class="credit"><div class="role">Product Design Intern</div><div class="who"><b>Cure.fit</b><span>2018 and 2019 · Referrals, Fitclub V2</span></div></div>
+    <div class="credit"><div class="role">Founding Product Designer</div><div class="who"><b>Pibit</b><span>2017 · 22 clients, 10,000+ users</span></div></div>
+    <div class="credit"><div class="role">Head of Design</div><div class="who"><b>IMG, IIT Roorkee</b><span>2017 – 2020 · Led 12+ designers</span></div></div>
+    <div class="credit"><div class="role">B.Tech, Chemical Engineering</div><div class="who"><b>IIT Roorkee</b><span>2016 – 2020</span></div></div>
+  </div>
+  <div class="also"><span>Three tech talks and a panel at Hinge Health</span><span>Rise Design workshops, 2020 – 21</span><span>Site of the Day, 2018</span></div>
+</section>
+
+<section class="wide" id="life">
+  <span class="label">Life is more than work<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+
+  <div class="scene lift p-violet">
+    <div class="light"></div><div class="streaks"></div><div class="grain"></div>
+    <div class="in-scene">
+      <small>I lift every day</small>
+      <h3>And I go <span class="gword" id="super" data-text="Super">Super</span></h3>
+      <p>Workouts are part of my routine. They keep me physically fit, and sane while getting products shipped.</p>
+    </div>
+  </div>
+
+  <div class="scene books p-warm">
+    <div class="light"></div><div class="grain"></div>
+    <div class="in-scene"><small>Weekends are always</small><h3>Spent with a book</h3>
+      <p>Mostly non-fiction. Every now and then fiction, when my mind needs to unwind.</p></div>
+    <div class="strip" id="books"></div>
+  </div>
+
+  <div class="scene games p-sky">
+    <div class="light"></div><div class="grain"></div>
+    <div class="in-scene split">
+      <div><small>When I need a break</small><h3>I pick up a controller</h3>
+        <p>To slay gods or kick goals.</p>
+        <span class="psn">Play with me · @bionic-depth80</span></div>
+      <div class="cards">
+        <figure><img src="./site/img/gow.png" alt="God of War" loading="lazy" /><figcaption>All-time favourite<b>God of War series</b></figcaption></figure>
+        <figure><img src="./site/img/fifa.png" alt="FIFA" loading="lazy" /><figcaption>Most hours<b>FIFA</b></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene posters p-amber">
+    <div class="light"></div><div class="grain"></div>
+    <div class="in-scene"><small>A designer who</small><h3>Loves anime</h3>
+      <p>I’ve watched Naruto more times than I can count. Now I make minimal posters of it.</p></div>
+    <div class="strip" id="posters"></div>
+  </div>
+
+  <div class="scene people p-mint">
+    <div class="light"></div><div class="grain"></div>
+    <div class="in-scene"><small>Family, friends, teammates</small><h3>People matter the most</h3>
+      <p>The people around me have always shaped me. I love hearing their stories and being inspired by them.</p></div>
+    <div class="photos">
+      <img src="./site/img/about/people.jpg" alt="Friends from IIT Roorkee" loading="lazy" />
+      <img src="./site/img/team_gofood.jpg" alt="GoFood team" loading="lazy" />
+      <img src="./site/img/team_cult.jpg" alt="Cult.fit team" loading="lazy" />
+      <img src="./site/img/about/lunch.jpg" alt="Lunch with friends" loading="lazy" />
+      <img src="./site/img/about/family.jpg" alt="Family" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="hello">
+  <span class="label">Say hello<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <p class="lead">Available for freelance projects, remote work, or just talking design.</p>
+  <a class="email" href="mailto:kunalsatpal1@gmail.com">kunalsatpal1@gmail.com</a>
+  <div class="row"><a class="btn" href="./cinematic.html#work">See the work</a><a class="btn" href="https://kunalsatpal.com/kunalsatpal_resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+</section>
+
+<footer class="foot"><span>© 2026 Kunal Satpal</span><span><a href="mailto:kunalsatpal1@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/kunalsatpal1/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://dribbble.com/kunalsatpal1" target="_blank" rel="noopener">Dribbble</a> · <a href="https://medium.com/@kunalsatpal1" target="_blank" rel="noopener">Medium</a></span></footer>
+
+<script type="module">
+  import { boot, reduce } from './site/js/cinematic.js'
+  const $ = id => document.getElementById(id)
+
+  const BOOKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27]
+  $('books').innerHTML = BOOKS.map(n => `<img src="./site/img/book_${n}.jpg" alt="" loading="lazy" />`).join('')
+  $('posters').innerHTML = Array.from({ length: 22 }, (_, i) => `<img src="./site/img/naruto_${String(i + 1).padStart(2, '0')}.png" alt="" loading="lazy" />`).join('')
+
+  // "Super" glitches each time the scene comes into view, and on hover.
+  const sup = $('super')
+  const glitch = () => { if (reduce) return; sup.classList.remove('glitch'); void sup.offsetWidth; sup.classList.add('glitch') }
+  sup.addEventListener('pointerenter', glitch)
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setTimeout(glitch, 500)), { threshold: .6 }).observe(sup)
+
+  // Strips slide past as the scene crosses the screen; the light in each scene drifts with it.
+  const strips = [...document.querySelectorAll('.strip')], scenes = [...document.querySelectorAll('.scene')]
+  const light = $('light'), copy = $('copy'), portrait = $('portrait'), open = $('open')
+  function onScroll(y) {
+    if (reduce) return
+    const h = open.offsetHeight, p = Math.min(1, y / h)
+    light.style.setProperty('--drift', `${y * 0.3}px`)
+    copy.style.transform = `translate3d(0, ${-y * 0.18}px, 0)`; copy.style.opacity = 1 - p * 1.4
+    portrait.style.transform = `translate3d(0, ${y * 0.12}px, 0) scale(${1 - p * 0.05})`
+    const H = innerHeight
+    for (const s of strips) {
+      const r = s.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue
+      const t = (H - r.top) / (H + r.height)  // 0 → 1 while the scene crosses the screen
+      const max = Math.max(0, s.scrollWidth - s.parentElement.offsetWidth + 64)
+      s.style.transform = `translate3d(${32 - t * max}px, 0, 0)`
+    }
+    for (const sc of scenes) {
+      const r = sc.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) continue
+      sc.querySelector('.light').style.setProperty('--drift', `${(r.top - H / 2) * -0.12}px`)
+    }
+  }
+  boot({ onScroll, revealSelector: 'section > .label, section > .lead, .credit, .also, .scene, .hello > *' })
+  onScroll(scrollY)
+</script>
+</body>
+</html>
