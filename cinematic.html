@@ -20,13 +20,7 @@
       radial-gradient(60% 70% at 15% 90%, rgba(150,60,200,.75), transparent 70%),
       radial-gradient(55% 60% at 90% 15%, rgba(40,70,255,.8), transparent 70%),
       linear-gradient(160deg, #0d1270 0%, #3a1fa8 45%, #5a2aa8 70%, #1a0f5c 100%); }
-  /* Light streaks, like a softbox through blinds, raking across the object. */
-  .streaks { position: absolute; inset: 0; opacity: .22; mix-blend-mode: screen; filter: blur(18px);
-    background: repeating-linear-gradient(118deg, transparent 0 46px, rgba(255,255,255,.9) 46px 64px, transparent 64px 120px);
-    mask-image: radial-gradient(38% 50% at 54% 34%, #000, transparent 75%); -webkit-mask-image: radial-gradient(38% 50% at 54% 34%, #000, transparent 75%); }
-  .grain { position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .vignette { position: absolute; inset: 0; background: radial-gradient(75% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
+  /* Streaks, grain and vignette come from site/cinematic.css. */
 
   .object { position: relative; width: clamp(110px, 11vw, 160px); aspect-ratio: 1; margin: 0 auto 10px; }
   .object canvas, .object .fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -47,7 +41,7 @@
 
 
   .title { position: relative; z-index: 2; text-align: center; padding: 0 6vw; will-change: transform, opacity; }
-  .year { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; margin-bottom: 22px; padding: 6px 14px; border-radius: 999px; background: rgba(10,6,40,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .year { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; margin-bottom: 22px; padding: 6px 14px; border-radius: 999px; background: rgba(10,6,40,.55); }
   h1 { font: 700 clamp(42px, 5.15vw, 84px)/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; text-shadow: 0 2px 40px rgba(20,10,80,.35); }
   .circled { position: relative; display: inline-block; }
   .circled svg { position: absolute; left: -9%; top: -14%; width: 118%; height: 132%; overflow: visible; pointer-events: none; }
@@ -124,6 +118,19 @@
   .email:hover { color: var(--mint); }
   .hello-row { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
+  /* ---------- Speaking ---------- */
+  .talk { position: relative; margin-top: 10px; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9; background: #0e0e10; }
+  .talk img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .talk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.75)); pointer-events: none; }
+  .talk figcaption { position: absolute; z-index: 2; left: 28px; bottom: 22px; color: rgba(255,255,255,.8); font-size: 15px; }
+  .talk.missing { display: none; }
+  .speak-h { margin-top: 44px; font: 700 clamp(30px, 3.4vw, 48px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.03em; }
+  .speak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; text-align: left; max-width: 920px; margin-left: auto; margin-right: auto; }
+  .speak div { border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; }
+  .speak b { display: block; font: 700 48px/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; }
+  .speak span { display: block; margin-top: 10px; color: var(--muted); font-size: 16px; }
+  @media (max-width: 820px) { .speak { grid-template-columns: 1fr; gap: 16px; } .talk { border-radius: 20px; aspect-ratio: 4 / 3; } }
+
   @media (max-width: 820px) {
     section { padding: 110px 20px 0; }
     .results, .pair, .logos { grid-template-columns: 1fr 1fr; } .results > div:last-child { grid-column: span 2; }
@@ -137,47 +144,24 @@
   }
 
 
-  /* ---------- Many hats: glitching role + tiles that glitch between faces ---------- */
+  /* ---------- Many hats: one tile per hat, each says what it is ---------- */
   .iam { font: 700 clamp(40px, 5.6vw, 84px)/1.05 "Inter Tight", sans-serif; letter-spacing: -0.035em; margin-top: 4px; }
-  .gword { position: relative; display: inline-block; color: var(--mint); }
-  .gword::before, .gword::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-  .gword.glitch::before { opacity: 1; color: #ff2d78; animation: gslice .38s steps(1) both; transform: translate(-3px, 0); }
-  .gword.glitch::after  { opacity: 1; color: #2de9ff; animation: gslice2 .38s steps(1) both; transform: translate(3px, 0); }
-  .gword.glitch { animation: gshake .38s steps(1) both; }
-  @keyframes gslice  { 0% { clip-path: inset(10% 0 60% 0) } 25% { clip-path: inset(50% 0 20% 0) } 50% { clip-path: inset(0 0 75% 0) } 75% { clip-path: inset(70% 0 5% 0) } 100% { clip-path: inset(100% 0 0 0) } }
-  @keyframes gslice2 { 0% { clip-path: inset(60% 0 10% 0) } 25% { clip-path: inset(5% 0 70% 0) } 50% { clip-path: inset(40% 0 35% 0) } 75% { clip-path: inset(15% 0 60% 0) } 100% { clip-path: inset(100% 0 0 0) } }
-  @keyframes gshake { 0% { transform: translate(0) } 20% { transform: translate(-4px, 1px) skewX(-8deg) } 40% { transform: translate(3px, -1px) } 60% { transform: translate(-2px, 0) skewX(6deg) } 80% { transform: translate(2px, 1px) } 100% { transform: none } }
-  .hint { margin-top: 14px; color: var(--faint); font-size: 16px; }
-
+  .role { color: var(--mint); transition: opacity .25s; }
+  .role.out { opacity: 0; }
   .hats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; text-align: left; }
-  .hat { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #0e0e10; border: 1px solid rgba(255,255,255,.08); cursor: default; transition: border-color .4s, box-shadow .4s; }
-  .hat.current { border-color: rgba(53,240,168,.7); box-shadow: 0 0 0 1px rgba(53,240,168,.35), 0 20px 60px -20px rgba(53,240,168,.35); }
-  .face { position: absolute; inset: 0; display: grid; place-items: center; padding: 22px 22px 54px; transition: none; }
-  .face b { position: absolute; left: 20px; bottom: 16px; font: 600 17px/1.2 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
-  .face img { max-width: 100%; max-height: 100%; border-radius: 12px; object-fit: cover; }
-  .face.b { opacity: 0; } .hat.flipped .face.a { opacity: 0; } .hat.flipped .face.b { opacity: 1; }
-  .hat.glitch { animation: hatglitch .36s steps(1) both; }
-  @keyframes hatglitch {
-    0% { filter: none; transform: none; }
-    15% { filter: drop-shadow(5px 0 rgba(255,45,120,.9)) drop-shadow(-5px 0 rgba(45,233,255,.9)); transform: translateX(-4px) skewX(-3deg); clip-path: inset(8% 0 52% 0 round 22px); }
-    35% { filter: hue-rotate(90deg) saturate(2); transform: translateX(5px); clip-path: inset(40% 0 18% 0 round 22px); }
-    55% { filter: drop-shadow(-6px 0 rgba(255,45,120,.9)) drop-shadow(6px 0 rgba(45,233,255,.9)) contrast(1.5); transform: translateX(-2px) skewX(4deg); clip-path: inset(0 0 66% 0 round 22px); }
-    75% { filter: invert(.12) drop-shadow(3px 0 rgba(53,240,168,.9)); transform: translateX(3px); clip-path: inset(62% 0 4% 0 round 22px); }
-    100% { filter: none; transform: none; clip-path: inset(0 round 22px); }
-  }
-  .face pre { font: 400 14.5px/1.6 "JetBrains Mono", ui-monospace, monospace; color: rgba(255,255,255,.85); white-space: pre; margin: 0; }
-  .code { background: linear-gradient(160deg, #11151c, #0b0d11); } .k { color: #8ab4ff; } .s { color: #35f0a8; }
-  .term { background: #07090a; } .term pre { color: #cfe; } .dim { color: rgba(255,255,255,.4); } .ok { color: #35f0a8; }
-  .stat { align-content: center; justify-items: start; padding-left: 28px; background: radial-gradient(120% 120% at 100% 0%, #1b1440, #0e0e10 60%); }
-  .stat .n { font: 700 84px/1 "Inter Tight", sans-serif; letter-spacing: -0.04em; color: var(--mint); }
-  .stat span:not(.n) { margin-top: 8px; color: var(--muted); font-size: 16px; max-width: 26ch; }
-  .chart svg { width: 78%; overflow: visible; }
-  .tokens { align-content: center; gap: 18px; background: #0e0e10; }
-  .tokens .sw { display: flex; gap: 10px; } .tokens i { width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); }
-  .tokens code { font: 400 13px/1 "JetBrains Mono", monospace; color: var(--muted); }
-  .poster { grid-auto-flow: column; gap: 10px; background: #0b0b0c; }
-  .poster img { height: 100%; width: auto; max-height: 220px; border-radius: 6px; }
-  @media (max-width: 820px) { .hats { grid-template-columns: 1fr 1fr; } }
+  .hat { border-radius: 22px; overflow: hidden; background: #0e0e10; border: 1px solid rgba(255,255,255,.08); transition: border-color .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
+  .hat:hover { border-color: rgba(53,240,168,.6); transform: translateY(-4px); }
+  .hat .vis { aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; background: #141417; }
+  .hat .vis img { width: 100%; height: 100%; object-fit: cover; }
+  .hat .cap { padding: 18px 20px 20px; }
+  .hat .cap b { display: block; font: 600 19px/1.2 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
+  .hat .cap span { display: block; margin-top: 6px; color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+  .hat pre { font: 400 14px/1.6 "JetBrains Mono", ui-monospace, monospace; color: #cfe; margin: 0; }
+  .hat .term { background: #07090a; } .dim { color: rgba(255,255,255,.4); } .ok { color: #35f0a8; }
+  .hat .num { background: radial-gradient(120% 120% at 100% 0%, #1b1440, #0e0e10 60%); font: 700 clamp(64px, 7vw, 96px)/1 "Inter Tight", sans-serif; letter-spacing: -0.04em; color: var(--mint); }
+  .hat .posters { display: flex; gap: 10px; justify-content: center; align-items: center; background: #0b0b0c; }
+  .hat .posters img { width: 17%; height: auto; aspect-ratio: 1 / 3; object-fit: cover; border-radius: 6px; }
+  @media (max-width: 820px) { .hats { grid-template-columns: 1fr 1fr; gap: 12px; } .hat .cap { padding: 14px; } .hat .cap span { font-size: 14px; } .hat pre { font-size: 11px; } }
 
   @media (prefers-reduced-motion: reduce) { .gword::before, .gword::after { display: none; } .reveal { opacity: 1; transform: none; } .circled path { animation: none; stroke-dashoffset: 0; } }
 </style>
@@ -221,39 +205,22 @@
 
 <section class="wide hats-sec" id="hats">
   <span class="label">Many hats<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
-  <h2 class="iam">I'm a <span class="gword" id="gword" data-text="product designer">product designer</span>.</h2>
-  <p class="hint">Hover a tile to switch hats.</p>
-  <div class="hats" id="hats-grid">
-    <div class="hat" data-role="product designer">
-      <div class="face a"><img src="./site/img/proof_carehub.png" alt="" /><b>Product designer</b></div>
-      <div class="face b code"><pre><span class="k">&lt;MemberRecord</span>
-  status=<span class="s">"needs-attention"</span>
-  nextAction=<span class="s">"ai-suggested"</span>
-<span class="k">/&gt;</span></pre><b>…whose designs ship as code</b></div>
-    </div>
-    <div class="hat" data-role="prototyper who codes">
-      <div class="face a term"><pre><span class="dim">~/portfolio</span> $ npm run dev
+  <h2 class="iam">I'm a <span class="role" id="role">product designer</span>.</h2>
+  <div class="hats">
+    <div class="hat" data-role="product designer"><div class="vis"><img src="./site/img/proof_carehub.png" alt="" loading="lazy" /></div>
+      <div class="cap"><b>Product designer</b><span>I oversee CareHub at Hinge Health.</span></div></div>
+    <div class="hat" data-role="prototyper who codes"><div class="vis term"><pre><span class="dim">~/portfolio</span> $ npm run dev
 <span class="ok">✓</span> ready on :8765
-<span class="ok">✓</span> chrome shader compiled
-<span class="dim">_</span></pre><b>Prototyper who codes</b></div>
-      <div class="face b"><img src="./site/img/fitclub.png" alt="" /><b>Built it, then tested it</b></div>
-    </div>
-    <div class="hat" data-role="data nerd">
-      <div class="face a stat"><span class="n">20+</span><span>experiments in a year</span><b>Data nerd</b></div>
-      <div class="face b chart"><svg viewBox="0 0 200 110" aria-hidden="true"><g fill="rgba(255,255,255,.18)"><rect x="12" y="62" width="30" height="40" rx="4"/><rect x="58" y="52" width="30" height="50" rx="4"/><rect x="104" y="40" width="30" height="62" rx="4"/></g><rect x="150" y="6" width="30" height="96" rx="4" fill="#35f0a8"/><text x="165" y="0" fill="#35f0a8" font-size="14" text-anchor="middle" font-family="Inter Tight" font-weight="700" dy="-2">2.5×</text></svg><b>Page visits, after the redesign</b></div>
-    </div>
-    <div class="hat" data-role="systems builder">
-      <div class="face a"><img src="./site/img/proof_icons.png" alt="" /><b>Systems builder</b></div>
-      <div class="face b tokens"><div class="sw"><i style="background:#35f0a8"></i><i style="background:#8a3cf0"></i><i style="background:#1f8fe8"></i><i style="background:#f4f4f2"></i><i style="background:#111"></i></div><code>--space-4 · --radius-lg · --ink-muted</code><b>Co-built Cult.fit's first design system</b></div>
-    </div>
-    <div class="hat" data-role="poster artist">
-      <div class="face a poster"><img src="./site/img/naruto_02.png" alt="" /><img src="./site/img/naruto_04.png" alt="" /><img src="./site/img/naruto_06.png" alt="" /><b>Poster artist</b></div>
-      <div class="face b poster"><img src="./site/img/naruto_01.png" alt="" /><img src="./site/img/naruto_03.png" alt="" /><img src="./site/img/naruto_05.png" alt="" /><b>Minimal Naruto series</b></div>
-    </div>
-    <div class="hat" data-role="team builder">
-      <div class="face a"><img src="./site/img/team_iit.jpg" alt="" /><b>Team builder</b></div>
-      <div class="face b stat"><span class="n">12+</span><span>designers led at IIT Roorkee, for 10,000+ students</span><b>Started early</b></div>
-    </div>
+<span class="ok">✓</span> chrome shader compiled</pre></div>
+      <div class="cap"><b>Prototyper who codes</b><span>I build what I design. This site included.</span></div></div>
+    <div class="hat" data-role="data nerd"><div class="vis num">20+</div>
+      <div class="cap"><b>Data nerd</b><span>20+ experiments in a year on GoFood promos.</span></div></div>
+    <div class="hat" data-role="systems builder"><div class="vis"><img src="./site/img/proof_icons.png" alt="" loading="lazy" /></div>
+      <div class="cap"><b>Systems builder</b><span>Co-built Cult.fit's design system with four designers.</span></div></div>
+    <div class="hat" data-role="poster artist"><div class="vis posters"><img src="./site/img/naruto_02.png" alt="" loading="lazy" /><img src="./site/img/naruto_04.png" alt="" loading="lazy" /><img src="./site/img/naruto_06.png" alt="" loading="lazy" /></div>
+      <div class="cap"><b>Poster artist</b><span>A minimal Naruto poster series.</span></div></div>
+    <div class="hat" data-role="team builder"><div class="vis"><img src="./site/img/team_iit.jpg" alt="" loading="lazy" /></div>
+      <div class="cap"><b>Team builder</b><span>Led 12+ designers at IIT Roorkee, for 10,000+ students.</span></div></div>
   </div>
 </section>
 
@@ -336,6 +303,17 @@
   </ul>
 </section>
 
+<section class="wide" id="speaking">
+  <span class="label">Speaking<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <figure class="talk"><img src="./site/img/speaking/panel.jpg" alt="Kunal speaking on a design panel" loading="lazy" onerror="this.parentElement.classList.add('missing')" /><figcaption>On a design panel</figcaption></figure>
+  <h3 class="speak-h">Making the case for design, out loud.</h3>
+  <div class="speak">
+    <div><b>3</b><span>tech talks at Hinge Health</span></div>
+    <div><b>1</b><span>panel discussion, building design awareness across the org</span></div>
+    <div><b>2020–21</b><span>Rise Design: remote design-thinking workshops</span></div>
+  </div>
+</section>
+
 <section class="wide" id="life">
   <span class="label">Life is more than work<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
   <div class="life">
@@ -378,8 +356,10 @@
     { type: 'Obsidian', props: { ...shape } },
     { type: 'ThinFilm', props: { ...shape } },
   ]
-  const canvases = []
-  let active = 0
+  const canvases = [], shaders = []
+  let active = 0, heroVisible = true
+  // Only the material on screen renders; the rest stay paused, and all pause once the hero scrolls away.
+  const sync = () => shaders.forEach((sh, i) => (heroVisible && !document.hidden && i === active) ? sh.resume?.() : sh.pause?.())
 
   async function mount() {
     if (!isWebGPUSupported()) return
@@ -387,8 +367,8 @@
       const c = document.createElement('canvas')
       obj.appendChild(c)
       try {
-        await createShader(c, { components: [{ type: m.type, id: 'mark', props: m.props }] })
-        canvases.push(c); c.dataset.type = m.type
+        const sh = await createShader(c, { components: [{ type: m.type, id: 'mark', props: m.props }] })
+        canvases.push(c); shaders.push(sh || {}); c.dataset.type = m.type; sync()
         if (canvases.length === 1) { c.classList.add('on'); obj.classList.add('live') }
       } catch (e) { console.warn('[mark] skipped', m.type, e); obj.dataset.failed = (obj.dataset.failed || '') + m.type + ':' + (e && e.message || e) + ' | '; c.remove() }
       if (reduce) break  // reduced motion: chrome only, no cycling
@@ -402,14 +382,16 @@
     setTimeout(() => {
       canvases[active].classList.remove('on')
       active = (active + 1) % canvases.length
-      canvases[active].classList.add('on')
+      canvases[active].classList.add('on'); sync()
     }, 190)
   }
-  function schedule() { setTimeout(() => { if (!document.hidden) glitch(); schedule() }, 2600 + Math.random() * 1800) }
+  function schedule() { setTimeout(() => { if (!document.hidden && heroVisible) glitch(); schedule() }, 2600 + Math.random() * 1800) }
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync() }).observe(document.getElementById('hero'))
+  document.addEventListener('visibilitychange', sync)
 
   const pin = new URLSearchParams(location.search).get('m')
   mount().then(() => {
-    if (pin !== null && canvases[+pin]) { canvases[active].classList.remove('on'); active = +pin; canvases[active].classList.add('on'); return }
+    if (pin !== null && canvases[+pin]) { canvases[active].classList.remove('on'); active = +pin; canvases[active].classList.add('on'); sync(); return }
     if (!reduce) schedule()
   })
   obj.addEventListener('pointerenter', () => !reduce && glitch())
@@ -420,37 +402,20 @@
   function onScroll(y) {
     if (reduce) return
     const h = hero.offsetHeight, p = Math.min(1, y / h)
-    bg.style.transform = `translate3d(0, ${y * 0.35}px, 0) scale(${1 + p * 0.08})`
+    if (y > h) return  // past the hero: nothing to move
+    bg.style.transform = `translate3d(0, ${y * 0.35}px, 0)`
     title.style.transform = `translate3d(0, ${-y * 0.18}px, 0)`
     title.style.opacity = 1 - p * 1.4
   }
 
-  // ---------- Many hats ----------
-  const word = document.getElementById('gword')
-  const hatsEls = [...document.querySelectorAll('.hat')]
-  let hatIdx = 0
-  function glitchEl(el) { el.classList.remove('glitch'); void el.offsetWidth; el.classList.add('glitch') }
-  function flip(hat) {
-    if (reduce) { hat.classList.toggle('flipped'); return }
-    glitchEl(hat); setTimeout(() => hat.classList.toggle('flipped'), 150)  // swap face mid-glitch
-  }
-  function setRole(i) {
-    hatIdx = i
-    const role = hatsEls[i].dataset.role
-    hatsEls.forEach((h, j) => h.classList.toggle('current', j === i))
-    if (!reduce) glitchEl(word)
-    setTimeout(() => { word.textContent = role; word.dataset.text = role }, reduce ? 0 : 140)
-  }
-  hatsEls.forEach((h, i) => h.addEventListener('pointerenter', () => { flip(h); setRole(i) }))
-  setRole(0)
-  // Auto-cycle while the section is on screen: next role glitches in, its tile flips.
-  let hatsVisible = false
-  new IntersectionObserver(([e]) => { hatsVisible = e.isIntersecting }).observe(document.getElementById('hats'))
-  setInterval(() => {
-    if (!hatsVisible || reduce || document.querySelector('.hat:hover')) return
-    const next = (hatIdx + 1) % hatsEls.length
-    setRole(next); flip(hatsEls[next])
-  }, 2400)
+  // ---------- Many hats: hovering a tile names that hat ----------
+  const role = document.getElementById('role')
+  let roleTimer = 0
+  document.querySelectorAll('.hat').forEach(h => h.addEventListener('pointerenter', () => {
+    if (role.textContent === h.dataset.role) return
+    clearTimeout(roleTimer); role.classList.add('out')
+    roleTimer = setTimeout(() => { role.textContent = h.dataset.role; role.classList.remove('out') }, reduce ? 0 : 180)
+  }))
 
   boot({ onScroll, revealSelector: 'section > *, .case, .tile' })
 </script>

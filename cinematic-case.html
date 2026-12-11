@@ -17,7 +17,7 @@
   /* ---------- Opening shot ---------- */
   .open { position: relative; height: 100vh; min-height: 720px; overflow: hidden; }
   .open .copy { position: relative; z-index: 3; max-width: 980px; margin: 0 auto; padding: 150px 32px 0; text-align: center; will-change: transform, opacity; }
-  .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.4); }
   .open h1 { margin-top: 22px; font: 700 clamp(40px, 5.2vw, 82px)/1.04 "Inter Tight", sans-serif; letter-spacing: -0.035em; text-shadow: 0 2px 40px rgba(0,0,0,.35); text-wrap: balance; }
   .open .sum { margin: 20px auto 0; max-width: 620px; color: rgba(255,255,255,.78); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; text-wrap: pretty; }
   /* The product rises from the bottom of the frame and settles as you scroll. */
@@ -25,7 +25,7 @@
   .open .prop img { display: block; }
   .open .prop.phone img { height: min(54vh, 560px); width: auto; margin-bottom: -6vh; filter: drop-shadow(0 50px 60px rgba(0,0,0,.6)) drop-shadow(0 0 90px color-mix(in srgb, var(--key) 35%, transparent)); }
   .open .prop.screen { bottom: -4vh; perspective: 1800px; }
-  .open .prop.screen img { width: min(1040px, 84vw); max-height: 52vh; object-fit: cover; object-position: top; border-radius: 14px; transform-origin: 50% 100%; transform: rotateX(var(--tilt, 18deg));
+  .open .prop.screen img { width: min(1040px, 84vw); max-height: 52vh; object-fit: cover; object-position: top; border-radius: 14px; transform-origin: 50% 100%; transform: rotateX(18deg); will-change: transform;
     box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 60px 120px -30px rgba(0,0,0,.9), 0 0 160px -40px var(--key); background: #fff; }
   .open .floor { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(transparent, #000); }
   body.opening .open .prop { transform: translate(-50%, 8%); opacity: 0; }
@@ -58,7 +58,7 @@
   .frame.reveal { transform: translate(var(--fx, 0), 28px); } .frame.reveal.in { transform: translate(var(--fx, 0), 0); }
   .frame.large, .frame.bleed { --fx: -50%; }
   .frame img, .frame video { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 120px -70px var(--key), 0 30px 60px -40px rgba(0,0,0,.9); }
+    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 50px -30px rgba(0,0,0,.9); }
   .frame img.tall { width: auto; max-width: 100%; max-height: 84vh; margin: 0 auto; }
   .frame video { max-width: 380px; margin: 0 auto; border-radius: 30px; background: #000; }
   .frame figcaption { margin-top: 16px; text-align: center; color: var(--faint); font-size: 15px; }
@@ -232,15 +232,18 @@
 
   // ---------- Motion ----------
   const open = $('open'), light = $('light'), copy = $('copy'), propEl = $('prop'), bar = $('progress')
+  const propImg = propEl.querySelector('.screen img') || (propEl.classList.contains('screen') ? propEl.querySelector('img') : null)
   function onScroll(y) {
     bar.style.width = Math.min(100, y / (document.documentElement.scrollHeight - innerHeight) * 100) + '%'
     if (reduce) return
-    const h = open.offsetHeight, p = Math.min(1, y / h)
-    light.style.setProperty('--drift', `${y * 0.3}px`); light.style.setProperty('--zoom', 1 + p * 0.08)
+    const h = open.offsetHeight
+    if (y > h) return  // past the opening shot: nothing to move
+    const p = y / h
+    light.style.setProperty('--drift', `${y * 0.3}px`)
     copy.style.transform = `translate3d(0, ${-y * 0.2}px, 0)`; copy.style.opacity = 1 - p * 1.6
     // The camera dollies in: the product rises, a tilted screen flattens to face you.
-    propEl.style.transform = `translate(-50%, ${-y * 0.12}px) scale(${1 + p * 0.06})`
-    propEl.style.setProperty('--tilt', `${Math.max(0, 18 - p * 40)}deg`)
+    propEl.style.transform = `translate3d(-50%, ${-y * 0.12}px, 0)`
+    propImg && (propImg.style.transform = `rotateX(${Math.max(0, 18 - p * 40)}deg)`)
   }
   boot({ onScroll, revealSelector: '.chips > div, .story > *, .next > *' })
   onScroll(scrollY)

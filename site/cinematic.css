@@ -11,7 +11,8 @@ img { max-width: 100%; }
 
 /* ---------- Nav ---------- */
 nav.top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px 48px; transition: background .4s, backdrop-filter .4s; }
-nav.top.solid { background: rgba(0,0,0,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* Solid, not blurred: a backdrop blur repaints every frame while the page scrolls. */
+nav.top.solid { background: rgba(0,0,0,.86); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Inter Tight", sans-serif; letter-spacing: .01em; white-space: nowrap; }
 .brand svg { height: 22px; width: auto; }
 .links { display: flex; gap: 30px; font-size: 18px; }
@@ -26,12 +27,13 @@ nav.top.solid { background: rgba(0,0,0,.55); backdrop-filter: blur(14px); -webki
     radial-gradient(42% 56% at 50% 40%, color-mix(in srgb, var(--key, #a078ff) 60%, transparent), transparent 70%),
     radial-gradient(60% 70% at 12% 92%, color-mix(in srgb, var(--fill, #963cc8) 75%, transparent), transparent 70%),
     radial-gradient(55% 60% at 92% 12%, color-mix(in srgb, var(--rim, #2846ff) 80%, transparent), transparent 70%);
-  transform: translate3d(0, var(--drift, 0px), 0) scale(var(--zoom, 1)); }
+  transform: translate3d(0, var(--drift, 0px), 0) scale(var(--zoom, 1)); will-change: transform; }
 .stage .light::before { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-.streaks { position: absolute; inset: 0; opacity: .2; mix-blend-mode: screen; filter: blur(18px); pointer-events: none;
-  background: repeating-linear-gradient(118deg, transparent 0 46px, rgba(255,255,255,.9) 46px 64px, transparent 64px 120px);
+/* Soft light through blinds. Drawn soft in the gradient itself: a blur filter or blend mode here costs every frame. */
+.streaks { position: absolute; inset: 0; opacity: .1; pointer-events: none;
+  background: repeating-linear-gradient(118deg, transparent 0 30px, rgba(255,255,255,.5) 52px, rgba(255,255,255,.5) 58px, transparent 80px 120px);
   -webkit-mask-image: radial-gradient(38% 50% at 54% 34%, #000, transparent 75%); mask-image: radial-gradient(38% 50% at 54% 34%, #000, transparent 75%); }
-.grain { position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay; pointer-events: none;
+.grain { position: absolute; inset: 0; opacity: .06; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(75% 75% at 50% 45%, transparent 55%, rgba(0,0,0,.55)); }
 
