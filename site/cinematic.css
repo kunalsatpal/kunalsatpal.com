@@ -18,7 +18,10 @@ nav.top.solid { background: linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.45) 60%
 .links { display: flex; gap: 30px; font-size: 18px; }
 .links a { position: relative; transition: color .3s; }
 .links a:hover { color: var(--mint); }
-.links a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; }
+.links a.on:not(.cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; }
+.links { align-items: center; }
+.links .cta { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.38); transition: border-color .3s, color .3s, background .3s; }
+.links .cta:hover { border-color: var(--mint); background: var(--mint); color: #000; }
 
 /* ---------- Studio light: the coloured backdrop every hero and thumbnail sits in ---------- */
 .light { position: absolute; inset: 0; overflow: hidden; background: var(--base, #0d1270); }

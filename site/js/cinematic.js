@@ -17,6 +17,17 @@ export function boot({ onScroll, revealSelector = 'section > *', navAt = 0.6 } =
   const watch = root => { if (reduce) return; root.querySelectorAll(revealSelector).forEach(el => { if (!el.classList.contains('in')) { el.classList.add('reveal'); io.observe(el) } }) }
   watch(document)
 
+  // Nav: links to sections on this page follow you as you scroll, so the underline always says where you are.
+  const spy = [...document.querySelectorAll('nav.top .links a[href^="#"]')].map(a => [a, document.querySelector(a.hash)]).filter(([, t]) => t)
+  if (spy.length) {
+    const mark = () => {
+      const mid = innerHeight * .4; let cur = null
+      for (const [a, t] of spy) { const r = t.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = a }
+      spy.forEach(([a]) => a.classList.toggle('on', a === cur))
+    }
+    addEventListener('scroll', mark, { passive: true }); mark()
+  }
+
   let lenis = null
   if (!reduce) {
     lenis = new Lenis({ lerp: 0.075, smoothWheel: true, anchors: { offset: -80 } })
