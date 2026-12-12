@@ -29,8 +29,7 @@
     { "t": "stats", "items": [
       ["~6%", "less member-profile time", "Shipped · 5:40 → 5:20 per profile"],
       ["220 hrs", "saved every day", "Across all 600 providers"],
-      ["$400k", "monthly savings", "Notional estimate"],
-      ["~4%", "less message-crafting time", "New AI context, in evaluation"]
+            ["~4%", "less message-crafting time", "New AI context, in evaluation"]
     ] },
     { "t": "nda", "title": "The rest is under NDA", "text": "How we tested the AI’s accuracy, the ideas we dropped, and the recommendations still in design. Happy to walk you through it on a call." }
   ]

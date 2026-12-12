@@ -163,8 +163,8 @@
   const M = './site/cases/media/'
   const META = {
     nba: { kind: 'case', p: 'p-hinge', kicker: 'Hinge Health · 2023 – now', title: 'Designing for holistic care',
-      sum: 'Redesigning CareHub around the member, saving care teams 220 hours every day.',
-      chips: [['220 hrs', 'saved for care teams, every day'], ['~6%', 'less time per member profile'], ['$400k', 'monthly savings, estimated']],
+      sum: 'Redesigning CareHub around the member, with AI that helps clinicians understand them.',
+      chips: [['220 hrs', 'saved for care teams, every day'], ['~6%', 'less time per member profile']],
       prop: { type: 'screen', src: M + 'nba/final-view.jpg' } },
     promo: { kind: 'case', p: 'p-gojek', kicker: 'Gojek · GoFood · 2022 – 2023', title: 'Solving for promo discovery',
       sum: 'Streamlining the promo journey, leading to 4% incremental conversions and 5× ad revenue.',
@@ -209,7 +209,7 @@
   const add = h => story.insertAdjacentHTML('beforeend', h)
   const words = s => s.split(/\s+/).map((w, i) => `<i style="--i:${i}">${w}</i>`).join(' ')
   for (const b of blocks) {
-    if (b.t === 'h') add(`<h2 id="s${++n}"><span class="no">${String(n).padStart(2, '0')}</span>${b.text}</h2>`)
+    if (b.t === 'h') add(`<h2 id="s${++n}">${b.text}</h2>`)
     else if (b.t === 'h3') add(`<h3>${b.text}</h3>`)
     else if (b.t === 'p') { if (b.html.replace(/<[^>]+>|&nbsp;|\s/g, '')) add(`<p>${b.html}</p>`) }
     else if (b.t === 'list') add(`<${b.ordered ? 'ol' : 'ul'}>${b.items.map(x => `<li>${x}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`)

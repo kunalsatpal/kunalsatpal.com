@@ -3,7 +3,7 @@
 // Pictures share one quiet monochrome look; hover brings back the colour (and the mint).
 
 export const HATS = [
-  { area: 'pd', name: 'Problem solver', proof: 'CareHub saves care teams 220 hrs a day.', vis: { img: './site/img/proof_carehub.png' } },
+  { area: 'pd', name: 'Problem solver', proof: 'Rebuilt CareHub around the whole member.', vis: { img: './site/img/proof_carehub.png' } },
   { area: 'data', name: 'Data nerd', proof: '20+ experiments in a year', vis: { log: true } },
   // The speaker photo may not exist yet: until it does, the tile shows a voice waveform instead.
   { area: 'talk', name: 'Speaker', proof: '3 tech talks and a panel', vis: { img: './site/img/speaking/panel.jpg', optional: true } },
