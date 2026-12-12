@@ -2,8 +2,6 @@
 .lift { --w: 100; --t: 0; --s: 0; }
 .lift .lv { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .lift .words { z-index: 3; }
-/* The Super Saiyan aura: flames and sparks rising off "Super" once it goes gold (a shader, drawn behind the text). */
-.lift .aura { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lift .words { top: 50%; transform: translateY(-50%); padding: 0 24px; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 0; }
 .lift .words > div { display: flex; flex-direction: column; align-items: center; }
 .lift .words .mark { margin-bottom: 26px; }
