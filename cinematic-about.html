@@ -236,7 +236,7 @@
   markSwitch()
   sw.addEventListener('click', e => {
     const k = e.target.closest('button')?.dataset.k; if (!k || k === liftKind) return
-    liftKind = k; liftApi = mountLift($('lv'), k); markSwitch()
+    liftKind = k; liftApi = mountLift($('lv'), k, liftApi); markSwitch()
     history.replaceState(null, '', `?lift=${k}`); onScroll(scrollY)
   })
 

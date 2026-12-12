@@ -78,20 +78,16 @@
 
 /* ---------- Super type: the word is the event ---------- */
 .tsuper { --glow: 0; position: absolute; inset: 0; }
-.tsuper.burst .word, .tsuper.burst .hair { animation: shake .5s ease-out; }
+.tsuper.burst .word, .tsuper.burst .flames { animation: shake .5s ease-out; }
 .tsuper .word { position: absolute; left: 0; right: 0; top: 53%; z-index: 3; text-align: center; font: 800 clamp(130px, 23vw, 340px)/1 "Inter Tight", sans-serif; letter-spacing: -.05em; color: #fff; transition: color .6s, text-shadow .6s; }
 .tsuper .word span { display: inline-block; }
-.tsuper .hair { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; }
-.tsuper .hair path { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.55, 0); }
+.tsuper .flames { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 .tsuper .aura { position: absolute; z-index: 1; left: 50%; top: 58%; width: 88vw; height: 80vh; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255,214,80,.6), rgba(255,170,30,.2) 55%, transparent); opacity: var(--glow); }
 .tsuper .sparks { position: absolute; left: 14%; right: 14%; top: 30%; bottom: 0; z-index: 2; opacity: var(--glow); pointer-events: none; }
 .tsuper .sparks i { position: absolute; left: var(--x); bottom: 0; width: 5px; height: 5px; border-radius: 50%; background: #fff3c0; box-shadow: 0 0 10px 2px rgba(255,210,80,.9);
   animation: rise calc(2.6s / var(--s)) linear var(--d) infinite; }
 @keyframes rise { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-62vh) scale(.3); opacity: 0; } }
-.tsuper .bolts { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; opacity: 0; filter: drop-shadow(0 0 6px #ffe27a); }
-.tsuper.gold .bolts { animation: bolt 1.6s steps(1) infinite; }
-@keyframes bolt { 0%, 100% { opacity: 0; } 8% { opacity: 1; } 14% { opacity: 0; } 52% { opacity: .9; } 56% { opacity: 0; } }
 .tsuper.gold .word { color: #fff1b8; text-shadow: 0 0 30px rgba(255,200,60,.85), 0 0 100px rgba(255,170,30,.55); }
 
 /* ---------- Prototype switcher (temporary, while choosing) ---------- */
@@ -110,4 +106,4 @@
   .tsuper .word { font-size: 28vw; }
   .lift-switch { bottom: 12px; font-size: 13px; } .lift-switch span { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .scouter .sweep, .scouter .reticle, .tsuper .sparks i, .tsuper .bolts { animation: none; } .burst .flash { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scouter .sweep, .scouter .reticle, .tsuper .sparks i { animation: none; } .burst .flash { animation: none; } }

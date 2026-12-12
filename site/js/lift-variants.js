@@ -106,53 +106,100 @@ function scouter(root) {
   }
 }
 
-// ---------- 5 · The word transforms: hair sweeps up from the letters, sparks rise, a flash, then gold ----------
-function typeSuper(root) {
-  const sparks = Array.from({ length: 28 }, (_, i) => `<i style="--x:${(Math.sin(i * 12.9898) * .5 + .5) * 100}%;--d:${(i * .37) % 2.4}s;--s:${.6 + ((i * 7) % 5) / 5}"></i>`).join('')
-  root.innerHTML = `<div class="tsuper"><div class="aura"></div><div class="sparks">${sparks}</div><svg class="hair" aria-hidden="true"></svg>
-    <svg class="bolts" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff6c8" stroke-width=".5" stroke-linejoin="round">
-      <path d="M14 40 L19 47 L16 50 L22 58"/><path d="M86 36 L81 44 L85 47 L78 56"/><path d="M30 78 L35 72 L33 69 L39 64"/><path d="M70 80 L64 74 L67 71 L61 66"/></g></svg>
-    <div class="word" aria-label="Super"><span>S</span><span>u</span><span>p</span><span>e</span><span>r</span></div><div class="flash"></div></div>`
-  const box = root.querySelector('.tsuper'), svg = root.querySelector('.hair'), word = root.querySelector('.word'), hit = {}
-  let spikes = []
-  function build() {
-    const fr = box.getBoundingClientRect(), fs = parseFloat(getComputedStyle(word).fontSize)
-    const tops = [...word.children].map(s => { const b = s.getBoundingClientRect(); return [b.left - fr.left + fs * .03, b.right - fr.left - fs * .03, b.top - fr.top + (s.textContent === 'S' ? .17 : .36) * fs] })
-    const minX = tops[0][0], maxX = tops.at(-1)[1], mid = (minX + maxX) / 2, span = (maxX - minX) / 2, rnd = seeded(11)
-    svg.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`)
-    const layer = (n, hmul, c1, c2, id, d0) => {
-      let s = `<defs><linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`
-      for (let i = 0; i < n; i++) {
-        const t = tops[Math.min(tops.length - 1, Math.floor(rnd() * tops.length))], x = t[0] + rnd() * (t[1] - t[0]), b = t[2] + fs * .06
-        const k = (x - mid) / span, h = fs * (.38 + rnd() * .55) * hmul * (1 - Math.abs(k) * .2), w = fs * (.14 + rnd() * .1)
-        const lean = k * h * .75 + (rnd() - .5) * fs * .08, tx = x + lean, ty = b - h
-        s += `<path data-d="${(d0 + rnd() * .25).toFixed(3)}" d="M${x - w / 2},${b} C${x - w / 2 + lean * .25},${b - h * .45} ${tx - lean * .2},${ty + h * .3} ${tx},${ty} C${tx - lean * .05 + w * .12},${ty + h * .38} ${x + w / 2 + lean * .3},${b - h * .4} ${x + w / 2},${b} Z" fill="url(#${id})"/>`
-      }
-      return s
-    }
-    svg.innerHTML = layer(16, 1.15, '#ff8a00', '#ffcf33', 'hb', 0) + layer(20, .9, '#ffd23f', '#fffbe6', 'hf', .1)
-    spikes = [...svg.querySelectorAll('path')].map(el => [el, +el.dataset.d])
+// ---------- 5 · The word powers up: a golden aura of flames rises off the letters, then a flash and it turns gold ----------
+// The aura is a small WebGL shader: the word is drawn into a mask, and flames are sampled upward from it with noise.
+const AURA_FRAG = `
+precision mediump float;
+uniform sampler2D uMask; uniform vec2 uRes; uniform float uTime, uCharge, uGold;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a*noise(p); p *= 2.07; a *= .5; } return v; }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float t = uTime, reach = mix(.03, .2, uCharge) + uGold*.07;
+  float acc = 0.;
+  for (int i = 0; i < 18; i++){
+    float k = float(i) / 17.;
+    float sway = (noise(vec2(uv.x*11., uv.y*5. - t*3.2 + k*3.)) - .5) * .045 * k;
+    acc += texture2D(uMask, uv - vec2(sway, k*reach)).a * (1. - k*.85);
   }
-  let lastP = 0
-  const ready = (document.fonts?.ready || Promise.resolve()).then(() => { build(); api.update(lastP) })
-  addEventListener('resize', () => ready.then(() => { build(); api.update(lastP) }))
-  const api = {
-    update(p) {
-      lastP = p
-      const grow = clamp((p - .08) / .6), gold = p > .7
-      for (const [el, d] of spikes) { const g = ease(clamp((grow - d) / (1 - d) * 1.15)); el.style.transform = `scale(${(.55 + .45 * g).toFixed(3)}, ${g.toFixed(3)})` }
-      box.style.setProperty('--glow', grow.toFixed(3))
-      box.classList.toggle('gold', gold)
-      moment(box, 'burst', gold, hit)
-      return { gold }
+  acc /= 9.;
+  float tongues = fbm(vec2(uv.x*10., uv.y*4.5 - t*2.6));
+  float flame = smoothstep(.12, .95, acc * (.45 + tongues*1.1));
+  float halo = 0.;
+  for (int j = 0; j < 8; j++){ float a = float(j)*.785; halo += texture2D(uMask, uv + vec2(cos(a), sin(a))*vec2(.018, .03)).a; }
+  halo /= 8.;
+  float I = clamp((flame*1.15 + halo*.4) * uCharge * (.85 + uGold*.35), 0., 1.);
+  vec3 col = mix(vec3(1., .42, .04), vec3(1., .8, .22), smoothstep(.15, .55, I));
+  col = mix(col, vec3(1., .98, .86), smoothstep(.62, 1., I));
+  gl_FragColor = vec4(col*I, I);
+}`
+function auraGL(canvas) {
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false })
+  if (!gl) return null
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s }
+  const prog = gl.createProgram()
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, AURA_FRAG)); gl.linkProgram(prog); gl.useProgram(prog)
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+  const U = Object.fromEntries(['uRes', 'uTime', 'uCharge', 'uGold', 'uMask'].map(n => [n, gl.getUniformLocation(prog, n)]))
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.uniform1i(U.uMask, 0)
+  return {
+    mask(src) { canvas.width = src.width; canvas.height = src.height; gl.viewport(0, 0, src.width, src.height); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src) },
+    draw(time, charge, gold) {
+      gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uCharge, charge); gl.uniform1f(U.uGold, gold)
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
   }
-  return api
+}
+function typeSuper(root) {
+  const sparks = Array.from({ length: 28 }, (_, i) => `<i style="--x:${(Math.sin(i * 12.9898) * .5 + .5) * 100}%;--d:${(i * .37) % 2.4}s;--s:${.6 + ((i * 7) % 5) / 5}"></i>`).join('')
+  root.innerHTML = `<div class="tsuper"><div class="aura"></div><canvas class="flames" aria-hidden="true"></canvas><div class="sparks">${sparks}</div>
+    <div class="word" aria-label="Super"><span>S</span><span>u</span><span>p</span><span>e</span><span>r</span></div><div class="flash"></div></div>`
+  const box = root.querySelector('.tsuper'), word = root.querySelector('.word'), cv = root.querySelector('.flames'), hit = {}
+  let gl = null; try { gl = auraGL(cv) } catch (e) { console.warn('[aura]', e) }
+  if (!gl) cv.remove()
+  const SCALE = .55   // flames are soft; render them at reduced resolution
+  function buildMask() {
+    if (!gl) return
+    const fr = box.getBoundingClientRect(), fs = parseFloat(getComputedStyle(word).fontSize)
+    const m = document.createElement('canvas'); m.width = Math.max(2, Math.round(fr.width * SCALE)); m.height = Math.max(2, Math.round(fr.height * SCALE))
+    const c = m.getContext('2d'); c.scale(SCALE, SCALE); c.font = `800 ${fs}px "Inter Tight"`; c.fillStyle = '#fff'; c.filter = 'blur(3px)'
+    const mt = c.measureText('Sup'), asc = mt.fontBoundingBoxAscent, desc = mt.fontBoundingBoxDescent
+    for (const s of word.children) { const b = s.getBoundingClientRect(); c.fillText(s.textContent, b.left - fr.left, b.top - fr.top + (fs - (asc + desc)) / 2 + asc) }
+    gl.mask(m)
+  }
+  let charge = 0, gold = 0, tc = 0, tg = 0, time = 0, last = 0, raf = 0, visible = false
+  const loop = now => { const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now; time += dt
+    charge += (tc - charge) * Math.min(1, dt * 6); gold += (tg - gold) * Math.min(1, dt * 4)
+    gl.draw(time, charge, gold); raf = requestAnimationFrame(loop) }
+  const run = on => { if (!gl) return; if (on && !raf) { last = 0; raf = requestAnimationFrame(loop) } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0 } }
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(visible && !document.hidden) }); io.observe(box)
+  const onVis = () => run(visible && !document.hidden); document.addEventListener('visibilitychange', onVis)
+  const ready = (document.fonts?.ready || Promise.resolve()).then(buildMask)
+  const onResize = () => ready.then(buildMask); addEventListener('resize', onResize)
+  return {
+    update(p) {
+      const grow = clamp((p - .06) / .62), isGold = p > .7
+      tc = grow; tg = isGold ? 1 : 0
+      if (gl && !raf) gl.draw(time, grow, tg)
+      box.style.setProperty('--glow', grow.toFixed(3))
+      box.classList.toggle('gold', isGold)
+      moment(box, 'burst', isGold, hit)
+      return { gold: isGold }
+    },
+    destroy() { run(false); io.disconnect(); document.removeEventListener('visibilitychange', onVis); removeEventListener('resize', onResize) },
+  }
 }
 
 const BUILD = { manga, scouter, type: typeSuper }
 export const KINDS = { manga: 'Manga', scouter: 'Scouter', type: 'Super type' }
-export function mountLift(root, kind) {
+export function mountLift(root, kind, prev) {
+  prev?.destroy?.()
   if (!BUILD[kind]) kind = 'manga'
   root.innerHTML = ''; root.closest('.scene').dataset.kind = kind
   return BUILD[kind](root)
