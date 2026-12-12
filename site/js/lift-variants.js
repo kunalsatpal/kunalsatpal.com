@@ -6,39 +6,33 @@
 const clamp = v => Math.min(1, Math.max(0, v))
 const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
 
-// The aura: "Super" is drawn into a mask, and flames are sampled upward from it with noise, so they rise off the letters.
+// The aura, Super Saiyan style: a translucent shell around "Super" (wide oval, flame spikes shooting up from the top),
+// with layered bright outlines that crackle, energy streaks rising inside and a fast strobe. Drawn behind the word.
 const AURA_FRAG = `
 precision mediump float;
-uniform sampler2D uMask; uniform vec2 uRes; uniform float uTime, uCharge;
+uniform vec2 uRes, uC, uS; uniform float uTime, uCharge;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++){ v += a*noise(p); p *= 2.07; a *= .5; } return v; }
+float shell(vec2 p, float a, float t, float seed){
+  float up = pow(max(0., sin(a)), 2.5);                            // spikes along the top only
+  float spikes = pow(noise(vec2(a*9. + seed, t*2.6)), 2.2) * (.12 + 1.15*up);
+  float wobble = (noise(vec2(a*5. - seed, t*4.)) - .5) * .12;
+  vec2 q = p; q.y /= 1. + .55*up;                                 // taller above than below
+  return length(q) - (1. + wobble + spikes*uCharge);
+}
 void main(){
-  vec2 uv = gl_FragCoord.xy / uRes;
-  float t = uTime, reach = .3 * uCharge;
-  float acc = 0.;
-  for (int i = 0; i < 18; i++){
-    float k = float(i) / 17.;
-    float sway = (noise(vec2(uv.x*14., uv.y*6. - t*3.4 + k*3.)) - .5) * .07 * k;
-    acc += texture2D(uMask, uv - vec2(sway, k*reach)).a * (1. - k*.7);
-  }
-  acc /= 7.;
-  float tongues = fbm(vec2(uv.x*12., uv.y*5. - t*2.8));
-  float flame = smoothstep(.12, .95, acc * (.45 + tongues*1.1));
-  float halo = 0.;
-  for (int j = 0; j < 8; j++){ float a = float(j)*.785; halo += texture2D(uMask, uv + vec2(cos(a), sin(a))*vec2(.022, .055)).a; }
-  halo /= 8.;
-  // Sparks drifting up through the aura.
-  vec2 g = uv*vec2(46., 18.) + vec2(0., -t*2.2); vec2 id = floor(g), f = fract(g) - .5;
-  float h = hash(id), sp = 0.;
-  if (h > .8) { vec2 o = vec2(hash(id+3.)-.5, hash(id+7.)-.5)*.6; sp = smoothstep(.12, 0., length(f - o)) * (.5 + .5*sin(t*7. + h*50.)); }
-  sp *= smoothstep(.0, .25, acc + halo*.6);
-  float I = clamp((flame*1.5 + halo*.75) * uCharge, 0., 1.);
-  vec3 col = mix(vec3(1., .42, .04), vec3(1., .8, .22), smoothstep(.15, .55, I));
-  col = mix(col, vec3(1., .98, .86), smoothstep(.62, 1., I));
-  float a = clamp(I + sp*uCharge, 0., 1.);
-  gl_FragColor = vec4(col*I + vec3(1., .92, .65)*sp*uCharge, a);
+  vec2 p = (gl_FragCoord.xy - uC) / uS;
+  float a = atan(p.y, p.x), t = uTime;
+  float d1 = shell(p, a, t, 0.), d2 = shell(p*1.08, a, t + 3.1, 7.3);
+  float fill = smoothstep(.02, -.6, d1) * .2;
+  float rim = exp(-abs(d1)*26.) + .55*exp(-abs(d2)*30.);
+  float streak = pow(noise(vec2(gl_FragCoord.x/uS.y*38., gl_FragCoord.y/uS.y*1.1 - t*7.)), 7.) * smoothstep(.05, -.3, d1);
+  float glow = exp(-max(d1, 0.)*4.) * .18;
+  float strobe = .8 + .2*step(.5, fract(t*12.));
+  float I = clamp((fill + rim*.85 + streak*1.4 + glow) * strobe * uCharge, 0., 1.);
+  vec3 c = mix(vec3(1., .86, .25), vec3(1., .99, .88), clamp(rim*.8 + streak, 0., 1.));
+  gl_FragColor = vec4(c*I, I);
 }`
 
 function auraGL(canvas) {
@@ -49,14 +43,13 @@ function auraGL(canvas) {
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }')); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, AURA_FRAG)); gl.linkProgram(prog); gl.useProgram(prog)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-  const U = Object.fromEntries(['uRes', 'uTime', 'uCharge', 'uMask'].map(n => [n, gl.getUniformLocation(prog, n)]))
-  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex)
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.uniform1i(U.uMask, 0)
+  const U = Object.fromEntries(['uRes', 'uC', 'uS', 'uTime', 'uCharge'].map(n => [n, gl.getUniformLocation(prog, n)]))
+  let box = [0, 0, 1, 1]
   return {
-    mask(src) { canvas.width = src.width; canvas.height = src.height; gl.viewport(0, 0, src.width, src.height); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src) },
+    frame(w, h, b) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); box = b },
     draw(time, charge) {
-      gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uCharge, charge)
+      gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uC, box[0], box[1]); gl.uniform2f(U.uS, box[2], box[3])
+      gl.uniform1f(U.uTime, time); gl.uniform1f(U.uCharge, charge)
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
   }
@@ -69,18 +62,14 @@ export function mountLift(root) {
   let gl = null; try { gl = auraGL(cv) } catch (e) { console.warn('[aura]', e) }
   if (!gl) cv.remove()
 
-  // Draw "Super" (as it sits on screen, at full weight) into the aura's mask.
+  // Fit the aura's shell around "Super" as it sits on screen.
   const SCALE = .5
   function buildMask() {
     if (!gl) return
-    const fr = root.getBoundingClientRect(), cs = getComputedStyle(word), fs = parseFloat(cs.fontSize)
-    const m = document.createElement('canvas'); m.width = Math.max(2, Math.round(fr.width * SCALE)); m.height = Math.max(2, Math.round(fr.height * SCALE))
-    const c = m.getContext('2d'); c.scale(SCALE, SCALE); c.font = `900 ${fs}px "Inter Tight"`; c.fillStyle = '#fff'; c.filter = 'blur(3px)'
-    if ('letterSpacing' in c) c.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing
-    const mt = c.measureText(word.textContent), asc = mt.fontBoundingBoxAscent, desc = mt.fontBoundingBoxDescent
-    const r = word.getBoundingClientRect(), lh = r.height
-    c.fillText(word.textContent, r.left - fr.left, r.top - fr.top + (lh - (asc + desc)) / 2 + asc)
-    gl.mask(m)
+    const fr = root.getBoundingClientRect(), r = word.getBoundingClientRect()
+    const w = Math.max(2, Math.round(fr.width * SCALE)), h = Math.max(2, Math.round(fr.height * SCALE))
+    const cx = (r.left - fr.left + r.width / 2) * SCALE, cy = h - (r.top - fr.top + r.height * .55) * SCALE
+    gl.frame(w, h, [cx, cy, r.width * .6 * SCALE, r.height * .62 * SCALE])
   }
 
   let charge = 0, target = 0, time = 0, last = 0, raf = 0, visible = false, wasGold = false, maskTimer = 0
