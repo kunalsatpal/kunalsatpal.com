@@ -226,8 +226,8 @@
   const clamp = v => Math.min(1, Math.max(0, v))
   const ease = t => 1 - Math.pow(1 - t, 3)
   let current = 'open', liftGold = false
-  // Lift: three prototypes while choosing (?lift=manga|scouter|type), with a temporary switcher.
-  let liftKind = new URLSearchParams(location.search).get('lift') || 'manga'
+  // Lift: three prototypes while choosing (?lift=weights|routine), with a temporary switcher.
+  let liftKind = new URLSearchParams(location.search).get('lift') || 'weights'
   let liftApi = mountLift($('lv'), liftKind)
   const sw = document.createElement('div'); sw.className = 'lift-switch'
   sw.innerHTML = '<span>LIFT PROTOTYPE</span>' + Object.entries(KINDS).map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('')
