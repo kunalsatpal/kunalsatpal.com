@@ -281,7 +281,7 @@
 <script type="module">
   import { boot, reduce } from './site/js/cinematic.js'
   import { createShader, isWebGPUSupported } from './vendor/shaders.bundle.js'
-  import { mountHats, KINDS as HAT_KINDS } from './site/js/hats.js'
+  import { mountHats } from './site/js/hats.js'
 
   // The mark cycles through shader materials, switching mid-glitch. Each material is its own canvas,
   // so a switch is instant and never waits on a shader compile.
@@ -348,31 +348,14 @@
     title.style.opacity = 1 - p * 1.4
   }
 
-  // ---------- Many hats: four layout prototypes (?hats=a|b|c|d) with a temporary switcher ----------
+  // ---------- Many hats: a bento grid; hovering a tile names that hat ----------
   const role = document.getElementById('role')
   let roleTimer = 0
-  const setRole = r => {
+  mountHats(document.getElementById('hp'), r => {
     if (role.textContent === r) return
     clearTimeout(roleTimer); role.classList.add('out')
     roleTimer = setTimeout(() => { role.textContent = r; role.classList.remove('out') }, reduce ? 0 : 180)
-  }
-  let hatsKind = new URLSearchParams(location.search).get('hats') || 'a'
-  let hatsScroll = mountHats(document.getElementById('hp'), hatsKind, setRole)
-  let hatsRaf = 0
-  addEventListener('scroll', () => { if (hatsScroll && !hatsRaf) hatsRaf = requestAnimationFrame(() => { hatsRaf = 0; hatsScroll?.() }) }, { passive: true })
-  hatsScroll?.()
-  const hsw = document.createElement('div'); hsw.className = 'hats-switch'
-  hsw.innerHTML = '<span>HATS PROTOTYPE</span>' + Object.entries(HAT_KINDS).map(([k, l]) => `<button data-k="${k}">${k.toUpperCase()}<i> · ${l}</i></button>`).join('')
-  document.body.appendChild(hsw)
-  const markHats = () => hsw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === hatsKind))
-  markHats()
-  hsw.addEventListener('click', e => {
-    const k = e.target.closest('button')?.dataset.k; if (!k || k === hatsKind) return
-    hatsKind = k; hatsScroll = mountHats(document.getElementById('hp'), k, setRole); markHats(); hatsScroll?.()
-    const u = new URL(location.href); u.searchParams.set('hats', k); history.replaceState(null, '', u)
   })
-  // Show the switcher only while the hats section is on screen.
-  new IntersectionObserver(([e]) => hsw.classList.toggle('show', e.isIntersecting), { rootMargin: '-20% 0px -20% 0px' }).observe(document.getElementById('hats'))
 
   boot({ onScroll, revealSelector: 'section > *, .case, .tile' })
 </script>
