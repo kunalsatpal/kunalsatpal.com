@@ -106,6 +106,12 @@ Final:
 - **Nothing is clickable.** The slot's width animates so the centred line re-centres smoothly. Screen readers get one sentence through `aria-label`.
 - The green "About me" pill is removed. `.opening-scene` is `position: relative`, which also fixes the SCROLL cue.
 
+**Update, 12 Dec: "Laptop closes" (Kunal picked it from five ideas).** The opening is now a pinned 250vh scene (`#opening` > `.ofr` sticky frame):
+- It starts on a CSS-3D laptop under cold office light (`p-steel`, light id `work`), labelled "MON–FRI · 9 TO 6". On screen is a design tool, with Kunal's mint cursor moving between three artboards.
+- Scrolling closes the lid (`--c`, easeInOut over p .04–.54). The screen dims, and the light turns warm (`open`) once the lid is past halfway.
+- Then the headline and "It's also ___" rise in (`--d`, p .5–.74). The circle draws and the words start cycling only then (`.copy.in`). The closed laptop, with the KS mark on its lid, settles smaller beneath the copy.
+- Everything fades as the lift scene arrives (p .86–1). Reduced motion shows the final state at 100vh.
+
 ## 5. Words alignment, every scene · ready
 
 **Everything is centred** (Kunal: the left/right headline-and-paragraph split looked off). `.words` is one column, `justify-items: center; text-align: center; gap: 18px`: lead-in line, headline, then the one-line paragraph beneath it (`margin: 0 auto`). The old `align-items: end` and the `:has(> small)` offset are gone. Lift was already centred in lift.css.
@@ -122,18 +128,14 @@ Final:
 ## Where things stand (12 Dec 2026)
 
 - **Live page:** `cinematic-about.html` now has every item above. It was merged from the reference copy, keeping the other agent's later lift work (no flames on Super; the aura lives in site/lift.css and lift-variants.js). Preview: `python3 -m http.server 8765` in this folder → http://localhost:8765/cinematic-about.html
-- **Not yet seen on screen by Claude:** headless Chrome screenshots were blocked by permissions, so every change was checked by Kunal's screenshots only.
+- **Screenshots work now:** headless Chrome via CDP, as in the session's `shots.py` (launch with `--remote-debugging-port`, `window.scrollTo`, `Page.captureScreenshot`). The laptop opening was checked this way at 1440×900 and 390×844.
 
 ## Pending: start here next time
 
 1. **Review the last two builds on screen** (not yet seen by Kunal):
    - Games: the stats line and count-up, the E33 line, the darker headline band, the brighter "ADD ME ON PSN" pill, the slow art drift.
-   - Opening: "It's also ___" with the picture blobs.
-2. **Opening tweaks proposed, not yet approved:**
-   - 12–16px more space under the headline (the circle nearly touches the blob).
-   - Dedicated tight crops for each blob, one clear subject each (a single face for people, Goku's head for lifting). The full photos turn to noise at 70px. **This matters most.**
-   - A more uneven blob shape, so it reads as a blob and not a lumpy circle.
-   - Move the block up to optical centre, or accept the empty lower third.
+   - Opening: the laptop-closes sequence (just built). Get Kunal's reaction on: the pin length (250vh), the empty beat after the lid shuts and before the headline, and the size of the closed laptop.
+2. ~~Opening tweaks~~: done by the other agent in 4edfb29 (tight blob crops, a quieter "It's also" line, a more uneven blob).
 3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
 4. **Still undecided:**
    - Total scroll length: pinned scenes are now lift 220vh and games 140vh, people 160vh; books and anime aren't pinned. Check it still feels long.
