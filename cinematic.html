@@ -102,17 +102,18 @@
   .writing .wt svg { width: 26px; height: auto; }
 
   /* ---------- Life ---------- */
-  /* A short teaser: five small tiles, a picture and a title each. The About page has the full story. */
-  .life { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; text-align: left; }
+  /* A short teaser bento: four tiles, a picture and a title each. The About page has the full story. */
+  .life { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 14px; margin-top: 10px; text-align: left;
+    grid-template-areas: "people people lift" "books games lift"; }
+  .b-people { grid-area: people; } .b-lift { grid-area: lift; } .b-books { grid-area: books; } .b-games { grid-area: games; }
   .tile { display: flex; flex-direction: column; border-radius: 20px; padding: 10px; background: #0e0e10; border: 1px solid rgba(255,255,255,.08); overflow: hidden; transition: border-color .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
   .tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,.3); transform: translateY(-3px); }
-  .tile .pic { position: relative; height: 150px; border-radius: 12px; overflow: hidden; background: #141417; display: flex; gap: 6px; justify-content: center; align-items: center; }
+  .tile .pic { position: relative; flex: 1; min-height: 0; border-radius: 12px; overflow: hidden; background: #141417; display: flex; gap: 6px; justify-content: center; align-items: center; }
   .tile .pic img { height: 100%; width: 100%; object-fit: cover; }
   .tile h4 { padding: 14px 6px 6px; font: 600 17px/1.25 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
-  .pic.lift { background: radial-gradient(120% 120% at 100% 0%, #3a1fa8, #141417 70%); font: 48px/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
+  .pic.lift { background: radial-gradient(120% 120% at 100% 0%, #3a1fa8, #141417 70%); font: 96px/1 "Inter Tight", sans-serif; letter-spacing: -0.02em; }
   .pic.lift b:nth-child(1) { font-weight: 100; } .pic.lift b:nth-child(2) { font-weight: 400; } .pic.lift b:nth-child(3) { font-weight: 700; } .pic.lift b:nth-child(4) { font-weight: 900; color: #ffe27a; }
-  .pic.stack img { width: 27%; height: auto; aspect-ratio: 2 / 3; border-radius: 3px; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
-  .pic.stack.tall img { width: 22%; aspect-ratio: 1 / 2.6; }
+  .pic.stack img { width: auto; height: 112px; flex: none; object-fit: cover; aspect-ratio: 2 / 3; border-radius: 3px; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
 
   .hello { padding-bottom: 20px; }
   .email { display: inline-block; margin-top: 30px; font: 700 clamp(30px, 4.4vw, 64px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; border-bottom: 2px solid var(--mint); padding-bottom: 6px; }
@@ -127,8 +128,8 @@
     .case > .stage { aspect-ratio: 4 / 3.4; }
     .stage.nba .screen { width: 92%; }
     .writing li a { grid-template-columns: 56px 1fr; } .writing .wt { width: 56px; height: 44px; } .writing span { display: none; }
-    .life { grid-template-columns: 1fr 1fr; gap: 10px; } .tile:last-child { grid-column: span 2; }
-    .tile .pic { height: 110px; } .tile h4 { font-size: 15px; padding: 10px 4px 4px; }
+    .life { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 140px 140px; gap: 10px; grid-template-areas: "people people" "lift books" "lift games"; }
+    .pic.lift { font-size: 56px; } .pic.stack img { height: 72px; } .tile h4 { font-size: 15px; padding: 10px 4px 4px; }
   }
 
 
@@ -253,11 +254,10 @@
 <section class="wide" id="life">
   <span class="label">Life is more than work<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
   <div class="life">
-    <a class="tile" href="./cinematic-about.html"><div class="pic lift" aria-hidden="true"><b>l</b><b>i</b><b>f</b><b>t</b></div><h4>I lift every day</h4></a>
-    <a class="tile" href="./cinematic-about.html"><div class="pic stack"><img src="./site/img/book_1.jpg" alt="" /><img src="./site/img/book_9.jpg" alt="" /><img src="./site/img/book_7.jpg" alt="" /></div><h4>Weekends are for books</h4></a>
-    <a class="tile" href="./cinematic-about.html"><div class="pic"><img src="./site/img/gow.png" alt="God of War" /></div><h4>Breaks mean a controller</h4></a>
-    <a class="tile" href="./cinematic-about.html"><div class="pic stack tall"><img src="./site/img/naruto_01.png" alt="" /><img src="./site/img/naruto_04.png" alt="" /><img src="./site/img/naruto_05.png" alt="" /></div><h4>A designer who loves anime</h4></a>
-    <a class="tile" href="./cinematic-about.html"><div class="pic"><img src="./site/img/team_gofood.jpg" alt="GoFood team" /></div><h4>People matter the most</h4></a>
+    <a class="tile b-lift" href="./cinematic-about.html"><div class="pic lift" aria-hidden="true"><b>l</b><b>i</b><b>f</b><b>t</b></div><h4>I lift every day</h4></a>
+    <a class="tile b-books" href="./cinematic-about.html"><div class="pic stack"><img src="./site/img/book_1.jpg" alt="" /><img src="./site/img/book_9.jpg" alt="" /><img src="./site/img/book_7.jpg" alt="" /></div><h4>Weekends are for books</h4></a>
+    <a class="tile b-games" href="./cinematic-about.html"><div class="pic"><img style="object-position:50% 20%" src="./site/img/gow.png" alt="God of War" /></div><h4>Breaks mean a controller</h4></a>
+    <a class="tile b-people" href="./cinematic-about.html"><div class="pic"><img style="object-position:50% 35%" src="./site/img/team_gofood.jpg" alt="GoFood team" /></div><h4>People matter the most</h4></a>
   </div>
   <a class="more" href="./cinematic-about.html">The longer version →</a>
 </section>
