@@ -1,17 +1,16 @@
 // Many hats: seven roles as a bento grid, CareHub largest.
-// Each tile says two things only: the hat, large, and one line of proof with its number in mint.
-// Pictures share one look (monochrome with a mint cast) so none of them shouts; hover brings back the colour.
-// In "proof", the part between ** is the bit set in mint.
+// Each tile says two things only: the hat, large, and a few words of proof.
+// Pictures share one quiet monochrome look; hover brings back the colour (and the mint).
 
 export const HATS = [
-  { area: 'pd', name: 'Product designer', proof: 'I oversee **CareHub** at Hinge Health.', vis: { img: './site/img/proof_carehub.png' } },
-  { area: 'data', name: 'Data nerd', proof: '**20+ experiments** in a year on GoFood promos.', vis: { log: true } },
+  { area: 'pd', name: 'Product designer', proof: 'CareHub at Hinge Health', vis: { img: './site/img/proof_carehub.png' } },
+  { area: 'data', name: 'Data nerd', proof: '20+ experiments in a year', vis: { log: true } },
   // The speaker photo may not exist yet: until it does, the tile shows a voice waveform instead.
-  { area: 'talk', name: 'Speaker', proof: '**Three tech talks** and a panel at Hinge Health.', vis: { img: './site/img/speaking/panel.jpg', optional: true } },
-  { area: 'code', name: 'Prototyper who codes', proof: 'I build what I design. **This site** included.', vis: { term: true } },
-  { area: 'sys', name: 'Systems builder', proof: "Co-built **Cult.fit's design system** with four designers.", vis: { img: './site/img/proof_icons.png' } },
-  { area: 'art', name: 'Poster artist', proof: 'A minimal **Naruto** poster series.', vis: { posters: ['02', '04', '06', '01', '03'] } },
-  { area: 'team', name: 'Team builder', proof: 'Led **12+ designers** at IIT Roorkee, for 10,000+ students.', vis: { img: './site/img/team_iit.jpg' } },
+  { area: 'talk', name: 'Speaker', proof: '3 tech talks and a panel', vis: { img: './site/img/speaking/panel.jpg', optional: true } },
+  { area: 'code', name: 'Prototyper who codes', proof: 'Built this site', vis: { term: true } },
+  { area: 'sys', name: 'Systems builder', proof: "Cult.fit's design system", vis: { img: './site/img/proof_icons.png' } },
+  { area: 'art', name: 'Poster artist', proof: 'A Naruto poster series', vis: { posters: ['02', '04', '06', '01', '03'] } },
+  { area: 'team', name: 'Team builder', proof: 'Led 12+ designers', vis: { img: './site/img/team_iit.jpg' } },
 ]
 
 // Drawn visuals: an experiment log (one cell per experiment, lighting up in turn) and a speaking waveform.
@@ -32,10 +31,8 @@ function visual(v) {
   return ''
 }
 
-const proof = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-
 export function mountHats(root) {
   root.innerHTML = `<div class="hb">${HATS.map(h => `<article class="hb-t a-${h.area}" style="grid-area:${h.area}" tabindex="0">
-      ${visual(h.vis)}<div class="hb-c"><h3>${h.name}</h3><p>${proof(h.proof)}</p></div></article>`).join('')}</div>`
+      ${visual(h.vis)}<div class="hb-c"><h3>${h.name}</h3><p>${h.proof}</p></div></article>`).join('')}</div>`
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { root.querySelector('.hb').classList.add('seen'); o.disconnect() } }, { threshold: .3 }).observe(root)
 }
