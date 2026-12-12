@@ -2,7 +2,7 @@
 
 Status: `ready` = agreed, send it · `open` = still being discussed
 
-**Built as a reference:** `cinematic-about-stack.html` is a copy of cinematic-about.html (as of 12 Dec, 09:36) with items 1–3 working. New assets are in `kunalsatpal.com/site/img/stack/`. Port the Books, Games and People sections from it. No existing file was changed.
+**Now live in `cinematic-about.html`** (merged 12 Dec; the reference copy `cinematic-about-stack.html` was folded in and removed). New assets are in `site/img/stack/`.
 
 ---
 
@@ -121,8 +121,7 @@ Final:
 
 ## Where things stand (12 Dec 2026)
 
-- **Working reference:** `cinematic-about-stack.html` (open at http://localhost:8000/cinematic-about-stack.html with `python3 -m http.server 8000` in this folder). Every item above is built there. New assets are in `site/img/stack/`.
-- **Real page:** `cinematic-about.html` belongs to the other agent ("Cinematic portfolio version from classic home") and has **none** of these changes yet. That session couldn't be messaged from the brainstorm session (it isn't on this machine's session list), so this file is the handoff.
+- **Live page:** `cinematic-about.html` now has every item above. It was merged from the reference copy, keeping the other agent's later lift work (no flames on Super; the aura lives in site/lift.css and lift-variants.js). Preview: `python3 -m http.server 8765` in this folder → http://localhost:8765/cinematic-about.html
 - **Not yet seen on screen by Claude:** headless Chrome screenshots were blocked by permissions, so every change was checked by Kunal's screenshots only.
 
 ## Pending: start here next time
@@ -135,7 +134,7 @@ Final:
    - Dedicated tight crops for each blob, one clear subject each (a single face for people, Goku's head for lifting). The full photos turn to noise at 70px. **This matters most.**
    - A more uneven blob shape, so it reads as a blob and not a lumpy circle.
    - Move the block up to optical centre, or accept the empty lower third.
-3. **Port everything into `cinematic-about.html`:** hand this file to the other agent, or do it directly. Items 1–6 above, plus the games stats.
+3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
 4. **Still undecided:**
    - Total scroll length: pinned scenes are now lift 220vh and games 140vh, people 160vh; books and anime aren't pinned. Check it still feels long.
    - Mobile pass: nothing has been checked on a phone yet (games stacked halves, the poster wall at 4 across, the "It's also" line wrapping).
