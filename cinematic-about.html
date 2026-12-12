@@ -258,7 +258,7 @@
       // 0 → 1 while the scene is pinned; slightly negative as it enters.
       const p = clamp(-r.top / (r.height - H)), enter = clamp(1 - r.top / H)
       if (s.classList.contains('lift')) {
-        const r = liftApi.update(reduce ? 1 : p)
+        const r = liftApi.update(reduce ? 1 : p); s.style.setProperty('--lp', reduce ? 0 : p.toFixed(3))
         liftGold = r.gold; s.classList.toggle('gold', liftGold)
       } else if (s.classList.contains('books')) pans.books.style.transform = `translate3d(${-p * panMax.books}px, 0, 0)`
       else if (s.classList.contains('posters')) pans.posters.style.transform = `translate3d(${-p * panMax.posters}px, 0, 0)`
