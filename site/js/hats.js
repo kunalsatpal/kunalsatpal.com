@@ -26,7 +26,7 @@ function visual(h) {
 }
 
 export function mountHats(root, setRole) {
-  root.innerHTML = `<div class="hb">${HATS.map((h, i) => `<article class="hb-t${h.vis ? '' : ' novis'}" data-i="${i}" style="grid-area:${h.area}" tabindex="0">
+  root.innerHTML = `<div class="hb">${HATS.map((h, i) => `<article class="hb-t a-${h.area}${h.vis ? '' : ' novis'}" data-i="${i}" style="grid-area:${h.area}" tabindex="0">
       ${visual(h)}<div class="hb-c"><b class="k">${h.key}</b><span class="r">${h.name}</span><p>${h.proof}</p></div></article>`).join('')}</div>`
   root.querySelectorAll('.hb-t').forEach(t => {
     const go = () => setRole(HATS[+t.dataset.i].role)
