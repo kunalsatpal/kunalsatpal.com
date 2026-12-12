@@ -6,7 +6,7 @@
 .lift .words > div { display: flex; flex-direction: column; align-items: center; }
 .lift .words .mark { margin-bottom: 26px; }
 .lift .words h2.lift-line { margin: 0; font-family: "Inter Tight", sans-serif; font-weight: var(--w); font-variation-settings: "wght" var(--w);
-  font-size: clamp(48px, 7.4vw, 124px); line-height: 1.02; letter-spacing: calc(-.005em - var(--t) * .04em); color: #fff;
+  font-size: clamp(48px, 7.4vw, 124px); line-height: 1.02; letter-spacing: calc(.01em - var(--t) * .02em); color: #fff;
   animation: strain .09s steps(2) infinite; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .lift-line span { display: block; }
 .lift-line .super { display: inline; color: var(--mint); transition: color .6s, text-shadow .6s; }
