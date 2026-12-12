@@ -22,7 +22,7 @@
   .open .sum { margin: 20px auto 0; max-width: 620px; color: rgba(255,255,255,.78); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; text-wrap: pretty; }
   /* The product rises from the bottom of the frame and settles as you scroll. */
   .open .prop { position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translate(-50%, 0); will-change: transform; }
-  .open .prop img { display: block; }
+  .open .prop img { display: block; max-width: none; }   /* the shared img max-width would cap it at the half-width container */
   .open .prop.phone img { height: min(54vh, 560px); width: auto; margin-bottom: -6vh; filter: drop-shadow(0 50px 60px rgba(0,0,0,.6)) drop-shadow(0 0 90px color-mix(in srgb, var(--key) 35%, transparent)); }
   .open .prop.screen { bottom: -4vh; perspective: 1800px; }
   .open .prop.screen img { width: min(1040px, 84vw); max-height: 52vh; object-fit: cover; object-position: top; border-radius: 14px; transform-origin: 50% 100%; transform: rotateX(18deg); will-change: transform;
@@ -64,6 +64,9 @@
   .frame figcaption { margin-top: 16px; text-align: center; color: var(--faint); font-size: 15px; }
   .gallery { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
   .gallery img { width: 100%; height: auto; border-radius: 14px; background: #fff; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { margin-top: 10px; color: var(--faint); font-size: 13.5px; line-height: 1.4; }
+  .gallery figure:last-child figcaption { color: var(--mint); }
   .table { margin-top: 28px; border-top: 1px solid var(--line); }
   .table .r { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .table .k { font-weight: 600; } .table .v { color: var(--muted); font-size: 16px; line-height: 1.6; }
@@ -111,6 +114,9 @@
     .open { min-height: 640px; height: 92vh; }
     .open .copy { padding: 120px 20px 0; }
     .open .prop.phone img { height: 40vh; }
+    /* Screens (NBA, posts) sit fully in view on phones instead of mostly below the fold. */
+    .open .prop.screen { bottom: 6vh; }
+    .open .prop.screen img { width: 92vw; max-height: 34vh; }
     .story { padding: 40px 20px 0; } .story > p { font-size: 18px; }
     .chips { padding: 50px 20px 0; grid-template-columns: 1fr 1fr; }
     .roles, .compare { grid-template-columns: 1fr; }
@@ -209,7 +215,7 @@
     else if (b.t === 'list') add(`<${b.ordered ? 'ol' : 'ul'}>${b.items.map(x => `<li>${x}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`)
     else if (b.t === 'img') add(`<figure class="frame ${b.size === 'text' ? '' : b.size || 'large'}"><img src="${b.src}" ${b.width && b.height ? `width="${b.width}" height="${b.height}"${b.height > b.width * 1.15 ? ' class="tall"' : ''}` : ''} alt="" loading="lazy" />${b.cap ? `<figcaption>${b.cap}</figcaption>` : ''}</figure>`)
     else if (b.t === 'video') add(`<figure class="frame"><video src="${b.src}" muted loop playsinline autoplay></video></figure>`)
-    else if (b.t === 'gallery') add(`<div class="gallery">${b.srcs.map(x => `<img src="${x}" alt="" loading="lazy" />`).join('')}</div>`)
+    else if (b.t === 'gallery') add(`<div class="gallery">${b.srcs.map((x, i) => b.caps ? `<figure><img src="${x}" alt="" loading="lazy" /><figcaption>${b.caps[i] || ''}</figcaption></figure>` : `<img src="${x}" alt="" loading="lazy" />`).join('')}</div>`)
     else if (b.t === 'table') add(`<div class="table">${b.rows.map(r => `<div class="r"><div class="k">${r[0] || ''}</div><div class="v">${r.slice(1).join(' ')}</div></div>`).join('')}</div>`)
     else if (b.t === 'stats') add(`<div class="stats">${b.items.map(([v, l, s]) => `<div><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ''}</div>`).join('')}</div>`)
     else if (b.t === 'roles') add(`<div class="roles">${b.items.map(([t, d]) => `<div><b>${t}</b><span>${d}</span></div>`).join('')}</div>`)
