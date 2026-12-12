@@ -50,6 +50,7 @@ nav.top.solid { background: linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.45) 60%
 .p-warm   { --base: #2b0902; --key: #ff8a4a; --fill: #8a2a10; --rim: #ffc27a; }
 .p-sky    { --base: #04182c; --key: #3fb2ff; --fill: #0d4a8a; --rim: #25d366; }
 .p-amber  { --base: #241200; --key: #ffb067; --fill: #9a4a0a; --rim: #ffe08a; }
+.p-pibit  { --base: #060f2e; --key: #7b9cf5; --fill: #2a46b8; --rim: #a9c1ff; }
 
 /* ---------- Stage: a lit set with the product standing in it (case thumbnails) ---------- */
 .stage { position: relative; display: block; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9; isolation: isolate; }
