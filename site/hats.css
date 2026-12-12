@@ -1,71 +1,67 @@
-/* Many hats: a compact bento in two rows. Impact first: a key in mint, then the role, then the proof.
-   Pictures sit in their own framed area, never under text. */
+/* Many hats: a compact bento in two rows. Each tile says two things: the hat, large, then one line of proof
+   with its number in mint. Pictures share one look (monochrome, mint cast) and sit in their own frame, never under text. */
 .hats-sec .iam { font: 700 clamp(40px, 5.6vw, 84px)/1.05 "Inter Tight", sans-serif; letter-spacing: -0.035em; margin-top: 4px; }
-.hats-sec .role { color: var(--mint); transition: opacity .25s; }
-.hats-sec .role.out { opacity: 0; }
+.hats-sec .role { color: var(--mint); }
 
 .hp { margin-top: 44px; text-align: left; }
-.hb { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 304px 304px; gap: 14px;
+.hb { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 284px 284px; gap: 14px;
   grid-template-areas: "pd pd data talk" "code sys art team"; }
-.hb-t { display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 22px; background: #0e0e10; border: 1px solid rgba(255,255,255,.08); outline: none;
+.hb-t { display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 22px; background: #0e0e10; border: 1px solid rgba(255,255,255,.07); outline: none;
   transition: border-color .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
-.hb-t:hover, .hb-t:focus-visible { border-color: rgba(53,240,168,.6); transform: translateY(-3px); }
+.hb-t:hover, .hb-t:focus-visible { border-color: rgba(53,240,168,.5); transform: translateY(-3px); }
 
 /* The picture: a framed area of fixed height. */
-.hb-v { position: relative; flex: none; height: 150px; border-radius: 14px; overflow: hidden; background: #141417; }
+.hb-v { position: relative; flex: none; height: 136px; border-radius: 14px; overflow: hidden; background: #111114; }
 .hb-v > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hb-term { display: grid; place-items: center; background: #07090a; }
-.hb-term pre { margin: 0; font: 400 clamp(10.5px, .85vw, 12.5px)/1.6 "JetBrains Mono", ui-monospace, monospace; color: #cfe; }
-.hb-term .dim { color: rgba(255,255,255,.4); } .hb-term .ok { color: #35f0a8; }
-.hb-posters { display: flex; gap: 8px; justify-content: center; align-items: center; background: #0b0b0c; }
-.hb-posters > img { position: static; height: 84%; width: auto; aspect-ratio: 1 / 3; object-fit: cover; border-radius: 4px; }
+/* One look for every photo: monochrome, dimmed, with a faint mint cast. Colour comes back on hover. */
+.hb-ph > img { filter: grayscale(1) contrast(1.05) brightness(.8); transition: filter .5s; }
+.hb-ph::after { content: ""; position: absolute; inset: 0; background: rgba(53,240,168,.1); mix-blend-mode: color; pointer-events: none; transition: opacity .5s; }
+.hb-t:hover .hb-ph > img, .hb-t:focus-visible .hb-ph > img { filter: none; }
+.hb-t:hover .hb-ph::after, .hb-t:focus-visible .hb-ph::after { opacity: 0; }
 
-/* Drawn visuals. Experiment log: one cell per experiment, lighting up in turn. */
-.hb-log, .hb-wave { display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px 16px; background: radial-gradient(120% 120% at 100% 0%, #1b1440, #111116 62%); }
-.hb-log .cap, .hb-wave .cap { font: 500 10.5px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
-.hb-log .cells { display: grid; grid-template-columns: repeat(7, 24px); grid-auto-rows: 24px; gap: 7px; }
-.hb-log .cells i { border-radius: 5px; background: rgba(255,255,255,.08); }
-.hb.seen .hb-log .cells i { background: var(--mint); box-shadow: 0 0 10px -2px rgba(53,240,168,.6); transition: background .3s calc(var(--i) * 45ms), box-shadow .3s calc(var(--i) * 45ms); }
-.hb-log .cells .more { display: block; text-align: center; background: none !important; box-shadow: none !important; font: 700 20px/24px "Inter Tight", sans-serif; font-style: normal; color: var(--mint); }
-/* Speaker: a voice waveform, gently moving. */
-.hb-wave .bars { display: flex; align-items: center; gap: 3px; height: 62%; }
-.hb-wave .bars i { flex: 1; height: calc(var(--h) * 100%); border-radius: 3px; background: linear-gradient(var(--mint), rgba(53,240,168,.45)); transform-origin: center; animation: talk 1.3s ease-in-out var(--d) infinite alternate; }
-@keyframes talk { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+.hb-term { display: grid; place-items: center; }
+.hb-term pre { margin: 0; font: 400 clamp(10.5px, .85vw, 12.5px)/1.6 "JetBrains Mono", ui-monospace, monospace; color: rgba(255,255,255,.62); }
+.hb-term .dim { color: rgba(255,255,255,.35); } .hb-term .ok { color: var(--mint); }
 .hb-term .cur { color: var(--mint); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+.hb-posters { display: flex; gap: 8px; justify-content: center; align-items: center; }
+.hb-posters > img { position: static; height: 84%; width: auto; aspect-ratio: 1 / 3; object-fit: cover; border-radius: 4px; }
 
-/* The words, right under the picture. */
-.hb-c { padding: 14px 10px 6px; }
-.a-pd .hb-c, .novis .hb-c { margin-top: auto; }   /* words sit at the bottom where there's no picture above them */
-.hb-c .k { display: block; font: 700 clamp(24px, 2vw, 30px)/1.05 "Inter Tight", sans-serif; letter-spacing: -0.03em; color: var(--mint); }
-.hb-c .r { display: block; margin-top: 8px; font: 600 15.5px/1.2 "Inter Tight", sans-serif; color: #fff; }
-.hb-c p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+/* Experiment log: one cell per experiment, lighting up in turn. */
+.hb-log, .hb-wave { display: grid; place-items: center; padding: 14px; }
+.hb-log .cells { display: grid; grid-template-columns: repeat(7, 22px); grid-auto-rows: 22px; gap: 7px; }
+.hb-log .cells i { border-radius: 5px; background: rgba(255,255,255,.07); }
+.hb.seen .hb-log .cells i { background: rgba(53,240,168,.75); transition: background .3s calc(var(--i) * 45ms); }
+.hb-log .cells .plus { display: block; text-align: center; background: none !important; font: 700 18px/22px "Inter Tight", sans-serif; font-style: normal; color: var(--mint); }
+/* Speaker: a voice waveform, gently moving. */
+.hb-wave .bars { display: flex; align-items: center; gap: 3px; width: 100%; height: 66%; }
+.hb-wave .bars i { flex: 1; height: calc(var(--h) * 100%); border-radius: 3px; background: rgba(53,240,168,.7); transform-origin: center; animation: talk 1.3s ease-in-out var(--d) infinite alternate; }
+@keyframes talk { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
 
-/* CareHub, the lead hat: wide, with its screen beside the words rather than above them. */
+/* The words: the hat, then its proof. */
+.hb-c { padding: 18px 10px 8px; }
+.hb-c h3 { margin: 0; font: 700 clamp(20px, 1.65vw, 26px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.025em; color: #fff; }
+.hb-c p { margin-top: 8px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.hb-c p b { font-weight: 600; color: var(--mint); }
+
+/* Product designer, the lead hat: wide, with its screen beside the words. */
 .a-pd { flex-direction: row; gap: 8px; }
 .a-pd .hb-v { height: auto; flex: 0 0 58%; }
 .a-pd .hb-v > img { object-position: left top; }
-.a-pd .hb-c { padding: 0 14px 8px 16px; }
-.a-pd .hb-c .k { font-size: clamp(34px, 3vw, 46px); }
-.a-pd .hb-c p { font-size: 15px; }
-
-/* No picture (yet): the number leads at the top-left on a soft gradient, words at the bottom. */
-.novis { background: radial-gradient(120% 110% at 100% 0%, #1b1440, #0e0e10 62%); }
-.novis .hb-v { height: auto; background: none; padding: 10px 10px 0; overflow: visible; }
-.hb-num b { display: block; font: 700 clamp(54px, 4.6vw, 72px)/1 "Inter Tight", sans-serif; letter-spacing: -0.04em; color: var(--mint); }
-.novis .hb-c .k { display: none; }   /* already shown above */
+.a-pd .hb-c { margin-top: auto; padding: 0 14px 10px 18px; }
+.a-pd .hb-c h3 { font-size: clamp(34px, 3.2vw, 50px); letter-spacing: -0.035em; }
+.a-pd .hb-c p { font-size: 16px; }
 
 @media (max-width: 820px) {
   .hb { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; gap: 10px; grid-template-areas: "pd pd" "data talk" "code sys" "art team"; }
   .hb-t { padding: 8px; border-radius: 18px; }
   .a-pd { flex-direction: column; }
   .a-pd .hb-v { flex: none; height: auto; aspect-ratio: 16 / 9; }
-  .a-pd .hb-c { padding: 12px 8px 6px; }
-  .hb-v { height: 108px; border-radius: 12px; }
-  .hb-c { padding: 10px 6px 4px; }
-  .hb-c .k { font-size: 22px; } .a-pd .hb-c .k { font-size: 30px; } .hb-c .r { font-size: 14.5px; } .hb-c p { font-size: 13px; }
-  .hb-num b { font-size: 42px; }
+  .a-pd .hb-c { padding: 14px 8px 6px; }
+  .hb-v { height: 100px; border-radius: 12px; }
+  .hb-c { padding: 12px 6px 4px; }
+  .hb-c h3 { font-size: 18px; } .a-pd .hb-c h3 { font-size: 30px; } .hb-c p { font-size: 13px; }
   .hb-term pre { font-size: 8.5px; }
-  .hb-log, .hb-wave { padding: 10px 10px 12px; } .hb-log .cells { grid-template-columns: repeat(7, 13px); grid-auto-rows: 13px; gap: 4px; } .hb-log .cells .more { font-size: 12px; line-height: 13px; } .hb-log .cap, .hb-wave .cap { font-size: 9px; }
+  .hb-log .cells { grid-template-columns: repeat(7, 12px); grid-auto-rows: 12px; gap: 4px; } .hb-log .cells .plus { font-size: 11px; line-height: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .hb-t { transition: none; } .hb-wave .bars i, .hb-term .cur { animation: none; } .hb-log .cells i { background: var(--mint); } }
+@media (prefers-reduced-motion: reduce) { .hb-t, .hb-ph > img { transition: none; } .hb-wave .bars i, .hb-term .cur { animation: none; } .hb-log .cells i { background: rgba(53,240,168,.75); } }

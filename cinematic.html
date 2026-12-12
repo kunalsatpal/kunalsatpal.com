@@ -170,7 +170,7 @@
 
 <section class="wide hats-sec" id="hats">
   <span class="label">Many hats<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
-  <h2 class="iam">I'm a <span class="role" id="role">product designer</span>.</h2>
+  <h2 class="iam">I wear <span class="role">many hats</span>.</h2>
   <div class="hp" id="hp"></div>
 </section>
 
@@ -348,14 +348,8 @@
     title.style.opacity = 1 - p * 1.4
   }
 
-  // ---------- Many hats: a bento grid; hovering a tile names that hat ----------
-  const role = document.getElementById('role')
-  let roleTimer = 0
-  mountHats(document.getElementById('hp'), r => {
-    if (role.textContent === r) return
-    clearTimeout(roleTimer); role.classList.add('out')
-    roleTimer = setTimeout(() => { role.textContent = r; role.classList.remove('out') }, reduce ? 0 : 180)
-  })
+  // ---------- Many hats: a bento grid, each tile a hat and its proof ----------
+  mountHats(document.getElementById('hp'))
 
   boot({ onScroll, revealSelector: 'section > *, .case, .tile' })
 </script>
