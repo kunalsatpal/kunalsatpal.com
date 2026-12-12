@@ -6,7 +6,7 @@
 <title>About — Kunal Satpal</title>
 <meta name="description" content="Life is more than work: lifting, books, games, anime and people." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Bangers&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./vendor/lenis.css" />
 <link rel="stylesheet" href="./site/cinematic.css" />
 <link rel="stylesheet" href="./site/lift.css" />
@@ -137,13 +137,13 @@
     <span class="cue">SCROLL</span>
   </header>
 
-  <section class="scene lift" data-light="lift" style="--len: 240vh">
+  <section class="scene lift" data-light="lift" style="--len: 220vh">
     <div class="frame">
       <div class="words">
         <div><span class="mark">01 · Lift</span><small>I lift every day</small><h2>And I go <span class="super" id="super">Super</span></h2></div>
         <p>Workouts are a part of my routine. They help me stay physically fit, and sane while trying to get products developed.</p>
       </div>
-      <div class="lv" id="lv"></div>
+      <div class="lv" id="lv" aria-label="The word Super bulking up from the thinnest font weight to the heaviest"></div>
     </div>
   </section>
 
@@ -208,7 +208,7 @@
 
 <script type="module">
   import { boot, reduce } from './site/js/cinematic.js'
-  import { mountLift, KINDS } from './site/js/lift-variants.js'
+  import { mountLift } from './site/js/lift-variants.js'
   const $ = id => document.getElementById(id)
 
   const BOOKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 26, 27]
@@ -226,19 +226,8 @@
   const clamp = v => Math.min(1, Math.max(0, v))
   const ease = t => 1 - Math.pow(1 - t, 3)
   let current = 'open', liftGold = false
-  // Lift: three prototypes while choosing (?lift=weights|routine), with a temporary switcher.
-  let liftKind = new URLSearchParams(location.search).get('lift') || 'weights'
-  let liftApi = mountLift($('lv'), liftKind)
-  const sw = document.createElement('div'); sw.className = 'lift-switch'
-  sw.innerHTML = '<span>LIFT PROTOTYPE</span>' + Object.entries(KINDS).map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('')
-  document.body.appendChild(sw)
-  const markSwitch = () => sw.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === liftKind))
-  markSwitch()
-  sw.addEventListener('click', e => {
-    const k = e.target.closest('button')?.dataset.k; if (!k || k === liftKind) return
-    liftKind = k; liftApi = mountLift($('lv'), k, liftApi); markSwitch()
-    history.replaceState(null, '', `?lift=${k}`); onScroll(scrollY)
-  })
+  // Lift: font weight training (site/js/lift-variants.js).
+  const liftApi = mountLift($('lv'))
 
   function onScroll(y) {
     const H = innerHeight
