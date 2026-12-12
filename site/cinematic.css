@@ -15,12 +15,11 @@ nav.top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex
 nav.top.solid { background: linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.45) 60%, transparent); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 "Inter Tight", sans-serif; letter-spacing: .01em; white-space: nowrap; }
 .brand svg { height: 22px; width: auto; }
-.links { display: flex; gap: 30px; font-size: 18px; }
-.links a { position: relative; transition: color .3s; }
+.links { display: flex; gap: 30px; font-size: 18px; align-items: center; }
+.links a { position: relative; white-space: nowrap; transition: color .3s; }
 .links a:hover { color: var(--mint); }
 .links a.on:not(.cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: currentColor; }
-.links { align-items: center; }
-.links .cta { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.38); transition: border-color .3s, color .3s, background .3s; }
+.links .cta { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.38); white-space: nowrap; transition: border-color .3s, color .3s, background .3s; }
 .links .cta:hover { border-color: var(--mint); background: var(--mint); color: #000; }
 
 /* ---------- Studio light: the coloured backdrop every hero and thumbnail sits in ---------- */
@@ -89,7 +88,10 @@ body.cut .curtain { opacity: 1; }
 body.opening .curtain { opacity: 1; transition: none; }
 
 @media (max-width: 820px) {
-  nav.top { padding: 18px 20px; } .links { gap: 16px; font-size: 15px; } .links .wide-only { display: none; }
+  nav.top { padding: 16px 16px; }
+  .brand { font-size: 15px; gap: 8px; } .brand svg { height: 18px; }
+  .links { gap: 12px; font-size: 14px; } .links .wide-only { display: none; }
+  .links .cta { padding: 6px 12px; }
   .stage { border-radius: 20px; }
   footer.foot { padding: 120px 20px 48px; }
 }

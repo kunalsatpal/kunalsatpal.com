@@ -29,7 +29,7 @@
   .page { position: relative; z-index: 1; }
 
   /* ---------- Opening ---------- */
-  .opening-scene { height: 100vh; min-height: 620px; display: grid; place-items: center; text-align: center; padding: 0 6vw; }
+  .opening-scene { height: 100vh; min-height: 620px; display: grid; place-items: center; text-align: center; padding: 0 6vw 6vh; }
   .opening-scene .copy { will-change: transform, opacity; }
   .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.35); }
   .opening-scene h1 { font: 700 clamp(46px, 6.6vw, 110px)/1.02 "Inter Tight", sans-serif; letter-spacing: -0.04em; }
@@ -43,16 +43,16 @@
      each word in its chapter's colour with its picture in a soft blob beside it. Nothing here is clickable. */
   .opening-scene { position: relative; overflow: hidden; }
   .opening-scene .copy { position: relative; z-index: 1; }
-  .also { margin: 30px auto 0; font: 500 clamp(24px, 2.4vw, 34px)/1.2 "Inter Tight", sans-serif; letter-spacing: -0.015em; color: rgba(255,255,255,.72); }
-  .slot { position: relative; display: inline-block; height: 1.2em; vertical-align: bottom; text-align: left; transition: width .6s cubic-bezier(.2,.8,.2,1); }
-  .slot .w { position: absolute; left: 0; top: 0; padding-right: 2.5em; white-space: nowrap; font-weight: 700; color: var(--c); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .also { margin: 26px auto 0; font: 400 clamp(20px, 1.8vw, 26px)/1.25 "Inter Tight", sans-serif; letter-spacing: -0.015em; color: rgba(255,255,255,.58); }
+  .slot { position: relative; display: inline-block; height: 1.25em; vertical-align: bottom; text-align: left; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .slot .w { position: absolute; left: 0; top: 0; padding-right: 1.95em; white-space: nowrap; font-weight: 600; color: var(--c); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
   .slot .w:not(.now) { opacity: 0; transform: translateY(.4em); }
   .slot .w.out { transform: translateY(-.4em); }
-  .blob { position: absolute; right: 0; top: 50%; width: 2.1em; height: 2.1em; margin-top: -1.05em; background: var(--img) var(--pos, center) / cover;
-    border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; box-shadow: 0 .3em .7em rgba(0,0,0,.4);
+  .blob { position: absolute; right: 0; top: 50%; width: 1.55em; height: 1.55em; margin-top: -0.775em; background: var(--img) var(--pos, center) / cover;
+    border-radius: 30% 70% 68% 32% / 58% 34% 66% 42%; box-shadow: 0 .3em .7em rgba(0,0,0,.4);
     transform: scale(.3) rotate(-30deg); opacity: 0; transition: transform .6s cubic-bezier(.3,1.5,.5,1) .2s, opacity .3s .2s; animation: morph 7s ease-in-out infinite alternate; }
   .slot .w.now .blob { transform: none; opacity: 1; }
-  @keyframes morph { 50% { border-radius: 58% 42% 38% 62% / 55% 62% 38% 45%; } 100% { border-radius: 38% 62% 52% 48% / 40% 50% 50% 60%; } }
+  @keyframes morph { 50% { border-radius: 66% 34% 28% 72% / 38% 68% 32% 62%; } 100% { border-radius: 28% 72% 58% 42% / 64% 36% 64% 36%; } }
   @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
 
   /* ---------- Scenes: tall sections whose inner frame stays pinned while you scroll through ---------- */
@@ -80,6 +80,9 @@
   .mk.burst path { stroke-width: 2.6; }
   .mk.heart svg { right: -.62em; top: -.34em; width: .6em; height: .6em; transform: rotate(14deg); }
   .mk.heart path { stroke-width: 6; }
+  .mk.slash { white-space: nowrap; }
+  .mk.slash svg { left: -2%; top: 82%; width: 104%; height: .44em; }
+  .mk.slash path { stroke-width: 3.2; }
 
   /* Lift: the font weight training scene lives in site/lift.css. */
   .super { position: relative; display: inline-block; color: var(--mint); cursor: default; }
@@ -94,13 +97,14 @@
 
   /* 02 Books: an endless shelf. Hover a cover to stop it and read Kunal's note. */
   .shelf { position: relative; z-index: 2; width: 100%; padding: 26px 0 10px; }
+  .shelf.reading { z-index: 6; }
   .track { display: flex; gap: 18px; width: max-content; padding-left: 48px; will-change: transform; }
   .book { position: relative; flex: none; padding: 0; border-radius: 6px; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s, filter .35s; }
   .book img { display: block; height: clamp(230px, 38vh, 400px); width: auto; aspect-ratio: 300 / 454; object-fit: cover; border-radius: 6px; box-shadow: 0 24px 40px -18px rgba(0,0,0,.75); }
   .book[data-tag]::before { content: attr(data-tag); position: absolute; z-index: 1; left: 10px; top: -10px; padding: 5px 9px; border-radius: 999px; background: var(--mint); color: #000; font: 600 11px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
   .shelf.reading .book { opacity: .3; filter: saturate(.5); }
   .shelf.reading .book.open { opacity: 1; filter: none; transform: translateY(-14px) scale(1.04); }
-  .note { position: absolute; z-index: 4; top: 0; left: 0; width: min(320px, calc(100vw - 40px)); padding: 20px 22px 22px; border-radius: 14px; background: rgba(20,10,7,.94); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.85); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .note { position: absolute; z-index: 4; top: 0; left: 0; width: min(320px, calc(100vw - 40px)); padding: 20px 22px 22px; border-radius: 14px; background: rgba(18,9,6,.98); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.85); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
   .note.on { opacity: 1; transform: none; }
   .note b { display: block; font: 600 20px/1.2 "Inter Tight", sans-serif; letter-spacing: -0.01em; }
   .note small { display: block; margin-top: 4px; color: var(--faint); font-size: 14px; }
@@ -117,36 +121,59 @@
   .poster:hover { z-index: 3; transform: translate3d(0, calc(var(--y, 0px) - 10px), 0) scale(1.06); box-shadow: 0 34px 50px -18px rgba(0,0,0,.9); }
 
   /* 03 Games: Elden Ring | Expedition 33, an even split. Hover leans the seam toward a game. */
-  .games .frame { --seam: 50%; --in: 0; background: #000;
+  .games .frame { --seam: 50%; --in: 0; --mx: 0; --my: 0; background: #000;
     -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
   .half { position: absolute; inset: 0; overflow: hidden; }
   /* Each game's key art sits in a window the size of its half, so its subject stays centred when the seam leans. */
-  .half .bg { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover; transform: scale(calc(1.07 - var(--p, 0) * .07)); transform-origin: 50% 40%; transition: left .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), filter .5s; }
-  .elden .bg { left: 0; width: var(--seam); object-position: 50% 30%; filter: brightness(.95) saturate(1.05); }
-  .e33 .bg { left: var(--seam); width: calc(100% - var(--seam)); object-position: 50% 40%; filter: brightness(.75); }
-  .games[data-lean="elden"] .e33 .bg, .games[data-lean="e33"] .elden .bg { filter: brightness(.45) saturate(.7); }
-  .half::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0,0,0,.92), rgba(0,0,0,.62) 22%, rgba(0,0,0,.18) 44%, rgba(0,0,0,.1) 58%, rgba(0,0,0,.4) 76%, rgba(0,0,0,.88)); }
+  .half .bg { position: absolute; top: 0; height: 100%; max-width: none; object-fit: cover;
+    transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -7px), 0) scale(calc(1.09 - var(--p, 0) * .06));
+    transform-origin: 50% 40%; transition: left .55s cubic-bezier(.2,.8,.2,1), width .55s cubic-bezier(.2,.8,.2,1), filter .5s, transform .25s ease-out; }
+  .elden .bg { left: 0; width: var(--seam); object-position: 50% 30%; filter: brightness(.98) saturate(1.08); }
+  .e33 .bg { left: var(--seam); width: calc(100% - var(--seam)); object-position: 50% 40%; filter: brightness(.82) saturate(1.06); }
+  .games[data-lean="elden"] .elden .bg { filter: brightness(1.08) saturate(1.16); }
+  .games[data-lean="e33"] .e33 .bg { filter: brightness(.95) saturate(1.16); }
+  .games[data-lean="elden"] .e33 .bg, .games[data-lean="e33"] .elden .bg { filter: brightness(.42) saturate(.68); }
+  .half::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0,0,0,.9), rgba(0,0,0,.55) 22%, rgba(0,0,0,.14) 44%, rgba(0,0,0,.08) 58%, rgba(0,0,0,.45) 74%, rgba(0,0,0,.92)); }
+  /* Atmospheric key light + particles per world, active while the games scene is on screen. */
+  .half .aura { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .55; transition: opacity .5s; }
+  .elden .aura { background: radial-gradient(65% 55% at 25% 42%, rgba(242,201,107,.22), transparent 70%); }
+  .e33 .aura { background: radial-gradient(65% 55% at 75% 44%, rgba(235,96,88,.22), transparent 70%); }
+  .games[data-lean="elden"] .elden .aura, .games[data-lean="e33"] .e33 .aura { opacity: 1; }
+  .games[data-lean="elden"] .e33 .aura, .games[data-lean="e33"] .elden .aura { opacity: .18; }
+  .motes { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .motes i { position: absolute; left: var(--x); top: var(--y); width: var(--sz); height: var(--sz); opacity: 0; will-change: transform, opacity; }
+  .embers i { border-radius: 50%; background: radial-gradient(circle, #fff3c4, #f2b749 60%, transparent); box-shadow: 0 0 10px rgba(242,190,80,.8); }
+  .petals i { width: calc(var(--sz) * 1.45); height: calc(var(--sz) * .9); border-radius: 75% 25% 70% 30%; background: linear-gradient(135deg, #ffd6d0, #d94c4c); box-shadow: 0 0 8px rgba(225,85,80,.45); }
+  .games.on .embers i { animation: ember-rise var(--d) linear var(--dl) infinite; }
+  .games.on .petals i { animation: petal-drift var(--d) ease-in-out var(--dl) infinite; }
+  @keyframes ember-rise { 0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; } 18% { opacity: .85; } 80% { opacity: .5; } 100% { transform: translate3d(var(--dx), -140px, 0) scale(1.1); opacity: 0; } }
+  @keyframes petal-drift { 0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; } 18% { opacity: .8; } 80% { opacity: .55; } 100% { transform: translate3d(var(--dx), 130px, 0) rotate(170deg); opacity: 0; } }
+  .elden { clip-path: inset(0 calc(100% - var(--seam)) 0 0); }
   .e33 { clip-path: inset(0 0 0 var(--seam)); }
   /* The seam starts below the headline and draws itself down as the scene arrives. */
-  .seam { position: absolute; z-index: 3; top: 40%; bottom: 0; left: var(--seam); width: 1px; transform-origin: top; transform: scaleY(var(--in)); background: linear-gradient(transparent, rgba(255,236,210,.75) 25%, rgba(255,236,210,.75) 70%, transparent); box-shadow: 0 0 22px 1px rgba(255,214,160,.45); }
-  .e33, .seam, .game { transition: clip-path .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1), opacity .4s; }
-  .game { position: absolute; z-index: 2; top: 80%; transform: translate(-50%, calc(-50% + (1 - var(--in)) * 60px)); opacity: var(--in); text-align: center; white-space: nowrap; }
+  .seam { position: absolute; z-index: 3; top: 38%; bottom: 0; left: var(--seam); width: 1px; transform-origin: top; transform: scaleY(var(--in)); background: linear-gradient(transparent, rgba(255,236,210,.88) 22%, rgba(255,236,210,.88) 72%, transparent); box-shadow: 0 0 28px 2px rgba(255,214,150,.55); }
+  .elden, .e33, .seam, .game { transition: clip-path .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1), opacity .4s, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .game { position: absolute; z-index: 2; top: 74%; transform: translate(-50%, calc(-50% + (1 - var(--in)) * 60px)); opacity: var(--in); text-align: center; white-space: nowrap; }
   .e33 .game { transform: translate(-50%, calc(-50% + (1 - var(--in2, var(--in))) * 60px)); opacity: var(--in2, var(--in)); }
   .elden .game { left: calc(var(--seam) / 2); }
   .e33 .game { left: calc(50% + var(--seam) / 2); }
-  .game b { display: block; font: 700 clamp(28px, 2.8vw, 42px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(0,0,0,.8); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-  .game span { display: block; margin-top: 12px; color: rgba(255,255,255,.85); text-shadow: 0 1px 12px rgba(0,0,0,.8); transition: color .3s; }
+  .game .kicker-tag { display: block; margin-bottom: 8px; font: 500 11px/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.62); text-shadow: 0 1px 10px rgba(0,0,0,.85); transition: color .3s; }
+  .game b { display: block; font: 700 clamp(28px, 2.8vw, 42px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(0,0,0,.85); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .game span { display: block; margin-top: 10px; color: rgba(255,255,255,.8); text-shadow: 0 1px 12px rgba(0,0,0,.85); transition: color .3s; }
   /* Kunal's own numbers for Elden Ring, in the game-ish mono of the PSN pill; they count up as the scene arrives. */
   .game .stat { font: 500 13px/1.4 "JetBrains Mono", monospace; letter-spacing: .14em; }
-  .game .stat em { font-style: normal; font-weight: 700; color: #f2c96b; }
+  .game .stat em { font-style: normal; font-weight: 700; color: #fff; transition: color .3s; }
   .game .line { width: 26ch; margin-left: auto; margin-right: auto; white-space: normal; font-size: 17px; line-height: 1.45; }
+  .games[data-lean="elden"] .elden .game { transform: translate(-50%, calc(-50% - 6px)); }
+  .games[data-lean="e33"] .e33 .game { transform: translate(-50%, calc(-50% - 6px)); }
   .games[data-lean="elden"] .elden .game b, .games[data-lean="e33"] .e33 .game b { transform: scale(1.08); }
-  .games[data-lean="elden"] .elden .game span, .games[data-lean="e33"] .e33 .game span { color: var(--mint); }
-  .games[data-lean="elden"] .e33 .game, .games[data-lean="e33"] .elden .game { opacity: .55; }
+  .games[data-lean="elden"] .elden .game .kicker-tag, .games[data-lean="e33"] .e33 .game .kicker-tag,
+  .games[data-lean="elden"] .elden .game .stat em, .games[data-lean="e33"] .e33 .game .stat em { color: var(--mint); }
+  .games[data-lean="elden"] .e33 .game, .games[data-lean="e33"] .elden .game { opacity: .5; }
   .games .words { grid-template-columns: 1fr; text-align: center; }
-  .psn { position: absolute; z-index: 3; left: 50%; bottom: 5vh; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: rgba(0,0,0,.75); border: 1px solid rgba(255,255,255,.32); color: #fff; font-size: 15px; white-space: nowrap; box-shadow: 0 12px 30px -10px rgba(0,0,0,.8); transition: border-color .3s, color .3s; }
+  .psn { position: absolute; z-index: 3; left: 50%; bottom: 5vh; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; background: rgba(0,0,0,.78); border: 1px solid rgba(255,255,255,.36); color: #fff; font-size: 15px; white-space: nowrap; box-shadow: 0 12px 30px -10px rgba(0,0,0,.85); transition: border-color .3s, color .3s; }
   .psn:hover { border-color: var(--mint); color: var(--mint); }
-  .psn i { font: 500 11px/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .14em; color: rgba(255,255,255,.6); }
+  .psn i { font: 500 11px/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .14em; color: rgba(255,255,255,.8); }
 
   /* 05 People: six photos, as on the original. Hover the group shot to meet the boys. */
   .bento { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1.7fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: min(54vh, 580px); }
@@ -169,38 +196,46 @@
   footer.foot { position: relative; z-index: 1; }
 
   @media (max-width: 820px) {
+    .opening-scene { padding: 0 6vw 8vh; }
+    .also { margin-top: 22px; }
     .words { gap: 12px; padding: 96px 20px 0; }
     .words p { font-size: 16px; }
+    .books .frame, .posters .frame { padding: 110px 0 72px; gap: 36px; }
     .wallgrid { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 20px; }
     .poster:nth-child(n+21) { display: none; }
     .track { padding-left: 20px; gap: 12px; }
     .book img { height: 26vh; }
     /* Games stack top and bottom on phones; the seam runs across. */
     .games .frame { --seam: 50%; }
+    .elden { clip-path: inset(0 0 calc(100% - var(--seam)) 0); }
     .e33 { clip-path: inset(var(--seam) 0 0 0); }
     .seam { left: 0; right: 0; top: var(--seam); bottom: auto; width: auto; height: 1px; transform-origin: left; transform: scaleX(var(--in)); background: linear-gradient(90deg, transparent, rgba(255,236,210,.75) 25%, rgba(255,236,210,.75) 75%, transparent); }
     .elden .bg { left: 0; top: 0; width: 100%; height: var(--seam); }
     .e33 .bg { left: 0; top: var(--seam); width: 100%; height: calc(100% - var(--seam)); }
+    .elden::after { background: linear-gradient(rgba(0,0,0,.92), rgba(0,0,0,.64) 22%, rgba(0,0,0,.28) 28%, rgba(0,0,0,.82) 38%, rgba(0,0,0,.9) 50%, transparent 56%); }
+    .e33::after { background: linear-gradient(transparent 48%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.9) 82%, rgba(0,0,0,.95)); }
     .game { left: 50% !important; }
-    .elden .game { top: calc(var(--seam) - 8%); }
-    .e33 .game { top: 84%; }
+    .elden .game { top: calc(var(--seam) - 10%); }
+    .e33 .game { top: 79%; }
+    .game .kicker-tag { margin-bottom: 6px; font-size: 10px; }
     .game b { font-size: 24px; } .game .stat { font-size: 11px; letter-spacing: .1em; } .game .line { font-size: 14px; width: 22ch; }
     .games .words h2 { font-size: 34px; }
     .psn { bottom: 3vh; font-size: 14px; }
     /* People flows instead of pinning: big photo, then two by two. */
     .people { height: auto !important; }
-    .people .frame { position: relative; height: auto; overflow: visible; padding: 96px 0 40px; }
+    .people .frame { position: relative; height: auto; overflow: visible; padding: 96px 0 40px; gap: 32px; }
     .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; height: auto; padding: 0 20px; gap: 10px; }
     .ph { aspect-ratio: 4 / 3; } .ph.big { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 10; }
     .hello { padding: 90px 20px 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .circled path { animation: none; stroke-dashoffset: 0; }
+    .circled path, .mk path { animation: none; stroke-dashoffset: 0; }
     .words > * { opacity: 1; transform: none; }
     .ph { opacity: 1; transform: none; }
     .poster { opacity: 1; transform: none; }
     .shelf { overflow-x: auto; }
     .games .frame { --in: 1; }
+    .motes { display: none; }
   }
 </style>
 </head>
@@ -261,15 +296,19 @@
     <div class="frame" id="split">
       <div class="half elden">
         <img class="bg" src="./site/img/stack/elden-hero.jpg" alt="Elden Ring key art: a knight kneels beneath the burning Elden Ring" />
-        <div class="game"><b>Elden Ring</b><span class="stat"><em data-count="142">142</em> HRS · PLATINUM · ~<em data-count="600">600</em> DEATHS</span></div>
+        <div class="aura" aria-hidden="true"></div>
+        <div class="motes embers" id="embers" aria-hidden="true"></div>
+        <div class="game"><i class="kicker-tag">ACTION RPG · PS5</i><b>Elden Ring</b><span class="stat"><em data-count="142">142</em> HRS · PLATINUM · ~<em data-count="600">600</em> DEATHS</span></div>
       </div>
       <div class="half e33">
         <img class="bg" src="./site/img/stack/e33-hero.jpg" alt="Clair Obscur: Expedition 33 key art: the expedition faces the Paintress's monolith" />
-        <div class="game"><b>Expedition 33</b><span class="line">A touching story, and a new kind of gameplay.</span></div>
+        <div class="aura" aria-hidden="true"></div>
+        <div class="motes petals" id="petals" aria-hidden="true"></div>
+        <div class="game"><i class="kicker-tag">TURN-BASED PARRY · PS5</i><b>Expedition 33</b><span class="line">A touching story, and a new kind of gameplay.</span></div>
       </div>
       <div class="seam" aria-hidden="true"></div>
       <div class="words">
-        <div><small>When I need a break</small><h2>I play games that fight back</h2></div>
+        <div><small>When I need a break</small><h2>I play games that <span class="mk slash">fight back<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 24 C 84 12, 206 8, 294 18 M28 33 C 110 23, 200 21, 272 27"/></svg></span></h2></div>
       </div>
       <button class="psn" id="psn" type="button" aria-label="Add me on PSN: copy my ID, bionic-depth80"><i>ADD ME ON PSN</i><span>bionic-depth80</span><i id="psn-hint">COPY</i></button>
     </div>
@@ -405,8 +444,21 @@
   document.addEventListener('click', e => { if (!shelf.contains(e.target)) close() })
   addEventListener('keydown', e => { if (e.key === 'Escape') close() })
 
-  // ---- Games: the seam, and the PSN ID that copies itself.
+  // ---- Games: the seam, per-world particles + parallax, and the PSN ID that copies itself.
   const split = $('split'), gamesScene = split.closest('.scene'), counts = [...split.querySelectorAll('[data-count]')]
+  const seedMotes = (el, n, cls) => {
+    el.innerHTML = Array.from({ length: n }, (_, k) => {
+      const x = 6 + (k * 23) % 88
+      const y = cls === 'embers' ? (24 + (k * 19) % 68) : (16 + (k * 21) % 68)
+      const sz = (3 + (k % 4) * 1.4).toFixed(1)
+      const d = (4.2 + (k % 5) * 0.9).toFixed(1)
+      const dl = (-((k * 0.7) % 5)).toFixed(2)
+      const dx = `${((k % 2 ? 1 : -1) * (12 + (k % 4) * 9))}px`
+      return `<i style="--x:${x}%;--y:${y}%;--sz:${sz}px;--d:${d}s;--dl:${dl}s;--dx:${dx}"></i>`
+    }).join('')
+  }
+  seedMotes($('embers'), 18, 'embers')
+  seedMotes($('petals'), 18, 'petals')
   let seamBase = 50, lean = 0
   const phone = matchMedia('(max-width: 820px)')
   const setSeam = () => {
@@ -417,10 +469,17 @@
   split.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || phone.matches) return
     const r = split.getBoundingClientRect(), at = (e.clientX - r.left) / r.width * 100
-    const next = at < seamBase + lean ? 7 : -7
+    const next = at < seamBase + lean ? 9 : -9
     if (next !== lean) { lean = next; setSeam() }
+    if (!reduce) {
+      split.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3))
+      split.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3))
+    }
   })
-  split.addEventListener('pointerleave', () => { lean = 0; setSeam() })
+  split.addEventListener('pointerleave', () => {
+    lean = 0; setSeam()
+    split.style.setProperty('--mx', '0'); split.style.setProperty('--my', '0')
+  })
   $('psn').addEventListener('click', async () => {
     const hint = $('psn-hint')
     try { await navigator.clipboard.writeText('bionic-depth80'); hint.textContent = 'COPIED' } catch { hint.textContent = 'bionic-depth80' }
@@ -432,11 +491,11 @@
   let api = null, heroY = 0
   const LIFE = [
     // [word, colour (from the chapter's light), picture, picture focus]
-    ['lifting', '#ffd65a', 'url(./site/img/goku-super-saiyan-poster.jpg)', '50% 30%'],
-    ['books', '#f1dcb4', 'url(./site/img/book_1.jpg)', '50% 45%'],
-    ['games', '#ff8a5c', 'url(./site/img/stack/e33-hero.jpg)', '55% 45%'],
-    ['anime', '#ff8a2a', 'url(./site/img/naruto_01.png)', '50% 58%'],
-    ['people', '#ffb894', 'url(./site/img/stack/people.jpg)', '50% 55%'],
+    ['lifting', '#ffd65a', 'url(./site/img/stack/blob-lifting.jpg)', '50% 45%'],
+    ['books', '#f1dcb4', 'url(./site/img/stack/blob-books.jpg)', '50% 50%'],
+    ['games', '#ff8a5c', 'url(./site/img/stack/blob-games.jpg)', '50% 50%'],
+    ['anime', '#ff8a2a', 'url(./site/img/stack/blob-anime.jpg)', '50% 50%'],
+    ['people', '#ffb894', 'url(./site/img/stack/blob-people.jpg)', '50% 45%'],
   ]
   const slot = $('slot')
   slot.innerHTML = LIFE.map(([w, c, img, pos], k) => `<span class="w${k ? '' : ' now'}" style="--c:${c};--img:${img};--pos:${pos}">${w}<span class="blob"></span></span>`).join('')
