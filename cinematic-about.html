@@ -48,12 +48,9 @@
   .scene.on .words > * { opacity: 1; transform: none; }
   .scene.on .words > :nth-child(2) { transition-delay: .12s; }
 
-  /* 01 Lift: three takes on "Super" live in site/lift.css; "Super" catches fire on hover, as on the original. */
+  /* Lift: the font weight training scene lives in site/lift.css. */
   .super { position: relative; display: inline-block; color: var(--mint); cursor: default; }
-  .super::before { content: ""; position: absolute; z-index: -1; left: -14%; right: -14%; bottom: -8%; height: 150%; background: url(./site/img/about/flames.gif) bottom / contain no-repeat; opacity: 0; transition: opacity .25s; }
-  .super:hover::before, .super.lit::before { opacity: 1; }
   .lift.gold .words h2 .super { color: #ffe27a; text-shadow: 0 0 28px rgba(255,200,60,.7); }
-  .lift.gold .super::before { opacity: 0; }
 
   /* 02 Books / 04 Anime: the strip pans edge to edge while the scene is pinned. */
   .pan { position: absolute; z-index: 2; left: 0; bottom: 9vh; display: flex; gap: 18px; padding-left: 48px; will-change: transform; }
