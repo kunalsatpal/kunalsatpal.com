@@ -114,6 +114,18 @@
   .build:hover h3, .build:focus-visible h3 { color: var(--mint); }
   .build:hover .light::before { --zoom: 1.08; --drift: -16px; }
   .build:hover .screen { transform: translate(-50%, calc(-50% - 10px)) perspective(1600px) rotateX(4deg) rotateZ(0deg) scale(1.03); }
+  /* Experiments, kept short: the builds on wider, smaller stages with one line each; the case study
+     as one wide row, its picture beside its words. (Writing reuses .build, so these stay scoped.) */
+  #builds .builds { gap: 36px 24px; margin-top: 44px; }
+  #builds .build .stage { aspect-ratio: 16 / 9; }
+  #builds .build .screen { width: 70%; top: 53%; }
+  #builds .build h3 { margin-top: 14px; font-size: 19px; }
+  #builds .build p { margin-top: 4px; font-size: 15px; }
+  #builds .build.case { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 44px; margin-top: 0; }
+  #builds .build.case .stage { grid-row: 1 / -1; aspect-ratio: 2 / 1; }
+  #builds .build.case .screen { width: 56%; top: 54%; }
+  #builds .build.case h3 { grid-row: 2; margin-top: 0; font-size: clamp(26px, 2.4vw, 34px); }
+  #builds .build.case p { grid-row: 3; margin-top: 10px; font-size: 17px; }
 
   /* ---------- Many hats, calmed: one frame per tile with its picture flush on top, equal tiles four to a row,
      one title size, every picture the same height and the same dim monochrome ---------- */
@@ -146,6 +158,17 @@
     .builds { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; } .build, .build.case { grid-column: auto; } .build.case .stage { aspect-ratio: 16 / 10; } .build.case .screen { width: 78%; }
     .build h3 { margin-top: 16px; } .build p { font-size: 16px; }
     .builds.posts { grid-template-columns: 1fr; }
+    /* Phones: the case study stacks; each build is a short row, thumbnail beside its words. */
+    #builds .builds { gap: 18px; margin-top: 36px; }
+    #builds .build.case { display: block; margin-bottom: 14px; }
+    #builds .build.case .stage { aspect-ratio: 16 / 10; }
+    #builds .build.case .screen { width: 78%; }
+    #builds .build.case h3 { margin-top: 16px; font-size: 24px; } #builds .build.case p { margin-top: 6px; font-size: 16px; }
+    #builds .build:not(.case) { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; }
+    #builds .build:not(.case) .stage { grid-row: 1 / -1; aspect-ratio: 4 / 3; border-radius: 14px; }
+    #builds .build:not(.case) .screen { width: 86%; }
+    #builds .build:not(.case) h3 { grid-row: 2; margin-top: 0; padding: 0; font-size: 17px; }
+    #builds .build:not(.case) p { grid-row: 3; padding: 0; font-size: 14px; }
     .hb { gap: 10px; } .hb-t { flex-basis: calc((100% - 10px) / 2); border-radius: 16px; }
     .hb-v, .a-pd .hb-v { height: 84px; aspect-ratio: auto; }
     .hb-c, .a-pd .hb-c { padding: 12px 12px 14px; }
