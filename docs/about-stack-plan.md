@@ -106,11 +106,9 @@ Final:
 - **Nothing is clickable.** The slot's width animates so the centred line re-centres smoothly. Screen readers get one sentence through `aria-label`.
 - The green "About me" pill is removed. `.opening-scene` is `position: relative`, which also fixes the SCROLL cue.
 
-**Update, 13 Dec: giant "work" shrinks into the headline (Kunal picked A + C from four rendered mocks, then cut C).** Rejected before it: "Laptop closes" (built and seen, "not good") and an "After 6 pm" clock (built and committed as 3297984, then superseded). The mocks are in `_opening-mocks/` (untracked).
-- The pinned scene is 260vh (`#opening` > `.ofr`). It opens on "work" filling about 80% of the screen width, with a small "Life is more than" above it.
-- Scrolling (op 0–.42) shrinks "work" into its place in the headline. A FLIP is measured in `measure()`, with the scale interpolated in log space. When it lands, the mint circle draws (`h1.landed`).
-- The giant-word stack that followed (LIFTING / BOOKS / … in chapter colours) was built, then cut ("don't need this frame, doesn't look nice"). The scene ends on the full-size centred headline, which fades as lift arrives. It's 200vh long; the shrink runs over op 0–.55. On phones the headline wraps, with "work" on line two.
-- The "It's also ___" line, blobs, clock and laptop are all gone. `site/img/stack/blob-*.jpg` are now unused.
+**Update, 13 Dec: WORK in photos (Kunal's call).** No transition. The opening is a still 100vh screen: "Life is more than" above a giant WORK (Inter Tight 900, `min(27vw, 50vh)`, 30vw on phones). Each letter is clipped from a photo with `background-clip: text`: **W** `people.jpg`, **O** `books-wall.jpg` (12 covers tiled), **R** the Goku push-up, **K** `elden-hero.jpg`. It drifts up and fades as you scroll. Tried and dropped on the way here: the laptop, the "After 6 pm" clock (3297984), "work" shrinking into the headline, and the giant word stack.
+
+**Shelf fix, 13 Dec:** a cover drifting under a resting cursor used to open its note and stop the shelf ("the horizontal scroll is gone"). Now only a real mouse move opens a note, and scrolling the page closes it.
 
 ## 5. Words alignment, every scene · ready
 
@@ -134,7 +132,7 @@ Final:
 
 1. **Review the last two builds on screen** (not yet seen by Kunal):
    - Games: the stats line and count-up, the E33 line, the darker headline band, the brighter "ADD ME ON PSN" pill, the slow art drift.
-   - Opening: giant "work" shrinking into the headline. Check the pin length (200vh).
+   - Opening: WORK in photos. Check the R crop (Goku push-up) and whether the letters read on phones.
 2. ~~Opening tweaks~~: done by the other agent in 4edfb29 (tight blob crops, a quieter "It's also" line, a more uneven blob).
 3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
 4. **Still undecided:**
