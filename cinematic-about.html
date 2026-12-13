@@ -37,7 +37,9 @@
   .opening-scene h1 { display: grid; justify-items: center; }
   .opening-scene h1 .lead { font: 700 clamp(28px, 3.4vw, 54px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; }
   .photo-word { display: flex; margin-top: 1vh; font: 900 min(27vw, 50vh)/.86 "Inter Tight", sans-serif; letter-spacing: -0.03em; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
-  .photo-word span { background: var(--img) var(--pos, center) / cover; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  /* One warm duotone over all four photos (the image's light and shade, the opening's orange), so they read as one word. */
+  .photo-word span { background-image: var(--img), linear-gradient(#ffc08a, #ff7a3a); background-position: var(--pos, center), center; background-size: cover, cover;
+    background-blend-mode: luminosity, normal; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
   .cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .16em; }
 
   /* ---------- Scenes: tall sections whose inner frame stays pinned while you scroll through ---------- */
