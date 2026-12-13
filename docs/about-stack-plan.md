@@ -106,10 +106,10 @@ Final:
 - **Nothing is clickable.** The slot's width animates so the centred line re-centres smoothly. Screen readers get one sentence through `aria-label`.
 - The green "About me" pill is removed. `.opening-scene` is `position: relative`, which also fixes the SCROLL cue.
 
-**Update, 13 Dec: giant "work" → the five words (Kunal picked A + C from four rendered mocks).** Rejected before it: "Laptop closes" (built and seen, "not good") and an "After 6 pm" clock (built and committed as 3297984, then superseded). The mocks are in `_opening-mocks/` (untracked).
+**Update, 13 Dec: giant "work" shrinks into the headline (Kunal picked A + C from four rendered mocks, then cut C).** Rejected before it: "Laptop closes" (built and seen, "not good") and an "After 6 pm" clock (built and committed as 3297984, then superseded). The mocks are in `_opening-mocks/` (untracked).
 - The pinned scene is 260vh (`#opening` > `.ofr`). It opens on "work" filling about 80% of the screen width, with a small "Life is more than" above it.
 - Scrolling (op 0–.42) shrinks "work" into its place in the headline. A FLIP is measured in `measure()`, with the scale interpolated in log space. When it lands, the mint circle draws (`h1.landed`).
-- Then LIFTING / BOOKS / GAMES / ANIME / PEOPLE rise in, huge and uppercase, each in its chapter colour, staggered (op .4+). Everything fades out over op .9–1.
+- The giant-word stack that followed (LIFTING / BOOKS / … in chapter colours) was built, then cut ("don't need this frame, doesn't look nice"). The scene ends on the full-size centred headline, which fades as lift arrives. It's 200vh long; the shrink runs over op 0–.55. On phones the headline wraps, with "work" on line two.
 - The "It's also ___" line, blobs, clock and laptop are all gone. `site/img/stack/blob-*.jpg` are now unused.
 
 ## 5. Words alignment, every scene · ready
@@ -134,7 +134,7 @@ Final:
 
 1. **Review the last two builds on screen** (not yet seen by Kunal):
    - Games: the stats line and count-up, the E33 line, the darker headline band, the brighter "ADD ME ON PSN" pill, the slow art drift.
-   - Opening: giant "work" → five words. Get Kunal's reaction on the pin length (260vh) and the timing of the word stagger.
+   - Opening: giant "work" shrinking into the headline. Check the pin length (200vh).
 2. ~~Opening tweaks~~: done by the other agent in 4edfb29 (tight blob crops, a quieter "It's also" line, a more uneven blob).
 3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
 4. **Still undecided:**
