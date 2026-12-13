@@ -5,7 +5,8 @@
   {
    "t": "img",
    "src": "./site/cases/m/e2601e5a53.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/e2601e5a53-dark.png"
   },
   {
    "t": "h3",
@@ -18,12 +19,19 @@
   {
    "t": "img",
    "src": "./site/cases/m/c14069a3df.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/c14069a3df-dark.png",
+   "art": "clock",
+   "title": "Research",
+   "width": 1800,
+   "height": 420,
+   "hour": "1st Hour"
   },
   {
    "t": "img",
    "src": "./site/cases/m/620c517750.png",
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/620c517750-dark.png"
   },
   {
    "t": "h",
@@ -69,7 +77,13 @@
   {
    "t": "img",
    "src": "./site/cases/m/13ee88c1c4.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/13ee88c1c4-dark.png",
+   "art": "clock",
+   "title": "Synthesis",
+   "width": 1800,
+   "height": 420,
+   "hour": "2nd Hour"
   },
   {
    "t": "h3",
@@ -82,7 +96,8 @@
   {
    "t": "img",
    "src": "./site/cases/m/368c3e3cc7.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/368c3e3cc7-dark.png"
   },
   {
    "t": "h",
@@ -96,32 +111,49 @@
   {
    "t": "img",
    "src": "./site/cases/m/6a59c8b0e7.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/6a59c8b0e7-dark.png",
+   "art": "clock",
+   "title": "Brainstorming",
+   "width": 1800,
+   "height": 936,
+   "hour": "3rd Hour",
+   "notesBox": "175 184 550 265"
   },
   {
    "t": "img",
    "src": "./site/cases/m/fbe4b651bf.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/fbe4b651bf-dark.png"
   },
   {
    "t": "img",
    "src": "./site/cases/m/09f7654be4.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/09f7654be4-dark.png",
+   "art": "clock",
+   "title": "Working on the details",
+   "width": 1800,
+   "height": 420,
+   "hour": "Final Hour"
   },
   {
    "t": "img",
    "src": "./site/cases/m/51d41f3244.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/51d41f3244-dark.png"
   },
   {
    "t": "img",
    "src": "./site/cases/m/12d3cba6cf.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/12d3cba6cf-dark.png"
   },
   {
    "t": "img",
    "src": "./site/cases/m/37459532c3.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/37459532c3-dark.png"
   },
   {
    "t": "h3",
@@ -140,7 +172,13 @@
   {
    "t": "img",
    "src": "./site/cases/m/b17acd74db.png",
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/b17acd74db-dark.png",
+   "art": "clock",
+   "title": "Time to test",
+   "width": 1800,
+   "height": 744,
+   "notesBox": "239 186 422 180"
   },
   {
    "t": "h",

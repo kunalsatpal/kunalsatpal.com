@@ -37,7 +37,8 @@
    "src": "./site/cases/m/a439890881.png",
    "width": 1800,
    "height": 264,
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/a439890881-dark.png"
   },
   {
    "t": "h3",
@@ -52,14 +53,26 @@
    "src": "./site/cases/m/e4be2e07d9.png",
    "width": 1800,
    "height": 614,
-   "size": "large"
+   "size": "large",
+   "art": "audiences",
+   "items": [
+    [
+     "Value eater",
+     "Looks for offers when choosing a restaurant."
+    ],
+    [
+     "Casual value seeker",
+     "Chooses a restaurant first and welcomes a discount."
+    ]
+   ]
   },
   {
    "t": "img",
    "src": "./site/cases/m/32a692e04f.png",
    "width": 1800,
    "height": 534,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/32a692e04f-dark.png"
   },
   {
    "t": "h3",
@@ -70,14 +83,30 @@
    "src": "./site/cases/m/ab07f3c163.png",
    "width": 1800,
    "height": 772,
-   "size": "bleed"
+   "size": "bleed",
+   "art": "funnel",
+   "pair": true,
+   "title": "Funnel 1",
+   "points": [
+    "The home page entry point got a click rate of about 9%.",
+    "Around 88% of users saw just one offer. In studies, people said there were too few deals.",
+    "New users visited three times as often as the overall audience, but dropped off before ordering.",
+    "Conversion was half that of GoFood discovery."
+   ]
   },
   {
    "t": "img",
    "src": "./site/cases/m/637bd31945.png",
    "width": 1800,
    "height": 604,
-   "size": "bleed"
+   "size": "bleed",
+   "art": "funnel",
+   "title": "Funnel 2",
+   "points": [
+    "Only about 1% clicked. Even people looking for offers missed the promo tab.",
+    "Sessions converted at about the same rate as the main GoFood funnel. We expected higher conversion for offers.",
+    "Repeated collections made it hard to see what each one offered."
+   ]
   },
   {
    "t": "h",
@@ -88,7 +117,8 @@
    "src": "./site/cases/m/031ccfb28d.png",
    "width": 1800,
    "height": 600,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/031ccfb28d-dark.png"
   },
   {
    "t": "h",
@@ -108,7 +138,9 @@
    "src": "./site/cases/m/2556330ad5.png",
    "width": 1800,
    "height": 600,
-   "size": "bleed"
+   "size": "bleed",
+   "art": "plan",
+   "text": "The project made it into the plan for the first half of 2023."
   },
   {
    "t": "h",
@@ -123,28 +155,54 @@
    "src": "./site/cases/m/6b4c9bc807.png",
    "width": 1800,
    "height": 872,
-   "size": "large"
+   "size": "large",
+   "art": "promo",
+   "part": "top",
+   "title": "Value recall",
+   "points": [
+    "I put the strongest offers first so people could quickly compare deals and remember them later."
+   ]
   },
   {
    "t": "img",
    "src": "./site/cases/m/3e631ada55.png",
    "width": 1800,
    "height": 658,
-   "size": "large"
+   "size": "large",
+   "art": "promo",
+   "title": "Targeted promos",
+   "points": [
+    "Offers on repeat orders converted better than any other collection on the previous page.",
+    "I proposed a dedicated space for vouchers from each person\u2019s favourite restaurants."
+   ]
   },
   {
    "t": "img",
    "src": "./site/cases/m/fe097928ad.png",
    "width": 1800,
    "height": 854,
-   "size": "large"
+   "size": "large",
+   "art": "promo",
+   "part": "chart",
+   "title": "Innovation hub",
+   "points": [
+    "I used click and conversion data to remove duplicate collections and give the strongest ones more space.",
+    "I kept room for campaigns and new types of offers."
+   ]
   },
   {
    "t": "img",
    "src": "./site/cases/m/015bab93a4.png",
    "width": 1800,
    "height": 764,
-   "size": "large"
+   "size": "large",
+   "art": "promo",
+   "part": "bottom",
+   "title": "Infinite list",
+   "points": [
+    "I wanted to test whether showing more options would keep people exploring and lead to more orders.",
+    "An endless feed let people keep browsing offers without hitting a dead end."
+   ]
   },
   {
    "t": "h",
@@ -159,7 +217,8 @@
    "src": "./site/cases/m/c218e908be.png",
    "width": 1800,
    "height": 978,
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/c218e908be-dark.png"
   },
   {
    "t": "h",
@@ -174,7 +233,8 @@
    "src": "./site/cases/m/0184c04852.png",
    "width": 1800,
    "height": 696,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/0184c04852-dark.png"
   },
   {
    "t": "h",
@@ -185,7 +245,26 @@
    "src": "./site/cases/m/85fcee7281.png",
    "width": 1800,
    "height": 670,
-   "size": "bleed"
+   "size": "bleed",
+   "art": "results",
+   "items": [
+    [
+     "2.5\u00d7",
+     "Visits to the promo page"
+    ],
+    [
+     "1.5\u00d7",
+     "Page conversions"
+    ],
+    [
+     "5\u00d7",
+     "Ad revenue from the promo page"
+    ],
+    [
+     "4%",
+     "Incremental session conversions"
+    ]
+   ]
   },
   {
    "t": "h",
@@ -193,14 +272,15 @@
   },
   {
    "t": "p",
-   "html": "Though the final output was positive, it was critical to understand what was driving those results and formulate the next steps. Some concepts performed exceptionally well, while others led to a decline. The next steps involved utilizing all the learnings to further optimize different shuffles for various cohortsh"
+   "html": "Though the final output was positive, it was critical to understand what was driving those results and formulate the next steps. Some concepts performed exceptionally well, while others led to a decline. The next steps involved utilizing all the learnings to further optimize different shuffles for various cohorts."
   },
   {
    "t": "img",
    "src": "./site/cases/m/5be17a8765.png",
    "width": 1800,
    "height": 630,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/5be17a8765-dark.png"
   }
  ]
 }

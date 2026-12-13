@@ -30,7 +30,8 @@
    "src": "./site/cases/m/25ebbb8c35.png",
    "width": 1800,
    "height": 1132,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/25ebbb8c35-dark.png"
   },
   {
    "t": "h",
@@ -45,7 +46,8 @@
    "src": "./site/cases/m/d5eef12ea2.png",
    "width": 1800,
    "height": 656,
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/d5eef12ea2-dark.png"
   },
   {
    "t": "h",
@@ -60,7 +62,8 @@
    "src": "./site/cases/m/b19cc430a3.png",
    "width": 1800,
    "height": 1116,
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/b19cc430a3-dark.png"
   },
   {
    "t": "h",
@@ -71,7 +74,8 @@
    "src": "./site/cases/m/7258367385.png",
    "width": 1800,
    "height": 1070,
-   "size": "large"
+   "size": "large",
+   "darkSrc": "./site/cases/m/7258367385-dark.png"
   },
   {
    "t": "h",
@@ -83,7 +87,7 @@
   },
   {
    "t": "p",
-   "html": "TTo boost orders, we should re-engage the 80% who don&#x27;t buy within 24 hours, as they are unlikely to convert on their own."
+   "html": "To boost orders, we should re-engage the 80% who don&#x27;t buy within 24 hours, as they are unlikely to convert on their own."
   },
   {
    "t": "h",
@@ -98,7 +102,8 @@
    "src": "./site/cases/m/6ec8a29ce0.png",
    "width": 1800,
    "height": 1662,
-   "size": "bleed"
+   "size": "bleed",
+   "art": "cart"
   },
   {
    "t": "h",
@@ -117,7 +122,8 @@
    "src": "./site/cases/m/b8277761b6.png",
    "width": 1800,
    "height": 834,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/b8277761b6-dark.png"
   },
   {
    "t": "h",
@@ -128,7 +134,8 @@
    "src": "./site/cases/m/5e880f4e1e.png",
    "width": 1800,
    "height": 724,
-   "size": "bleed"
+   "size": "bleed",
+   "darkSrc": "./site/cases/m/5e880f4e1e-dark.png"
   },
   {
    "t": "p",

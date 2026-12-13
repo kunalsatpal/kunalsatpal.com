@@ -12,6 +12,7 @@
 <style>
   /* One template for every case study and post: a lit opening shot, then the story on black.
      ?c=<key>; content from site/cases/<key>.json, framing from META below. */
+  nav.top.solid { background: linear-gradient(#000 0%, rgba(0,0,0,.95) 72%, rgba(0,0,0,.78)); }
   .progress { position: fixed; z-index: 45; top: 0; left: 0; height: 2px; width: 0; background: var(--mint); }
 
   /* ---------- Opening shot ---------- */
@@ -59,6 +60,54 @@
   .frame.large, .frame.bleed { --fx: -50%; }
   .frame img, .frame video { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff;
     box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 50px -30px rgba(0,0,0,.9); }
+  /* Dark artwork runs directly into the page, without the usual screen border. */
+  .frame img[data-dark] { background: #000; box-shadow: none; border-radius: 0; }
+  .story > .chapter { display: flex; align-items: center; justify-content: space-between; gap: 5%; }
+  .chapter + h2 { margin-top: 48px; }
+  /* Only the right side of the original chapter artwork is visible. The paper
+     is also the face, so give the ink a small pool of light underneath it. */
+  .portrait { flex: 0 0 34%; aspect-ratio: 1; background: radial-gradient(ellipse 26% 38% at 50% 58%, #dde5fa 30%, #919db3 61%, transparent); }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; clip-path: inset(1% 0 3%); filter: url(#chapter-ink); }
+  .sprint-heading { text-align: center; }
+  .sprint-heading small { display: block; margin-bottom: 10px; color: #83adff; font-size: 18px; letter-spacing: 0; }
+  .story .sprint-heading svg { width: 164px; margin: 24px auto 0; }
+  .sprint-detail { margin-top: 30px; }
+  .sprint-heading + h2 { margin-top: 54px; }
+  .insight, .audiences { margin-top: 54px; display: grid; grid-template-columns: 1fr 34%; align-items: center; gap: 8%; }
+  .story svg { display: block; width: 100%; }
+  .story h4 { font: 700 24px/1.2 "Inter Tight", sans-serif; }
+  .insight p, .audiences p, .insight ol, .results dt { margin-top: 14px; color: #bbb; font-size: 16px; line-height: 1.55; }
+  .insight ol { padding-left: 20px; }
+  .insight li + li { margin-top: 12px; }
+  .insight ol li::marker { color: #ff8278; }
+  .audiences { grid-template-columns: repeat(2, 1fr); align-items: start; gap: 32px; }
+  .audiences svg { overflow: hidden; border-radius: 14% / 21%; margin-bottom: 22px; }
+  .audiences p { margin-top: 8px; }
+  .story > .decision { display: grid; justify-items: center; gap: 16px; margin: 76px auto 0; max-width: 23ch; font: 700 clamp(26px, 3vw, 36px)/1.2 "Inter Tight", sans-serif; text-align: center; color: white; }
+  .decision svg { width: 58px; }
+  .promo-step + .promo-step { margin-top: 0; }
+  .promo-step h4 { color: #ff8278; }
+  .promo-step .sketch { width: 68%; margin-top: 20px; filter: grayscale(1) invert(1) contrast(1.1) brightness(1.55); }
+  .promo-step .chart { margin-top: 20px; border-radius: 8px; overflow: hidden; }
+  .results dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .results dl div { display: flex; flex-direction: column-reverse; justify-content: start; }
+  .results dd { font: 700 clamp(36px, 4vw, 56px)/1 "Inter Tight", sans-serif; letter-spacing: -.04em; color: #ff8278; }
+  .results dt { margin-top: 8px; }
+  .cart-study { margin-top: 48px; }
+  @media (max-width: 370px) {
+    .brand { font-size: 13px; } .links { font-size: 13px; gap: 8px; } .links .cta { padding: 5px 7px; }
+  }
+  @media (max-width: 740px) {
+    .insight, .audiences { grid-template-columns: 1fr; gap: 28px; }
+    .audiences { text-align: center; }
+    .audiences svg { max-width: 300px; margin-inline: auto; }
+    .insight > svg { width: min(76%, 230px); margin: auto; }
+    .promo-step + .promo-step { margin-top: 56px; }
+    .promo-step > svg { border-radius: 12px; overflow: hidden; }
+    .promo-step .sketch, .promo-step .chart { max-width: 320px; margin-inline: auto; }
+    .story > .chapter { font-size: clamp(24px, 6vw, 32px); margin-top: 90px; }
+    .chapter + h2 { margin-top: 36px; }
+  }
   .frame img.tall { width: auto; max-width: 100%; max-height: 84vh; margin: 0 auto; }
   .frame video { max-width: 380px; margin: 0 auto; border-radius: 30px; background: #000; }
   .frame figcaption { margin-top: 16px; text-align: center; color: var(--faint); font-size: 15px; }
@@ -150,6 +199,18 @@
 </header>
 
 <div class="chips" id="chips"></div>
+<!-- The chapter banners have pale blue or lavender paper with a full blue
+     channel. Use it for transparency and lift the navy ink on the black page. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="chapter-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values="1.55 0 -.35 0 .05
+                             0 1.65 -.32 0 .05
+                             0 0 1.45 0 .06
+                             0 0 -1.8 2 -.37"/>
+    </filter>
+  </defs>
+</svg>
 <main class="story" id="story"></main>
 <section class="next" id="next"></section>
 
@@ -157,6 +218,7 @@
 
 <script type="module">
   import { boot, reduce } from './site/js/cinematic.js'
+  import { caseArt } from './site/js/case-art.js'
   const $ = id => document.getElementById(id)
 
   // Framing for each page: palette, opening copy, results and the product that stands in the shot.
@@ -202,7 +264,7 @@
   // The original pages open on a cover image; it gives way to the opening shot (cases) or becomes it (posts).
   const ci = blocks.findIndex(b => b.t === 'img')
   const cover = ci === 0 || ci === 1 ? blocks.splice(ci, 1)[0] : null
-  const prop = meta.prop || (cover && { type: 'screen', src: cover.src })
+  const prop = meta.prop || (cover && { type: 'screen', src: cover.darkSrc || cover.src })
   if (prop) $('prop').className = 'prop ' + prop.type, $('prop').innerHTML = `<img src="${prop.src}" alt="" fetchpriority="high" />`
 
   const story = $('story'); let n = 0
@@ -213,7 +275,8 @@
     else if (b.t === 'h3') add(`<h3>${b.text}</h3>`)
     else if (b.t === 'p') { if (b.html.replace(/<[^>]+>|&nbsp;|\s/g, '')) add(`<p>${b.html}</p>`) }
     else if (b.t === 'list') add(`<${b.ordered ? 'ol' : 'ul'}>${b.items.map(x => `<li>${x}</li>`).join('')}</${b.ordered ? 'ol' : 'ul'}>`)
-    else if (b.t === 'img') add(`<figure class="frame ${b.size === 'text' ? '' : b.size || 'large'}"><img src="${b.src}" ${b.width && b.height ? `width="${b.width}" height="${b.height}"${b.height > b.width * 1.15 ? ' class="tall"' : ''}` : ''} alt="" loading="lazy" />${b.cap ? `<figcaption>${b.cap}</figcaption>` : ''}</figure>`)
+    else if (b.t === 'img' && (b.chapter || b.art)) add(caseArt(b))
+    else if (b.t === 'img') add(`<figure class="frame ${b.size === 'text' ? '' : b.size || 'large'}"><img src="${b.darkSrc || b.src}" ${b.darkSrc ? 'data-dark' : ''} ${b.width && b.height ? `width="${b.width}" height="${b.height}"${b.height > b.width * 1.15 ? ' class="tall"' : ''}` : ''} alt="" loading="lazy" />${b.cap ? `<figcaption>${b.cap}</figcaption>` : ''}</figure>`)
     else if (b.t === 'video') add(`<figure class="frame"><video src="${b.src}" muted loop playsinline autoplay></video></figure>`)
     else if (b.t === 'gallery') add(`<div class="gallery">${b.srcs.map((x, i) => b.caps ? `<figure><img src="${x}" alt="" loading="lazy" /><figcaption>${b.caps[i] || ''}</figcaption></figure>` : `<img src="${x}" alt="" loading="lazy" />`).join('')}</div>`)
     else if (b.t === 'table') add(`<div class="table">${b.rows.map(r => `<div class="r"><div class="k">${r[0] || ''}</div><div class="v">${r.slice(1).join(' ')}</div></div>`).join('')}</div>`)
