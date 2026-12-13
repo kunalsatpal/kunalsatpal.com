@@ -57,11 +57,9 @@
   .lead + .lead { margin-top: 40px; }
   .credit { margin-top: 26px; color: var(--faint); font-style: italic; font-size: 17px; }
 
-  .results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; text-align: left; }
-  .results > div { border-top: 1px solid rgba(255,255,255,.14); padding-top: 22px; }
-  .big { font: 700 64px/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; }
-  .results p { margin-top: 12px; color: var(--muted); font-size: 16px; }
-  .results small { display: block; margin-top: 6px; color: var(--faint); font-size: 14px; }
+  .results { max-width: 1080px; }
+  .results p { max-width: 21em; margin: 0 auto; color: #aaaab0; font: 600 clamp(28px, 3.3vw, 48px)/1.22 "Inter Tight", sans-serif; letter-spacing: -.025em; text-wrap: balance; }
+  .results strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
 
   /* ---------- Work: each case is a lit set with the product standing in it ---------- */
   section.wide { max-width: 1240px; }
@@ -150,8 +148,8 @@
 
   @media (max-width: 820px) {
     section { padding: 110px 20px 0; }
-    .results, .pair, .logos { grid-template-columns: 1fr 1fr; } .results > div:last-child { grid-column: span 2; }
-    .big { font-size: 52px; }
+    .results p { text-align: left; text-wrap: pretty; font-size: clamp(24px, 7.2vw, 28px); }
+    .logos { grid-template-columns: 1fr 1fr; }
     .pair { grid-template-columns: 1fr; row-gap: 72px; }
     .case > .stage { aspect-ratio: 4 / 3.4; }
     .stage.nba .screen { width: 92%; }
@@ -176,7 +174,12 @@
     .hb-term pre { font-size: 8px; } .hb-log .cells { grid-template-columns: repeat(7, 9px); grid-auto-rows: 9px; gap: 4px; }
   }
 
-
+  @media (max-width: 375px) {
+    .brand { font-size: 13px; gap: 5px; }
+    .links { font-size: 13px; gap: 9px; }
+    .links .cta { padding: 6px 9px; }
+    .email { font-size: 7.5vw; }
+  }
 
   @media (prefers-reduced-motion: reduce) { .gword::before, .gword::after { display: none; } .reveal { opacity: 1; transform: none; } .circled path { animation: none; stroke-dashoffset: 0; } }
 </style>
@@ -210,13 +213,8 @@
   </div>
 </header>
 
-<section>
-  <span class="label">Results<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
-  <div class="results">
-    <div><div class="big">220 hrs</div><p>saved for care teams, every day</p><small>Hinge Health · CareHub</small></div>
-    <div><div class="big">5×</div><p>ad revenue from a rebuilt promo journey</p><small>Gojek · GoFood</small></div>
-    <div><div class="big">4%</div><p>incremental session conversions from promo discovery</p><small>Gojek · GoFood</small></div>
-  </div>
+<section class="results" id="results" aria-label="Results">
+  <p>GoFood’s promo page brought in <strong>5×</strong> as much ad&nbsp;revenue after my redesign. At&nbsp;Hinge&nbsp;Health, I helped care teams save <strong>220 hours</strong> a&nbsp;day, worth an estimated <strong>$400K a month</strong>.</p>
 </section>
 
 <section class="wide" id="work">
