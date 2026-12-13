@@ -20,8 +20,11 @@ export function caseArt(b) {
     return `<h2 class="sprint-heading">${b.hour ? `<small>${b.hour}</small>` : ''}${b.title}${clock}</h2>${notes}`
   }
   if (b.chapter) {
+    // Preserve the paper inside each face. The outlines use the original
+    // banner coordinates, while detail() works at half the native size.
+    const portrait = detail(b, '500 0 220 220', `<path transform="scale(.5)" d="${b.portraitPath}"/>`)
     return `<h2 class="chapter"><span>${b.chapter}</span>
-      <span class="portrait" aria-hidden="true"><img src="${b.src}" alt="" loading="lazy"></span></h2>`
+      <span class="portrait">${portrait}</span></h2>`
   }
   if (b.art === 'cart') {
     const screens = detail(b, '232 48 668 760', `

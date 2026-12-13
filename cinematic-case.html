@@ -64,10 +64,8 @@
   .frame img[data-dark] { background: #000; box-shadow: none; border-radius: 0; }
   .story > .chapter { display: flex; align-items: center; justify-content: space-between; gap: 5%; }
   .chapter + h2 { margin-top: 48px; }
-  /* Only the right side of the original chapter artwork is visible. The paper
-     is also the face, so give the ink a small pool of light underneath it. */
-  .portrait { flex: 0 0 34%; aspect-ratio: 1; background: radial-gradient(ellipse 26% 38% at 50% 58%, #dde5fa 30%, #919db3 61%, transparent); }
-  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; clip-path: inset(1% 0 3%); filter: url(#chapter-ink); }
+  .portrait { flex: 0 0 34%; max-width: 210px; }
+  .portrait svg { filter: brightness(1.1) contrast(.85); }
   .sprint-heading { text-align: center; }
   .sprint-heading small { display: block; margin-bottom: 10px; color: #83adff; font-size: 18px; letter-spacing: 0; }
   .story .sprint-heading svg { width: 164px; margin: 24px auto 0; }
@@ -199,18 +197,6 @@
 </header>
 
 <div class="chips" id="chips"></div>
-<!-- The chapter banners have pale blue or lavender paper with a full blue
-     channel. Use it for transparency and lift the navy ink on the black page. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="chapter-ink" color-interpolation-filters="sRGB">
-      <feColorMatrix values="1.55 0 -.35 0 .05
-                             0 1.65 -.32 0 .05
-                             0 0 1.45 0 .06
-                             0 0 -1.8 2 -.37"/>
-    </filter>
-  </defs>
-</svg>
 <main class="story" id="story"></main>
 <section class="next" id="next"></section>
 
