@@ -27,6 +27,8 @@
   .set .games-light::before { background: radial-gradient(45% 55% at 25% 60%, rgba(236,190,80,.16), transparent 70%), radial-gradient(45% 55% at 75% 60%, rgba(222,80,60,.16), transparent 70%); }
   .set .vignette { background: radial-gradient(80% 80% at 50% 45%, transparent 50%, rgba(0,0,0,.6)); }
   .page { position: relative; z-index: 1; }
+  /* The shelf's long track must never widen the page on phones; clip (not hidden) keeps the sticky scenes working. */
+  html, body { overflow-x: clip; }
 
   /* ---------- Opening ---------- */
   /* "Life is more than" over a giant WORK, each letter cut from a photo of what else life is:
@@ -40,7 +42,10 @@
   /* One warm duotone over all four photos (the image's light and shade, the opening's orange), so they read as one word. */
   .photo-word span { background-image: var(--img), linear-gradient(#ffc08a, #ff7a3a); background-position: var(--pos, center), center; background-size: cover, cover;
     background-blend-mode: luminosity, normal; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-  .cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .16em; }
+  /* As on the home page: soft light through blinds falls across the opening, and a plain link answers the headline. */
+  .ofr .streaks { z-index: 0; inset: -10%; opacity: .14; will-change: transform; }
+  .about-cta { display: inline-block; margin-top: 5vh; font-size: 20px; transition: color .3s; }
+  .about-cta:hover { color: var(--mint); }
 
   /* ---------- Scenes: tall sections whose inner frame stays pinned while you scroll through ---------- */
   .scene { position: relative; height: var(--len, 200vh); }
@@ -184,7 +189,7 @@
 
   @media (max-width: 820px) {
     .ofr { padding: 0 6vw; }
-    .photo-word { font-size: 30vw; }
+    .photo-word { font-size: 27vw; }
     .words { gap: 12px; padding: 96px 20px 0; }
     .words p { font-size: 16px; }
     .books .frame, .posters .frame { padding: 110px 0 72px; gap: 36px; }
@@ -250,15 +255,16 @@
 <div class="page">
   <header class="opening-scene" id="opening" data-light="open">
    <div class="ofr" id="ofr">
+    <div class="streaks" id="rays"></div>
     <div class="copy" id="copy">
       <h1><span class="lead">Life is more than</span>
         <span class="photo-word" role="img" aria-label="work, spelled in photos of friends, books, lifting and games"><span style="--img:url(./site/img/stack/people.jpg);--pos:50% 35%">W</span><span style="--img:url(./site/img/stack/books-wall.jpg)">O</span><span style="--img:url(./site/img/goku-super-saiyan-poster.jpg);--pos:48% 40%">R</span><span style="--img:url(./site/img/stack/elden-hero.jpg);--pos:50% 30%">K</span></span></h1>
+      <a class="about-cta" href="#lift">See what else ↓</a>
     </div>
-    <span class="cue">SCROLL</span>
    </div>
   </header>
 
-  <section class="scene lift" data-light="lift" style="--len: 220vh">
+  <section class="scene lift" id="lift" data-light="lift" style="--len: 220vh">
     <div class="frame">
       <div class="words">
         <div><h2 class="lift-line"><span>I lift every day,</span><span>and I go <span class="super" id="super">Super</span>.</span></h2></div>
@@ -540,7 +546,7 @@
       }
     })
     lastY = y
-    if (!reduce && y < H) { copy.style.transform = `translate3d(0, ${(-y * .2).toFixed(1)}px, 0)`; copy.style.opacity = (1 - y / H * 1.3).toFixed(3) }
+    if (!reduce && y < H) { copy.style.transform = `translate3d(0, ${(-y * .2).toFixed(1)}px, 0)`; copy.style.opacity = (1 - y / H * 1.3).toFixed(3); $('rays').style.transform = `translate3d(0, ${(y * .35).toFixed(1)}px, 0)` }
   }
   api = boot({ onScroll, revealSelector: '.hello > *' })
   onScroll(scrollY)
