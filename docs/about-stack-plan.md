@@ -2,7 +2,7 @@
 
 ## Current build, 13 December 2026
 
-The opening in `cinematic-about.html` uses custom SVG lettering with paired diagonal cuts. Two game landscapes alternate with two group photos. Each image spans LIFE. After a 3.8-second hold, narrow bands shift across the word for 360 ms, briefly showing mint and coral edges. The Instrument Serif line, mint circle and “See what else” link stay in place below. The cycle pauses offscreen or in a hidden tab. Reduced motion keeps the first image still. Forced colours show solid text.
+The opening in `cinematic-about.html` uses custom SVG lettering with paired diagonal cuts. Five scenes cycle through two game landscapes, two group photos and a wall of book covers. Each image spans LIFE. After a 3.8-second hold, narrow bands shift across the word for 360 ms, briefly showing mint and coral edges. The Instrument Serif line, mint circle and “See what else” link stay in place below. The cycle pauses offscreen or in a hidden tab. Reduced motion keeps the first image still. Forced colours show solid text.
 
 Preview from this directory with `python3 -m http.server 8765 --bind 127.0.0.1` and open [About](http://127.0.0.1:8765/cinematic-about.html).
 
