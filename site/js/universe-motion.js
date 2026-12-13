@@ -103,7 +103,7 @@ export function createSceneMotion({ nodes, scenes, range, loadAssets, disabled }
         demotions.delete(node)
         node.scene.classList.add('motion-layer')
         add(node.scene, frames)
-        add(node.blur, blurFrames)
+        // Scene blur dropped: animating filter re-rasterises a full-viewport layer every frame.
         node.floats.forEach(({ el }, i) => add(el, floatFrames[i]))
         owned.add(node)
         opacity.set(node.scene, frames[0].opacity)

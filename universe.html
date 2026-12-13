@@ -191,8 +191,8 @@
   .scene.active { pointer-events: auto; }
   .scene.active, .scene.motion-layer { will-change: transform, opacity; }
   .scene:not([data-scene="hero"]).active > .inner,
-  .scene:not([data-scene="hero"]).motion-layer > .inner { will-change: filter; }
-  .scene[data-scene="hero"].active, .scene[data-scene="hero"].motion-layer { will-change: transform, opacity, filter; }
+  html, body { overscroll-behavior: none; } /* no rubber-band bounce jolting the fixed stage at the ends */
+  .scene[data-scene="hero"].active, .scene[data-scene="hero"].motion-layer { will-change: transform, opacity; }
   .scene[data-scene="hero"] { opacity: 1; }
   html.scene-entry .scene[data-scene="hero"] { opacity: 0; }
   .scene .inner { max-width: 980px; width: 100%; }
@@ -1083,7 +1083,7 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
   import { createUniverseShaders } from './site/js/universe-shaders.js?v=2'
   import { createSkyCulling } from './site/js/universe-sky-culling.js?v=1'
   import { createSceneSnap } from './site/js/universe-scroll.js?v=6'
-  import { createSceneMotion } from './site/js/universe-motion.js?v=3'
+  import { createSceneMotion } from './site/js/universe-motion.js?v=4'
   import { createPlanetSurfaces } from './site/js/universe-planets.js?v=1'
   performance.mark('universe:boot')
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -2157,7 +2157,7 @@ html.theme-toon .rolechip { border: 2px solid #15132a; background: #1f1757; }
         if (!compositorOwned) {
           writeStyle(scene, 'opacity', String(opacity))
           writeStyle(scene, 'transform', `scale(${1 - approach * 0.55 + pass * 0.9})`)
-          writeStyle(node.blur, 'filter', opacity > 0.98 ? 'none' : `blur(${(approach * 10 + pass * 14).toFixed(1)}px)`)
+          // No per-frame blur: filter animation repaints the whole scene on every scroll frame.
         }
         const active = opacity > 0.6
         if (scene.classList.contains('active') !== active) scene.classList.toggle('active', active)
