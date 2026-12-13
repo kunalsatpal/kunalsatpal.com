@@ -95,6 +95,12 @@ body.opening .curtain { opacity: 1; transition: none; }
   .stage { border-radius: 20px; }
   footer.foot { padding: 120px 20px 48px; }
 }
+@media (max-width: 375px) {
+  nav.top { padding-inline: 12px; }
+  .brand { font-size: 13px; gap: 5px; }
+  .links { font-size: 13px; gap: 9px; }
+  .links .cta { padding: 6px 7px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
   .light::before, .stage .prop { transition: none; }
