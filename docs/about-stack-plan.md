@@ -1,8 +1,12 @@
 # About page (kunalsatpal.com/cinematic-about.html): change stack
 
-Status: `ready` = agreed, send it · `open` = still being discussed
+## Current build, 13 December 2026
 
-**Now live in `cinematic-about.html`** (merged 12 Dec; the reference copy `cinematic-about-stack.html` was folded in and removed). New assets are in `site/img/stack/`.
+The opening in `cinematic-about.html` combines the selected chapter object and full-colour LIFE lettering. The object cycles through five shapes in `site/js/life.js`. Each has a WebGPU distance field and a matching SVG in `site/img/life/`. Reduced motion keeps the first SVG still. The photos use their original colours, with the Instrument Serif line and mint circle below.
+
+Preview from this directory with `python3 -m http.server 8765 --bind 127.0.0.1` and open [About](http://127.0.0.1:8765/cinematic-about.html).
+
+The notes below record the earlier design iterations. This opening supersedes the laptop, cycling words and duotone WORK versions.
 
 ---
 
@@ -123,24 +127,11 @@ Final:
 - **Anime:** the panning strip is replaced by a **wall of all 22 posters** in the scene: two rows of eleven (1:3 posters, 12px gap, max width 1240px). Each poster rises in as the scene enters, column by column, with the second row a beat behind. Hover lifts a poster 10px and scales it to 1.06. The scene is **not pinned** (height: auto, like books). Phones: four across, the first 20. (A fanned hand of cards was tried and rejected.)
 - **Ending:** Goku on the Nimbus (`.flyby`, fixed) crosses the screen on a gentle arc over the last 85vh of scroll and is gone by the bottom of the page. He's hidden for reduced motion.
 
-## Where things stand (12 Dec 2026)
+## Verification, 13 December 2026
 
-- **Live page:** `cinematic-about.html` now has every item above. It was merged from the reference copy, keeping the other agent's later lift work (no flames on Super; the aura lives in site/lift.css and lift-variants.js). Preview: `python3 -m http.server 8765` in this folder → http://localhost:8765/cinematic-about.html
-- **Screenshots work now:** headless Chrome via CDP, as in the session's `shots.py` (launch with `--remote-debugging-port`, `window.scrollTo`, `Page.captureScreenshot`). The laptop opening was checked this way at 1440×900 and 390×844.
-
-## Pending: start here next time
-
-1. **Review the last two builds on screen** (not yet seen by Kunal):
-   - Games: the stats line and count-up, the E33 line, the darker headline band, the brighter "ADD ME ON PSN" pill, the slow art drift.
-   - Opening: WORK in photos. Check whether the letters read on phones; the Super Saiyan poster is only 498px wide, so watch for softness on big screens.
-2. ~~Opening tweaks~~: done by the other agent in 4edfb29 (tight blob crops, a quieter "It's also" line, a more uneven blob).
-3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
-4. **Still undecided:**
-   - Total scroll length: pinned scenes are now lift 220vh and games 140vh, people 160vh; books and anime aren't pinned. Check it still feels long.
-   - Mobile pass: nothing has been checked on a phone yet (games stacked halves, the poster wall at 4 across, the "It's also" line wrapping).
-   - Goku's fly-by at the end: check it reads as playful, not distracting.
-   - Expedition 33 stats: Kunal gave only a line. Add numbers if he wants parity with Elden Ring.
-5. **Housekeeping:** `_mock/` (the other agent's lift prototypes) is untracked and was left out of the commit. Delete it or commit it once lift is settled.
+- Checked the opening and games in Chrome at 1440 × 900, 390 × 844, 375 × 667 and 320 × 568. The small phone layout now leaves room between the headline and the Elden Ring details.
+- Checked the five WebGPU shapes, glitch transitions, SVG fallback, reduced-motion opening, “See what else” link and the 142-hour and 600-death counts.
+- Expedition 33 keeps the supplied description. The ending no longer includes the Nimbus fly-by. The prototype directories remain untracked.
 
 ## Rejected along the way (don't retry)
 - Opening: floating objects (corners, then around the headline), sticker variant, cycling the headline word itself ("Life is more than books" says the wrong thing), photos inside letters (unreadable), a clickable word.
