@@ -114,6 +114,10 @@
   .build p { margin-top: 6px; padding: 0 6px; color: var(--muted); font-size: 17px; }
   .build:hover h3, .build:focus-visible h3 { color: var(--mint); }
   .build:hover .light::before { --zoom: 1.08; --drift: -16px; }
+  /* The case study isn't a build, so it's a line under the grid, not another card. */
+  .builds-case { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 64px; color: var(--muted); font-size: 18px; }
+  .builds-case span { color: #fff; font-weight: 500; transition: color .3s; }
+  .builds-case:hover span { color: var(--mint); }
   .build:hover .screen { transform: translate(-50%, calc(-50% - 10px)) perspective(1600px) rotateX(4deg) rotateZ(0deg) scale(1.03); }
 
   /* ---------- Life ---------- */
@@ -241,8 +245,8 @@
 </section>
 
 <section class="wide builds-sec" id="builds">
-  <span class="label">I experiment<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
-  <h2>I <em>build</em> what I design.</h2>
+  <span class="label">Experiments<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <h2>I like to <em>experiment</em>.</h2>
   <div class="builds">
     <a class="build feature" href="https://kunalsatpal.com/career-map/" target="_blank" rel="noopener">
       <span class="stage p-amber"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/map.jpg" alt="The map of the work, opening on its title" loading="lazy" /><span class="vignette"></span></span>
@@ -252,19 +256,16 @@
       <span class="stage p-pibit"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/universe.jpg" alt="The universe portfolio's opening" loading="lazy" /><span class="vignette"></span></span>
       <h3>Universe</h3><p>Each project a planet, flown to as you scroll.</p>
     </a>
-    <a class="build" href="#hero">
+    <a class="build feature" href="#hero">
       <span class="stage p-violet"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/cinematic.jpg" alt="This site's opening" loading="lazy" /><span class="vignette"></span></span>
       <h3>Cinematic</h3><p>You're on it. Studio light, WebGPU shaders.</p>
     </a>
-    <a class="build" href="https://kunalsatpal.com/home.html" target="_blank" rel="noopener">
+    <a class="build feature" href="https://kunalsatpal.com/home.html" target="_blank" rel="noopener">
       <span class="stage p-sky"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/classic.jpg" alt="The classic portfolio's home" loading="lazy" /><span class="vignette"></span></span>
       <h3>Classic <i>↗</i></h3><p>Where it began, hand-coded in 2018.</p>
     </a>
-    <a class="build" href="./cinematic-case.html?c=portfolio">
-      <span class="stage p-mint"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/case.jpg" alt="The portfolio case study" loading="lazy" /><span class="vignette"></span></span>
-      <h3>The case study</h3><p>My portfolio, version by version.</p>
-    </a>
   </div>
+  <a class="builds-case" href="./cinematic-case.html?c=portfolio">How these came together, version by version <span>Read the case study →</span></a>
 </section>
 
 <section class="wide hats-sec" id="hats">
