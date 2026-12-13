@@ -115,6 +115,22 @@
   .build:hover .light::before { --zoom: 1.08; --drift: -16px; }
   .build:hover .screen { transform: translate(-50%, calc(-50% - 10px)) perspective(1600px) rotateX(4deg) rotateZ(0deg) scale(1.03); }
 
+  /* ---------- Many hats, calmed: one frame per tile with its picture flush on top, equal tiles four to a row,
+     one title size, every picture the same height and the same dim monochrome ---------- */
+  .hb { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .hb-t { flex: 0 0 calc((100% - 42px) / 4); padding: 0; overflow: hidden; border-radius: 18px; background: #0c0c0e; border: 1px solid rgba(255,255,255,.08); }
+  .a-pd { flex-direction: column; gap: 0; }
+  .hb-v, .a-pd .hb-v { flex: none; height: 112px; border-radius: 0; }
+  .a-pd .hb-v > img { object-position: center top; }
+  .hb-ph > img { filter: grayscale(1) brightness(.55); }
+  .hb-c, .a-pd .hb-c { margin-top: 0; padding: 16px 18px 18px; }
+  .hb-c h3, .a-pd .hb-c h3 { font-size: 20px; letter-spacing: -0.02em; }
+  .hb-c p, .a-pd .hb-c p { font-size: 15px; }
+  .hb-log .cells { grid-template-columns: repeat(7, 12px); grid-auto-rows: 12px; gap: 5px; } .hb-log .cells .plus { font-size: 12px; line-height: 12px; }
+  .hb-wave .bars { height: 50%; width: 80%; }
+  .hb-term pre { font-size: 10.5px; }
+  .hb-posters > img { height: 78%; }
+
   .hello { padding-bottom: 20px; }
   .email { display: inline-block; margin-top: 30px; font: 700 clamp(30px, 4.4vw, 64px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; border-bottom: 2px solid var(--mint); padding-bottom: 6px; }
   .email:hover { color: var(--mint); }
@@ -130,6 +146,11 @@
     .builds { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; } .build, .build.case { grid-column: auto; } .build.case .stage { aspect-ratio: 16 / 10; } .build.case .screen { width: 78%; }
     .build h3 { margin-top: 16px; } .build p { font-size: 16px; }
     .builds.posts { grid-template-columns: 1fr; }
+    .hb { gap: 10px; } .hb-t { flex-basis: calc((100% - 10px) / 2); border-radius: 16px; }
+    .hb-v, .a-pd .hb-v { height: 84px; aspect-ratio: auto; }
+    .hb-c, .a-pd .hb-c { padding: 12px 12px 14px; }
+    .hb-c h3, .a-pd .hb-c h3 { font-size: 17px; } .hb-c p, .a-pd .hb-c p { font-size: 13px; }
+    .hb-term pre { font-size: 8px; } .hb-log .cells { grid-template-columns: repeat(7, 9px); grid-auto-rows: 9px; gap: 4px; }
   }
 
 
