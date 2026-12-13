@@ -106,7 +106,7 @@ Final:
 - **Nothing is clickable.** The slot's width animates so the centred line re-centres smoothly. Screen readers get one sentence through `aria-label`.
 - The green "About me" pill is removed. `.opening-scene` is `position: relative`, which also fixes the SCROLL cue.
 
-**Update, 13 Dec: WORK in photos (Kunal's call).** No transition. The opening is a still 100vh screen: "Life is more than" above a giant WORK (Inter Tight 900, `min(27vw, 50vh)`, 30vw on phones). Each letter is clipped from a photo with `background-clip: text`: **W** `people.jpg`, **O** `books-wall.jpg` (12 covers tiled), **R** the Goku push-up, **K** `elden-hero.jpg`. It drifts up and fades as you scroll. Tried and dropped on the way here: the laptop, the "After 6 pm" clock (3297984), "work" shrinking into the headline, and the giant word stack.
+**Update, 13 Dec: WORK in photos (Kunal's call).** No transition. The opening is a still 100vh screen: "Life is more than" above a giant WORK (Inter Tight 900, `min(27vw, 50vh)`, 30vw on phones). Each letter is clipped from a photo with `background-clip: text`: **W** `people.jpg`, **O** `books-wall.jpg` (12 covers tiled), **R** Goku going Super Saiyan (`goku-super-saiyan-poster.jpg`; the push-up read as a smudge, and flames or a plain gradient were mocked and passed over), **K** `elden-hero.jpg`. It drifts up and fades as you scroll. Tried and dropped on the way here: the laptop, the "After 6 pm" clock (3297984), "work" shrinking into the headline, and the giant word stack.
 
 **Shelf fix, 13 Dec:** a cover drifting under a resting cursor used to open its note and stop the shelf ("the horizontal scroll is gone"). Now only a real mouse move opens a note, and scrolling the page closes it.
 
@@ -132,7 +132,7 @@ Final:
 
 1. **Review the last two builds on screen** (not yet seen by Kunal):
    - Games: the stats line and count-up, the E33 line, the darker headline band, the brighter "ADD ME ON PSN" pill, the slow art drift.
-   - Opening: WORK in photos. Check the R crop (Goku push-up) and whether the letters read on phones.
+   - Opening: WORK in photos. Check whether the letters read on phones; the Super Saiyan poster is only 498px wide, so watch for softness on big screens.
 2. ~~Opening tweaks~~: done by the other agent in 4edfb29 (tight blob crops, a quieter "It's also" line, a more uneven blob).
 3. ~~Port into `cinematic-about.html`~~: done. Tell the other agent its page changed underneath it.
 4. **Still undecided:**
