@@ -2,7 +2,7 @@
 
 ## Current build, 13 December 2026
 
-The opening in `cinematic-about.html` combines the selected chapter object and full-colour LIFE lettering. The object cycles through four shapes in `site/js/life.js`. Each has a WebGPU distance field and a matching SVG in `site/img/life/`. Reduced motion keeps the first SVG still. The photos use their original colours, with the Instrument Serif line and mint circle below.
+The opening in `cinematic-about.html` starts directly with full-colour LIFE lettering. The Instrument Serif line, mint circle and “See what else” link sit below. The rotating icon and glitch effect were removed.
 
 Preview from this directory with `python3 -m http.server 8765 --bind 127.0.0.1` and open [About](http://127.0.0.1:8765/cinematic-about.html).
 
@@ -130,7 +130,7 @@ Final:
 ## Verification, 13 December 2026
 
 - Checked the opening and games in Chrome at 1440 × 900, 390 × 844, 375 × 667 and 320 × 568. The small phone layout now leaves room between the headline and the Elden Ring details.
-- Checked the WebGPU shapes, glitch transitions, SVG fallback, reduced-motion opening, “See what else” link and the 142-hour and 600-death counts.
+- Checked the reduced-motion opening, “See what else” link and the 142-hour and 600-death counts.
 - Expedition 33 keeps the supplied description. The ending no longer includes the Nimbus fly-by. The prototype directories remain untracked.
 
 ## Rejected along the way (don't retry)

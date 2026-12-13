@@ -34,22 +34,6 @@
   @font-face { font-family: "Life Tight"; src: url("./site/fonts/inter-tight-normal-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   .ofr { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 72px 4vw 32px; }
   .opening-scene .copy { position: relative; z-index: 2; will-change: transform, opacity; }
-  .life-object { position: relative; width: clamp(70px, min(13vw, 17svh), 160px); aspect-ratio: 1; margin: 0 auto 1.5svh; }
-  .life-object span, .life-object canvas, .life-object span::before { position: absolute; inset: 0; width: 100%; height: 100%; }
-  /* The shader library sets pixel dimensions inline at mount. Keep the canvas responsive. */
-  .life-object canvas { width: 100% !important; height: 100% !important; }
-  .life-object:empty::before, .life-object span:not(.ready)::before {
-    content: ""; display: block; height: 100%;
-    background: linear-gradient(155deg, #8a63fa 12%, #f6eaff 31%, #9cb9ff 40%, #453cb5 51%, #ffdede 59%, #a18bff 72%, #fff 88%);
-    mask: var(--shape, url("./site/img/life/dumbbell.svg")) center / contain no-repeat;
-  }
-  .life-object.glitch { animation: chapter-change .38s steps(1); }
-  @keyframes chapter-change {
-    10%, 64% { transform: translateX(-4px); clip-path: inset(12% 0 46%); filter: drop-shadow(5px 0 #ec407a); }
-    28%, 76% { transform: translateX(4px); clip-path: inset(46% 0 8%); filter: drop-shadow(-5px 0 #56e4f6); }
-    46% { transform: skewX(-8deg); clip-path: inset(28% 0 28%); filter: drop-shadow(4px 0 var(--mint)); }
-    88% { transform: translateX(1px); filter: drop-shadow(-2px 0 #ec407a); }
-  }
   .opening-scene h1 { display: grid; justify-items: center; gap: 2svh; }
   .photo-word { display: flex; gap: .012em; font: 900 min(37vw, 38svh, 400px)/.86 "Life Tight", "Inter Tight", sans-serif; letter-spacing: -.025em; }
   .photo-word span { background: #ffe1bc var(--img) var(--pos, center) / cover no-repeat; background-clip: text; color: transparent; }
@@ -205,7 +189,6 @@
   footer.foot { position: relative; z-index: 1; }
 
   @media (max-width: 820px) {
-    .life-object { width: min(30vw, 16svh); }
     .photo-word { font-size: min(45vw, 38svh); }
     .lead { font-size: min(10vw, 8svh); }
     .words { gap: 12px; padding: 96px 20px 0; }
@@ -289,7 +272,6 @@
    <div class="ofr" id="ofr">
     <div class="streaks" id="rays"></div>
     <div class="copy" id="copy">
-      <div class="life-object" id="lifeobj" aria-hidden="true"></div>
       <h1 aria-label="Life is more than work">
         <span class="photo-word" aria-hidden="true">
           <span style="--img:url(./site/img/goku-super-saiyan-poster.jpg);--pos:65% center">L</span>
@@ -389,9 +371,7 @@
 <script type="module">
   import { boot, reduce } from './site/js/cinematic.js'
   import { mountLift } from './site/js/lift-variants.js'
-  import { mountLife } from './site/js/life.js'
   const $ = id => document.getElementById(id)
-  if (!reduce) mountLife($('lifeobj'))
 
   // Kunal's notes from the original About page (typos fixed, the longest trimmed). [file, title, author, note, tag]
   const BOOKS = [
