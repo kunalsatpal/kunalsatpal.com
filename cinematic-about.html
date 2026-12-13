@@ -35,8 +35,26 @@
   .ofr { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 72px 4vw 32px; }
   .opening-scene .copy { position: relative; z-index: 2; will-change: transform, opacity; }
   .opening-scene h1 { display: grid; justify-items: center; gap: 2svh; }
-  .photo-word { display: flex; gap: .012em; font: 900 min(37vw, 38svh, 400px)/.86 "Life Tight", "Inter Tight", sans-serif; letter-spacing: -.025em; }
-  .photo-word span { background: #ffe1bc var(--img) var(--pos, center) / cover no-repeat; background-clip: text; color: transparent; }
+  .photo-word { grid-area: 1 / 1; display: flex; gap: .012em; font: 900 min(37vw, 38svh, 400px)/.86 "Life Tight", "Inter Tight", sans-serif; letter-spacing: -.025em; }
+  .photo-word span { background: #ffe1bc var(--img) var(--x, 50%) center / cover no-repeat; background-clip: text; color: transparent; }
+  /* Only the photo inside each glyph shifts. The previous image fills
+     the gaps until the incoming slices lock into place from left to right. */
+  .photo-word.incoming { z-index: 1; pointer-events: none; }
+  .photo-word.incoming span { animation: photo-cut 300ms steps(1) both; }
+  .photo-word.incoming span:nth-child(2) { animation-delay: 45ms; }
+  .photo-word.incoming span:nth-child(3) { animation-delay: 90ms; }
+  .photo-word.incoming span:nth-child(4) { animation-delay: 135ms; }
+  @keyframes photo-cut {
+    0% { clip-path: inset(50% 0); }
+    8% { clip-path: polygon(0 18%,100% 18%,100% 27%,0 27%,0 62%,100% 62%,100% 69%,0 69%);
+      background-position-x: calc(var(--x, 50%) + .045em); filter: saturate(1.6); }
+    25% { clip-path: polygon(0 8%,100% 8%,100% 21%,0 21%,0 38%,100% 38%,100% 57%,0 57%,0 75%,100% 75%,100% 88%,0 88%);
+      background-position-x: calc(var(--x, 50%) - .025em); }
+    45% { clip-path: inset(20% 0 15%); background-position-x: var(--x, 50%); }
+    62% { clip-path: polygon(0 0,100% 0,100% 44%,0 44%,0 51%,100% 51%,100% 78%,0 78%,0 81%,100% 81%,100% 100%,0 100%);
+      background-position-x: calc(var(--x, 50%) + .01em); }
+    80%, 100% { clip-path: inset(0); background-position-x: var(--x, 50%); }
+  }
   .lead { font: italic 400 clamp(30px, min(5.2vw, 8svh), 78px)/1.12 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
   .circled { position: relative; display: inline-block; margin-left: .08em; }
   .circled svg { position: absolute; left: -12%; top: -10%; width: 129%; height: 130%; overflow: visible; pointer-events: none; }
@@ -274,10 +292,10 @@
     <div class="copy" id="copy">
       <h1 aria-label="Life is more than work">
         <span class="photo-word" aria-hidden="true">
-          <span style="--img:url(./site/img/goku-super-saiyan-poster.jpg);--pos:65% center">L</span>
+          <span style="--img:url(./site/img/goku-super-saiyan-poster.jpg);--x:65%">L</span>
           <span style="--img:url(./site/img/naruto_20.png)">I</span>
-          <span style="--img:url(./site/img/stack/elden-hero.jpg);--pos:59% center">F</span>
-          <span style="--img:url(./site/img/stack/people.jpg);--pos:55% center">E</span>
+          <span style="--img:url(./site/img/stack/elden-hero.jpg);--x:59%">F</span>
+          <span style="--img:url(./site/img/stack/people.jpg);--x:55%">E</span>
         </span>
         <span class="lead">is more than <span class="circled">work<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M168 14 C 96 4, 18 18, 10 54 C 2 92, 96 104, 170 100 C 246 96, 296 76, 290 46 C 284 16, 214 6, 140 12 C 110 14, 90 18, 76 24"/></svg></span></span>
       </h1>
@@ -371,7 +389,9 @@
 <script type="module">
   import { boot, reduce } from './site/js/cinematic.js'
   import { mountLift } from './site/js/lift-variants.js'
+  import { cyclePhotos } from './site/js/life-photos.js'
   const $ = id => document.getElementById(id)
+  cyclePhotos(document.querySelector('.photo-word'))
 
   // Kunal's notes from the original About page (typos fixed, the longest trimmed). [file, title, author, note, tag]
   const BOOKS = [

@@ -2,7 +2,7 @@
 
 ## Current build, 13 December 2026
 
-The opening in `cinematic-about.html` starts directly with full-colour LIFE lettering. The Instrument Serif line, mint circle and “See what else” link sit below. The rotating icon and glitch effect were removed.
+The opening in `cinematic-about.html` starts directly with full-colour LIFE lettering. The Instrument Serif line, mint circle and “See what else” link sit below. Three sets of photos cycle inside the letters with a staggered glitch. The word stays fixed. The cycle pauses offscreen and the original photos stay still for reduced motion or forced colours. There is no separate icon above the word.
 
 Preview from this directory with `python3 -m http.server 8765 --bind 127.0.0.1` and open [About](http://127.0.0.1:8765/cinematic-about.html).
 
