@@ -29,55 +29,19 @@
   .page { position: relative; z-index: 1; }
 
   /* ---------- Opening ---------- */
-  /* Opening: the work laptop, mid-design, under office light. Scrolling closes the lid, the light goes warm,
-     and "Life is more than work" takes its place, with the closed laptop resting beneath it. */
-  .opening-scene { position: relative; height: 250vh; }
-  .ofr { --c: 0; --d: 0; position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0 6vw; }
-  .ofr > * { grid-area: 1 / 1; }
-  .opening-scene .copy { will-change: transform, opacity; opacity: 0; transform: translate3d(0, 40px, 0); }
-  .set .p-steel { --base: #070b11; --key: #5d7898; --fill: #16253a; --rim: #a9bccf; }
-
-  .rig { position: relative; z-index: 1; width: min(54vw, 660px, 92vh); perspective: 1700px;
-    transform: translate3d(0, calc(-5vh + var(--d) * 22vh), 0) scale(calc(1 - var(--d) * .42)); }
-  .shift { position: absolute; left: 0; right: 0; bottom: calc(100% + 26px); color: rgba(220,232,245,.6); font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .2em; opacity: calc(1 - var(--c) * 2.2); }
-  .lap { position: relative; transform-style: preserve-3d; transform: rotateX(-16deg); }
-  .lid { position: relative; aspect-ratio: 16 / 10; transform-origin: 50% 100%; transform-style: preserve-3d; transform: rotateX(calc(12deg - var(--c) * 100deg)); }
-  .lid .face { position: absolute; inset: 0; border-radius: 14px 14px 5px 5px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-  .screen { padding: 2.6% 2.6% 3.4%; background: #0a0b0d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 calc((1 - var(--c)) * 120px) rgba(120,170,230,.28); }
-  .cover { transform: rotateY(180deg); display: grid; place-items: center; background: linear-gradient(160deg, #4a4e55, #2a2c31 55%, #1c1d21); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-  .cover svg { width: 7%; transform: scaleX(-1); color: rgba(255,255,255,.22); }
-  .base { position: absolute; left: 0; right: 0; top: 100%; aspect-ratio: 16 / 9; transform-origin: 50% 0; transform: rotateX(90deg); transform-style: preserve-3d;
-    border-radius: 4px 4px 16px 16px; background: linear-gradient(#34373d, #232529 70%, #1b1c20); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .base::before { content: ""; position: absolute; left: 8%; right: 8%; top: 10%; height: 46%; border-radius: 4px;
-    background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 14 - 3px), #101114 0 calc(100% / 14)), repeating-linear-gradient(transparent 0 calc(100% / 6 - 3px), #101114 0 calc(100% / 6)), #2b2d33; box-shadow: 0 0 0 3px #101114; }
-  .base::after { content: ""; position: absolute; left: 33%; right: 33%; top: 60%; height: 30%; border-radius: 8px; background: #2a2c31; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
-  .lip { position: absolute; left: 0; right: 0; top: 100%; height: 11px; transform-origin: 50% 0; transform: rotateX(-90deg); border-radius: 0 0 10px 10px; background: linear-gradient(#1a1b1f, #0d0e10); }
-
-  /* The screen: a design tool with Kunal's cursor at work. It dims as the lid comes down. */
-  .ui { position: relative; height: 100%; overflow: hidden; border-radius: 3px; background: #1e1e1e; display: grid; grid-template-columns: 17% 1fr 19%; grid-template-rows: 6.5% 1fr;
-    filter: brightness(calc(1 - var(--c) * .8)); font: 500 clamp(6px, .62vw, 9px)/1 Inter, sans-serif; color: rgba(255,255,255,.55); text-align: left; }
-  .ui .bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 4%; padding: 0 2.4%; background: #2c2c2c; border-bottom: 1px solid #383838; }
-  .ui .bar i { width: 2.2%; aspect-ratio: 1; border-radius: 3px; background: #4a4a4a; }
-  .ui .bar i:first-child { background: var(--mint); }
-  .ui .bar span { margin-left: auto; margin-right: auto; color: rgba(255,255,255,.7); }
-  .ui .layers, .ui .props { background: #2c2c2c; padding: 10% 8%; display: grid; align-content: start; gap: 9px; }
-  .ui .layers { border-right: 1px solid #383838; } .ui .props { border-left: 1px solid #383838; }
-  .ui .layers b, .ui .props b { height: 5px; border-radius: 3px; background: #464646; width: var(--w, 80%); }
-  .ui .layers b.sel { background: color-mix(in srgb, var(--mint) 55%, #464646); }
-  .ui .props b:nth-child(4n+1) { background: #555; width: 45%; margin-top: 6px; }
-  .canvas { position: relative; }
-  .art { position: absolute; top: 15%; width: 22%; height: 70%; border-radius: 6px; background: #f4f2ee; overflow: hidden; }
-  .art::before { content: ""; position: absolute; left: 10%; right: 10%; top: 9%; height: 30%; border-radius: 4px; background: var(--fill); }
-  .art::after { content: ""; position: absolute; left: 10%; right: 30%; top: 46%; height: 26%;
-    background: repeating-linear-gradient(#cfcac2 0 5px, transparent 5px 12px); }
-  .art:nth-child(1) { left: 10%; --fill: #ffb894; } .art:nth-child(2) { left: 39%; --fill: #9ad8c0; } .art:nth-child(3) { left: 68%; --fill: #c8b6ff; }
-  .art.sel { outline: 1.5px solid var(--mint); outline-offset: 3px; }
-  .cur { position: absolute; left: 0; top: 0; z-index: 2; display: flex; align-items: flex-start; animation: cursor 7s cubic-bezier(.45,.05,.3,1) infinite; }
-  .cur svg { width: 12px; height: auto; fill: var(--mint); filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
-  .cur span { margin: 11px 0 0 1px; padding: 3px 6px 4px; border-radius: 4px 9px 9px 9px; background: var(--mint); color: #000; font-weight: 600; }
-  @keyframes cursor { 0%, 100% { transform: translate(120%, 330%); } 28% { transform: translate(470%, 150%); } 52% { transform: translate(380%, 560%); } 76% { transform: translate(760%, 290%); } }
-  .cue { opacity: calc(1 - var(--c) * 2); }
-  @media (prefers-reduced-motion: reduce) { .opening-scene { height: 100vh; } .cur { animation: none; } }
+  /* Opening: Friday, 6 PM, work's done. Scrolling runs the evening forward; each stop on the clock is a chapter,
+     and the light goes from dusk to night. */
+  .opening-scene { position: relative; height: 340vh; }
+  .ofr { --n: 0; position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0 6vw; }
+  .ofr .sky { z-index: 0; opacity: var(--n); }
+  .p-night { --base: #05071a; --key: #2f3f94; --fill: #191248; --rim: #6f82d0; }
+  .opening-scene .copy { will-change: transform, opacity; }
+  .clock { display: grid; justify-items: center; gap: 12px; margin-top: 7vh; }
+  .clock small { font: 500 13px/1 "JetBrains Mono", monospace; letter-spacing: .22em; color: rgba(255,255,255,.55); }
+  .clock time { font: 200 clamp(60px, 7.4vw, 124px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.94); }
+  .clock time i { margin-left: .12em; font: 500 .26em/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .08em; color: rgba(255,255,255,.6); }
+  .also { transition: opacity .5s; }
+  .also.quiet { opacity: 0; }
   .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.35); }
   .opening-scene h1 { font: 700 clamp(46px, 6.6vw, 110px)/1.02 "Inter Tight", sans-serif; letter-spacing: -0.04em; }
   .circled { position: relative; display: inline-block; }
@@ -244,8 +208,7 @@
 
   @media (max-width: 820px) {
     .ofr { padding: 0 6vw; }
-    .rig { width: 84vw; }
-    .shift { font-size: 11px; }
+    .clock { margin-top: 6vh; }
     .also { margin-top: 22px; }
     .words { gap: 12px; padding: 96px 20px 0; }
     .words p { font-size: 16px; }
@@ -290,8 +253,7 @@
 </head>
 <body class="opening">
 <div class="set" aria-hidden="true">
-  <div class="light p-steel on" data-for="work"></div>
-  <div class="light p-warm" data-for="open"></div>
+  <div class="light p-warm on" data-for="open"></div>
   <div class="light p-violet" data-for="lift"></div>
   <div class="light p-amber" data-for="gold"></div>
   <div class="light p-paper" data-for="books"></div>
@@ -313,27 +275,11 @@
 <div class="page">
   <header class="opening-scene" id="opening" data-light="open">
    <div class="ofr" id="ofr">
-    <div class="rig" aria-hidden="true">
-      <span class="shift">MON–FRI · 9 TO 6</span>
-      <div class="lap">
-        <div class="lid">
-          <div class="face screen">
-            <div class="ui">
-              <div class="bar"><i></i><i></i><i></i><span>About me — Final_v7</span></div>
-              <div class="layers"><b style="--w:70%"></b><b class="sel" style="--w:85%"></b><b style="--w:60%"></b><b style="--w:75%"></b><b style="--w:50%"></b><b style="--w:65%"></b></div>
-              <div class="canvas"><div class="art"></div><div class="art sel"></div><div class="art"></div>
-                <div class="cur"><svg viewBox="0 0 12 16"><path d="M0 0v13.5l3.6-3.3 2.3 5.3 2.1-.9-2.3-5.2H11z"/></svg><span>Kunal</span></div></div>
-              <div class="props"><b></b><b style="--w:90%"></b><b style="--w:70%"></b><b style="--w:80%"></b><b></b><b style="--w:60%"></b><b style="--w:85%"></b></div>
-            </div>
-          </div>
-          <div class="face cover"><svg viewBox="0 0 33 31"><rect y="1.09" width="7.68" height="28.36" rx="1.4" fill="currentColor"/><path fill="currentColor" d="M31.24.92c.77 0 1.4.63 1.4 1.4v25.52c0 .77-.63 1.4-1.4 1.4h-6.1c-.27 0-.52-.11-.7-.31L12.18 15.08 24.44 1.22c.18-.19.43-.3.7-.3z"/></svg></div>
-        </div>
-        <div class="base"><div class="lip"></div></div>
-      </div>
-    </div>
-    <div class="copy" id="copy">
+    <div class="light p-night sky" aria-hidden="true"></div>
+    <div class="copy in" id="copy">
       <h1>Life is more than <span class="circled">work<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M168 14 C 96 4, 18 18, 10 54 C 2 92, 96 104, 170 100 C 246 96, 296 76, 290 46 C 284 16, 214 6, 140 12 C 110 14, 90 18, 76 24"/></svg></span></h1>
-      <p class="also" aria-label="It’s also lifting, books, games, anime and people.">It’s also <span class="slot" id="slot" aria-hidden="true"></span></p>
+      <div class="clock" aria-hidden="true"><small id="day">FRIDAY</small><time id="time">6:00<i>PM</i></time></div>
+      <p class="also quiet" id="also" aria-label="After six, it’s lifting, books, games, anime and people.">It’s also <span class="slot" id="slot" aria-hidden="true"></span></p>
     </div>
     <span class="cue">SCROLL</span>
    </div>
@@ -572,18 +518,21 @@
   const words = [...slot.children]
   const fit = el => { slot.style.width = `${el.offsetWidth}px` }
   addEventListener('load', () => fit(slot.querySelector('.now'))); fit(words[0])
-  // The words start cycling once the lid is down and the headline has arrived.
-  let cycling = false
-  const startCycle = () => {
-    if (cycling || reduce) return
-    cycling = true
-    let i = 0
-    const show = n => {
-      const prev = words[i], next = words[n]
-      prev.classList.remove('now'); prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 600)
-      next.classList.add('now'); fit(next); i = n
-    }
-    setTimeout(() => setInterval(() => show((i + 1) % LIFE.length), 2000), 1500)
+  // Scroll runs the clock from Friday 6 PM; each stop shows its chapter. [minutes from Friday 00:00, night 0–1]
+  const STOPS = [[18 * 60, 0], [18 * 60 + 30, .15], [20 * 60, .4], [21 * 60 + 30, .72], [23 * 60 + 30, 1], [44 * 60, .6]]
+  let shown = 0, stopAt = 0, clockText = ''
+  const show = n => {
+    if (n === shown) return
+    const prev = words[shown], next = words[n]
+    prev.classList.remove('now'); prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 600)
+    next.classList.add('now'); fit(next); shown = n
+  }
+  const setClock = m => {
+    m = Math.round(m / 5) * 5
+    const h = Math.floor(m / 60) % 24, mm = m % 60
+    const t = `${h % 12 || 12}:${String(mm).padStart(2, '0')}<i>${h < 12 ? 'AM' : 'PM'}</i>`
+    if (t === clockText) return
+    clockText = t; $('time').innerHTML = t; $('day').textContent = m >= 24 * 60 ? 'SATURDAY' : 'FRIDAY'
   }
 
   const lights = Object.fromEntries([...document.querySelectorAll('.set .light')].map(l => [l.dataset.for, l]))
@@ -593,7 +542,7 @@
   const clamp = v => Math.min(1, Math.max(0, v))
   const ease = t => 1 - Math.pow(1 - t, 3)
   const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-  let current = 'work', liftGold = false
+  let current = 'open', liftGold = false
   const opening = $('opening'), ofr = $('ofr'), copy = $('copy')
   // Lift: font weight training (site/js/lift-variants.js).
   const liftApi = mountLift($('lv'))
@@ -605,15 +554,15 @@
     const zr = zones.map(z => z.getBoundingClientRect())
     const sr = scenes.map(s => s.getBoundingClientRect())
     const orr = opening.getBoundingClientRect()
-    // Opening: the lid closes, then the headline arrives and the closed laptop settles beneath it.
     const op = clamp(-orr.top / (orr.height - H))
-    const lid = reduce ? 1 : easeIO(clamp((op - .04) / .5))
-    const head = reduce ? 1 : ease(clamp((op - .5) / .24))
-    const leave = reduce ? 0 : clamp((op - .86) / .14)
+    // Opening: five legs between six stops; each leg holds, then the clock runs to the next stop.
+    const pos = Math.min(5, op / .9 * 5), seg = Math.min(4, Math.floor(pos))
+    const run = easeIO(clamp((pos - seg - .3) / .5))
+    const [m0, n0] = STOPS[seg], [m1, n1] = STOPS[seg + 1]
+    const leave = clamp((op - .92) / .08)
     // Which scene owns the middle of the screen sets the light.
     let owner = current
     zr.forEach((r, i) => { if (r.top <= H * .5 && r.bottom > H * .5) owner = zones[i].dataset.light })
-    if (owner === 'open' && lid < .55) owner = 'work'
     if (owner === 'lift' && liftGold) owner = 'gold'
     if (owner !== current) { lights[current]?.classList.remove('on'); lights[owner]?.classList.add('on'); current = owner }
 
@@ -653,11 +602,12 @@
     })
     lastY = y
     if (orr.bottom > 0) {
-      ofr.style.setProperty('--c', lid.toFixed(3)); ofr.style.setProperty('--d', head.toFixed(3))
-      copy.style.opacity = (head * (1 - leave)).toFixed(3)
-      copy.style.transform = `translate3d(0, ${((1 - head) * 40 - 40 - leave * 70).toFixed(1)}px, 0)`
-      $('ofr').querySelector('.rig').style.opacity = (1 - leave).toFixed(3)
-      if (head > .3 && !copy.classList.contains('in')) { copy.classList.add('in'); startCycle() }
+      setClock(m0 + (m1 - m0) * run)
+      ofr.style.setProperty('--n', ((n0 + (n1 - n0) * run) * (1 - leave)).toFixed(3))
+      const at = run > .5 ? seg + 1 : seg
+      if (at !== stopAt) { stopAt = at; $('also').classList.toggle('quiet', !at); if (at) show(at - 1) }
+      copy.style.opacity = (1 - leave).toFixed(3)
+      copy.style.transform = `translate3d(0, ${(-leave * 60).toFixed(1)}px, 0)`
     }
   }
   api = boot({ onScroll, revealSelector: '.hello > *' })
