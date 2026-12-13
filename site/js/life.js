@@ -1,8 +1,8 @@
-// Each chapter has a matching SVG silhouette and a distance field for WebGPU.
+// Each rotating icon has a matching SVG silhouette and a distance field for WebGPU.
 // The silhouette remains visible if the shader is unavailable or still loading.
 export function mountLife(object) {
-  const shapes = ['dumbbell', 'book', 'controller', 'shuriken', 'people']
-  const materials = ['Chrome', 'LiquidMetal', 'Holographic', 'Obsidian', 'ThinFilm']
+  const shapes = ['dumbbell', 'book', 'controller', 'shuriken']
+  const materials = ['Chrome', 'LiquidMetal', 'Holographic', 'Obsidian']
   const layers = shapes.map(name => {
     const layer = document.createElement('span')
     layer.style.setProperty('--shape', 'url("./site/img/life/' + name + '.svg")')
