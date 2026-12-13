@@ -29,42 +29,25 @@
   .page { position: relative; z-index: 1; }
 
   /* ---------- Opening ---------- */
-  /* Opening: Friday, 6 PM, work's done. Scrolling runs the evening forward; each stop on the clock is a chapter,
-     and the light goes from dusk to night. */
-  .opening-scene { position: relative; height: 340vh; }
-  .ofr { --n: 0; position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0 6vw; }
-  .ofr .sky { z-index: 0; opacity: var(--n); }
-  .p-night { --base: #05071a; --key: #2f3f94; --fill: #191248; --rim: #6f82d0; }
-  .opening-scene .copy { will-change: transform, opacity; }
-  .clock { display: grid; justify-items: center; gap: 12px; margin-top: 7vh; }
-  .clock small { font: 500 13px/1 "JetBrains Mono", monospace; letter-spacing: .22em; color: rgba(255,255,255,.55); }
-  .clock time { font: 200 clamp(60px, 7.4vw, 124px)/1 "Inter Tight", sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.94); }
-  .clock time i { margin-left: .12em; font: 500 .26em/1 "JetBrains Mono", monospace; font-style: normal; letter-spacing: .08em; color: rgba(255,255,255,.6); }
-  .also { transition: opacity .5s; }
-  .also.quiet { opacity: 0; }
-  .kicker { display: inline-block; color: var(--mint); font-size: 15px; letter-spacing: .02em; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.35); }
-  .opening-scene h1 { font: 700 clamp(46px, 6.6vw, 110px)/1.02 "Inter Tight", sans-serif; letter-spacing: -0.04em; }
+  /* "work" fills the screen. Scrolling shrinks it into "Life is more than (work)", and the five things life is
+     also made of rise up, huge, in their chapters' colours, into the room it leaves. */
+  .opening-scene { position: relative; height: 260vh; }
+  .ofr { position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0 6vw; }
+  .opening-scene .copy { position: relative; z-index: 2; }
+  .opening-scene h1 { font: 650 clamp(26px, 2.8vw, 44px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.02em; color: rgba(255,255,255,.9); white-space: nowrap; }
+  .opening-scene h1 .lead { display: inline-block; transform-origin: 50% 50%; }
+  .opening-scene h1 .circled { color: #fff; font-weight: 800; transform-origin: 50% 50%; }
   .circled { position: relative; display: inline-block; }
   .circled svg { position: absolute; left: -10%; top: -16%; width: 120%; height: 136%; overflow: visible; pointer-events: none; }
   .circled path { fill: none; stroke: var(--mint); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .copy.in .circled path { animation: draw 1.1s cubic-bezier(.6,.05,.3,1) .35s forwards; }
+  .opening-scene h1 .circled svg { visibility: hidden; }
+  .opening-scene h1.landed .circled svg { visibility: visible; }
+  h1.landed .circled path { animation: draw .9s cubic-bezier(.6,.05,.3,1) .1s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
+  .life { margin-top: 3.4vh; display: grid; justify-items: center; }
+  .life span { display: block; font: 800 min(13vh, 17vw)/.86 "Inter Tight", sans-serif; letter-spacing: -0.05em; text-transform: uppercase; color: var(--c); opacity: 0; }
   .cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 12px/1 "JetBrains Mono", monospace; letter-spacing: .16em; }
-
-  /* Opening: the headline stays "Life is more than work"; the line beneath says what else it is, one thing at a time,
-     each word in its chapter's colour with its picture in a soft blob beside it. Nothing here is clickable. */
-  .opening-scene .copy { position: relative; z-index: 2; }
-  .also { margin: 26px auto 0; font: 400 clamp(20px, 1.8vw, 26px)/1.25 "Inter Tight", sans-serif; letter-spacing: -0.015em; color: rgba(255,255,255,.58); }
-  .slot { position: relative; display: inline-block; height: 1.25em; vertical-align: bottom; text-align: left; transition: width .6s cubic-bezier(.2,.8,.2,1); }
-  .slot .w { position: absolute; left: 0; top: 0; padding-right: 1.95em; white-space: nowrap; font-weight: 600; color: var(--c); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
-  .slot .w:not(.now) { opacity: 0; transform: translateY(.4em); }
-  .slot .w.out { transform: translateY(-.4em); }
-  .blob { position: absolute; right: 0; top: 50%; width: 1.55em; height: 1.55em; margin-top: -0.775em; background: var(--img) var(--pos, center) / cover;
-    border-radius: 30% 70% 68% 32% / 58% 34% 66% 42%; box-shadow: 0 .3em .7em rgba(0,0,0,.4);
-    transform: scale(.3) rotate(-30deg); opacity: 0; transition: transform .6s cubic-bezier(.3,1.5,.5,1) .2s, opacity .3s .2s; animation: morph 7s ease-in-out infinite alternate; }
-  .slot .w.now .blob { transform: none; opacity: 1; }
-  @keyframes morph { 50% { border-radius: 66% 34% 28% 72% / 38% 68% 32% 62%; } 100% { border-radius: 28% 72% 58% 42% / 64% 36% 64% 36%; } }
-  @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .opening-scene { height: 100vh; } .life span { opacity: 1; } }
 
   /* ---------- Scenes: tall sections whose inner frame stays pinned while you scroll through ---------- */
   .scene { position: relative; height: var(--len, 200vh); }
@@ -208,8 +191,6 @@
 
   @media (max-width: 820px) {
     .ofr { padding: 0 6vw; }
-    .clock { margin-top: 6vh; }
-    .also { margin-top: 22px; }
     .words { gap: 12px; padding: 96px 20px 0; }
     .words p { font-size: 16px; }
     .books .frame, .posters .frame { padding: 110px 0 72px; gap: 36px; }
@@ -275,11 +256,9 @@
 <div class="page">
   <header class="opening-scene" id="opening" data-light="open">
    <div class="ofr" id="ofr">
-    <div class="light p-night sky" aria-hidden="true"></div>
-    <div class="copy in" id="copy">
-      <h1>Life is more than <span class="circled">work<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M168 14 C 96 4, 18 18, 10 54 C 2 92, 96 104, 170 100 C 246 96, 296 76, 290 46 C 284 16, 214 6, 140 12 C 110 14, 90 18, 76 24"/></svg></span></h1>
-      <div class="clock" aria-hidden="true"><small id="day">FRIDAY</small><time id="time">6:00<i>PM</i></time></div>
-      <p class="also quiet" id="also" aria-label="After six, it’s lifting, books, games, anime and people.">It’s also <span class="slot" id="slot" aria-hidden="true"></span></p>
+    <div class="copy" id="copy">
+      <h1 id="hl"><span class="lead" id="lead">Life is more than</span> <span class="circled" id="work">work<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M168 14 C 96 4, 18 18, 10 54 C 2 92, 96 104, 170 100 C 246 96, 296 76, 290 46 C 284 16, 214 6, 140 12 C 110 14, 90 18, 76 24"/></svg></span></h1>
+      <p class="life" id="life" aria-label="It’s also lifting, books, games, anime and people."><span style="--c:#ffd65a">Lifting</span><span style="--c:#f1dcb4">Books</span><span style="--c:#ff8a5c">Games</span><span style="--c:#ff8a2a">Anime</span><span style="--c:#ffb894">People</span></p>
     </div>
     <span class="cue">SCROLL</span>
    </div>
@@ -503,37 +482,26 @@
   })
 
 
-  // ---- Opening: "It's also …" cycles through the chapters once the circle has drawn.
+  // ---- Opening: "work" starts giant and shrinks into its place in the headline (measured, then played back by scroll).
   let api = null, heroY = 0
-  const LIFE = [
-    // [word, colour (from the chapter's light), picture, picture focus]
-    ['lifting', '#ffd65a', 'url(./site/img/stack/blob-lifting.jpg)', '50% 45%'],
-    ['books', '#f1dcb4', 'url(./site/img/stack/blob-books.jpg)', '50% 50%'],
-    ['games', '#ff8a5c', 'url(./site/img/stack/blob-games.jpg)', '50% 50%'],
-    ['anime', '#ff8a2a', 'url(./site/img/stack/blob-anime.jpg)', '50% 50%'],
-    ['people', '#ffb894', 'url(./site/img/stack/blob-people.jpg)', '50% 45%'],
-  ]
-  const slot = $('slot')
-  slot.innerHTML = LIFE.map(([w, c, img, pos], k) => `<span class="w${k ? '' : ' now'}" style="--c:${c};--img:${img};--pos:${pos}">${w}<span class="blob"></span></span>`).join('')
-  const words = [...slot.children]
-  const fit = el => { slot.style.width = `${el.offsetWidth}px` }
-  addEventListener('load', () => fit(slot.querySelector('.now'))); fit(words[0])
-  // Scroll runs the clock from Friday 6 PM; each stop shows its chapter. [minutes from Friday 00:00, night 0–1]
-  const STOPS = [[18 * 60, 0], [18 * 60 + 30, .15], [20 * 60, .4], [21 * 60 + 30, .72], [23 * 60 + 30, 1], [44 * 60, .6]]
-  let shown = 0, stopAt = 0, clockText = ''
-  const show = n => {
-    if (n === shown) return
-    const prev = words[shown], next = words[n]
-    prev.classList.remove('now'); prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 600)
-    next.classList.add('now'); fit(next); shown = n
+  const lead = $('lead'), work = $('work'), hl = $('hl'), lifeWords = [...$('life').children]
+  let flip = null
+  const measure = () => {
+    lead.style.transform = work.style.transform = $('copy').style.transform = ''
+    const f = $('ofr').getBoundingClientRect(), W = f.width, Hh = f.height
+    const wr = work.getBoundingClientRect(), lr = lead.getBoundingClientRect()
+    // Start: "work" as wide as most of the screen, a little below centre; the lead-in sits just above it.
+    const S = Math.min(W * .8 / wr.width, Hh * .5 / wr.height)
+    const wy = f.top + Hh * .56, top = wy - wr.height * S * .36
+    const L = 1.15
+    flip = {
+      S, L,
+      w: [f.left + W / 2 - (wr.left + wr.width / 2), wy - (wr.top + wr.height / 2)],
+      l: [f.left + W / 2 - (lr.left + lr.width / 2), top - lr.height * L / 2 - 14 - (lr.top + lr.height / 2)],
+    }
   }
-  const setClock = m => {
-    m = Math.round(m / 5) * 5
-    const h = Math.floor(m / 60) % 24, mm = m % 60
-    const t = `${h % 12 || 12}:${String(mm).padStart(2, '0')}<i>${h < 12 ? 'AM' : 'PM'}</i>`
-    if (t === clockText) return
-    clockText = t; $('time').innerHTML = t; $('day').textContent = m >= 24 * 60 ? 'SATURDAY' : 'FRIDAY'
-  }
+  measure(); document.fonts?.ready.then(() => { measure(); onScroll(scrollY) })
+  addEventListener('resize', () => { measure(); onScroll(scrollY) })
 
   const lights = Object.fromEntries([...document.querySelectorAll('.set .light')].map(l => [l.dataset.for, l]))
   const zones = [...document.querySelectorAll('[data-light]')]
@@ -555,11 +523,9 @@
     const sr = scenes.map(s => s.getBoundingClientRect())
     const orr = opening.getBoundingClientRect()
     const op = clamp(-orr.top / (orr.height - H))
-    // Opening: five legs between six stops; each leg holds, then the clock runs to the next stop.
-    const pos = Math.min(5, op / .9 * 5), seg = Math.min(4, Math.floor(pos))
-    const run = easeIO(clamp((pos - seg - .3) / .5))
-    const [m0, n0] = STOPS[seg], [m1, n1] = STOPS[seg + 1]
-    const leave = clamp((op - .92) / .08)
+    // Opening: "work" shrinks into the headline, then the five words rise in, one after another.
+    const t = reduce ? 1 : easeIO(clamp(op / .42))
+    const leave = reduce ? 0 : clamp((op - .9) / .1)
     // Which scene owns the middle of the screen sets the light.
     let owner = current
     zr.forEach((r, i) => { if (r.top <= H * .5 && r.bottom > H * .5) owner = zones[i].dataset.light })
@@ -602,10 +568,16 @@
     })
     lastY = y
     if (orr.bottom > 0) {
-      setClock(m0 + (m1 - m0) * run)
-      ofr.style.setProperty('--n', ((n0 + (n1 - n0) * run) * (1 - leave)).toFixed(3))
-      const at = run > .5 ? seg + 1 : seg
-      if (at !== stopAt) { stopAt = at; $('also').classList.toggle('quiet', !at); if (at) show(at - 1) }
+      if (flip) {
+        const k = 1 - t, sw = Math.pow(flip.S, k), sl = 1 + (flip.L - 1) * k
+        work.style.transform = t < 1 ? `translate(${(flip.w[0] * k).toFixed(1)}px, ${(flip.w[1] * k).toFixed(1)}px) scale(${sw.toFixed(4)})` : ''
+        lead.style.transform = t < 1 ? `translate(${(flip.l[0] * k).toFixed(1)}px, ${(flip.l[1] * k).toFixed(1)}px) scale(${sl.toFixed(4)})` : ''
+      }
+      hl.classList.toggle('landed', t > .96)
+      lifeWords.forEach((el, j) => {
+        const e = reduce ? 1 : ease(clamp((op - .4 - j * .07) / .18))
+        el.style.opacity = e.toFixed(3); el.style.transform = `translate3d(0, ${((1 - e) * 50).toFixed(1)}px, 0)`
+      })
       copy.style.opacity = (1 - leave).toFixed(3)
       copy.style.transform = `translate3d(0, ${(-leave * 60).toFixed(1)}px, 0)`
     }
