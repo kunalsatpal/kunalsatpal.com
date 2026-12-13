@@ -82,14 +82,14 @@
   .pair .stage .phone { height: 94%; top: 60%; }
   .stage.wide-phone .phone { height: 104%; top: 62%; }
   .stage.nba .screen { width: 70%; top: 60%; }
-  .meta { padding: 26px 6px 0; max-width: 760px; }
-  .when { color: var(--mint); font-size: 15px; }
-  .meta h3 { margin-top: 8px; font: 700 clamp(28px, 3vw, 42px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.025em; }
-  .meta p { margin-top: 12px; color: var(--muted); font-size: 18px; }
-  .chips { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .chips span { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); }
-  .read, .soon { display: inline-block; margin-top: 18px; font-size: 17px; }
-  .read:hover { color: var(--mint); } .soon { color: var(--faint); }
+  /* Three steps under each set: a quiet mint meta line, one dominant title (the link), one muted line carrying the number. */
+  .meta { padding: 24px 6px 0; max-width: 760px; }
+  .when { display: block; color: var(--mint); font-size: 15px; }
+  .meta h3 { margin-top: 6px; font: 700 clamp(28px, 3vw, 42px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.025em; }
+  .pair .meta h3 { font-size: clamp(26px, 2.3vw, 32px); }
+  .meta h3 .go { position: relative; left: 0; color: var(--faint); font-weight: 400; transition: left .4s cubic-bezier(.2,.8,.2,1), color .3s; }
+  .case:has(a:hover) .go { color: var(--mint); left: 6px; }
+  .meta p { margin-top: 10px; color: var(--muted); font-size: 18px; }
 
   .logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 40px; align-items: center; margin-top: 10px; }
   .logos img { width: 100%; max-width: 220px; justify-self: center; filter: grayscale(1) brightness(0) invert(1); opacity: .55; transition: opacity .3s; }
@@ -139,7 +139,7 @@
     section { padding: 110px 20px 0; }
     .results, .pair, .logos { grid-template-columns: 1fr 1fr; } .results > div:last-child { grid-column: span 2; }
     .big { font-size: 52px; }
-    .pair { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; row-gap: 72px; }
     .case > .stage { aspect-ratio: 4 / 3.4; }
     .stage.nba .screen { width: 92%; }
     .writing li a { grid-template-columns: 56px 1fr; } .writing .wt { width: 56px; height: 44px; } .writing span { display: none; }
@@ -201,10 +201,8 @@
       <img class="prop screen" src="./site/cases/media/nba/final-view.jpg" alt="The redesigned CareHub member view" loading="lazy" />
       <span class="vignette"></span>
     </a>
-    <div class="meta"><span class="when">Hinge Health · 2023 – now</span><h3>Designing for holistic care</h3>
-      <p>Redesigning CareHub around the member, with AI that helps clinicians understand them.</p>
-      <div class="chips"><span>~6% less time per profile</span><span>AI summaries</span></div>
-      <a class="read" href="./cinematic-case.html?c=nba">Read case study →</a></div>
+    <div class="meta"><span class="when">Hinge Health · 2023 – now</span><h3><a href="./cinematic-case.html?c=nba">Designing for holistic care&nbsp;<span class="go" aria-hidden="true">→</span></a></h3>
+      <p>A member-first CareHub, saving care teams 220 hrs a day</p></div>
   </article>
 
   <article class="case">
@@ -214,10 +212,8 @@
       <img class="prop phone" src="./site/cases/media/phone_promo.png" alt="GoFood promo page" loading="lazy" />
       <span class="vignette"></span>
     </a>
-    <div class="meta"><span class="when">Gojek · GoFood · 2022 – 2023</span><h3>Solving for promo discovery</h3>
-      <p>Streamlining the promo journey, leading to 4% incremental conversions and 5× ad revenue.</p>
-      <div class="chips"><span>4% session conversions</span><span>5× ad revenue</span></div>
-      <a class="read" href="./cinematic-case.html?c=promo">Read case study →</a></div>
+    <div class="meta"><span class="when">Gojek · GoFood · 2022 – 2023</span><h3><a href="./cinematic-case.html?c=promo">Solving for promo discovery&nbsp;<span class="go" aria-hidden="true">→</span></a></h3>
+      <p>A rebuilt promo journey that lifted ad revenue 5×</p></div>
   </article>
 
   <div class="pair">
@@ -228,9 +224,8 @@
         <img class="prop phone" src="./site/cases/media/phone_Fitclub.png" alt="Fitclub V2 rewards" loading="lazy" />
         <span class="vignette"></span>
       </a>
-      <div class="meta"><span class="when">Cult.fit · 2019</span><h3>Designing for user engagement</h3>
-        <p>Fitclub V2, a loyalty program built to lift retention and cross-sell products.</p>
-        <a class="read" href="./cinematic-case.html?c=Fitclub">Read case study →</a></div>
+      <div class="meta"><span class="when">Cult.fit · 2019</span><h3><a href="./cinematic-case.html?c=Fitclub">Designing for user engagement&nbsp;<span class="go" aria-hidden="true">→</span></a></h3>
+        <p>Fitclub V2, a loyalty program for retention and cross-sell</p></div>
     </article>
     <article class="case">
       <a class="stage p-cart" href="./cinematic-case.html?c=cart_abandonment" aria-label="Solving for cart abandonment">
@@ -239,10 +234,8 @@
         <img class="prop phone" src="./site/cases/media/phone_cart_abandonment.png" alt="Cart reminder on the Cult.fit home" loading="lazy" />
         <span class="vignette"></span>
       </a>
-      <div class="meta"><span class="when">Cult.fit · Team Wellness</span><h3>Solving for cart abandonment</h3>
-        <p>Designing to bring people back on day two and after, once they've left a cart behind.</p>
-        <div class="chips"><span>0.8% view-to-purchase</span><span>40× the banners it replaced</span></div>
-        <a class="read" href="./cinematic-case.html?c=cart_abandonment">Read case study →</a></div>
+      <div class="meta"><span class="when">Cult.fit · Team Wellness</span><h3><a href="./cinematic-case.html?c=cart_abandonment">Solving for cart abandonment&nbsp;<span class="go" aria-hidden="true">→</span></a></h3>
+        <p>A cart reminder that converts 40× better than banners</p></div>
     </article>
   </div>
 </section>
