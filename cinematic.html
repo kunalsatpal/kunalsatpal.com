@@ -101,6 +101,21 @@
   .writing .wt img { width: 100%; height: 100%; object-fit: contain; }
   .writing .wt svg { width: 26px; height: auto; }
 
+  /* ---------- I experiment: every version of the portfolio, each a screenshot standing in its own light ---------- */
+  .builds-sec h2 { font: 700 clamp(40px, 5.6vw, 84px)/1.05 "Inter Tight", sans-serif; letter-spacing: -0.035em; margin-top: 4px; }
+  .builds-sec h2 em { font-style: normal; color: var(--mint); }
+  .builds { display: grid; grid-template-columns: repeat(6, 1fr); gap: 56px 28px; margin-top: 56px; text-align: left; }
+  .build { grid-column: span 2; display: block; }
+  .build.feature { grid-column: span 3; }
+  .build .stage { aspect-ratio: 16 / 10; }
+  .build .screen { width: 78%; top: 55%; }
+  .build h3 { margin-top: 20px; padding: 0 6px; font: 600 clamp(22px, 2vw, 28px)/1.2 "Inter Tight", sans-serif; letter-spacing: -0.02em; transition: color .3s; }
+  .build h3 i { font-style: normal; color: var(--faint); font-weight: 400; }
+  .build p { margin-top: 6px; padding: 0 6px; color: var(--muted); font-size: 17px; }
+  .build:hover h3, .build:focus-visible h3 { color: var(--mint); }
+  .build:hover .light::before { --zoom: 1.08; --drift: -16px; }
+  .build:hover .screen { transform: translate(-50%, calc(-50% - 10px)) perspective(1600px) rotateX(4deg) rotateZ(0deg) scale(1.03); }
+
   /* ---------- Life ---------- */
   /* A short teaser bento: four tiles, a picture and a title each. The About page has the full story. */
   .life { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 14px; margin-top: 10px; text-align: left;
@@ -128,6 +143,8 @@
     .case > .stage { aspect-ratio: 4 / 3.4; }
     .stage.nba .screen { width: 92%; }
     .writing li a { grid-template-columns: 56px 1fr; } .writing .wt { width: 56px; height: 44px; } .writing span { display: none; }
+    .builds { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; } .build, .build.feature { grid-column: auto; }
+    .build h3 { margin-top: 16px; } .build p { font-size: 16px; }
     .life { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 140px 140px; gap: 10px; grid-template-areas: "people people" "lift books" "lift games"; }
     .pic.lift { font-size: 56px; } .pic.stack img { height: 72px; } .tile h4 { font-size: 15px; padding: 10px 4px 4px; }
   }
@@ -143,7 +160,7 @@
     <svg viewBox="0 0 33 31" aria-hidden="true"><rect y="1.09" width="7.68" height="28.36" rx="1.4" fill="currentColor"/><path fill="currentColor" d="M31.24.92c.77 0 1.4.63 1.4 1.4v25.52c0 .77-.63 1.4-1.4 1.4h-6.1c-.27 0-.52-.11-.7-.31L12.18 15.08 24.44 1.22c.18-.19.43-.3.7-.3z"/></svg>
     KUNAL SATPAL
   </a>
-  <div class="links"><a href="#work">Work</a><a class="wide-only" href="#writing">Writing</a><a href="./cinematic-about.html">About</a><a class="wide-only" href="https://kunalsatpal.com/kunalsatpal_resume.pdf" target="_blank" rel="noopener">Resume ↗</a><a class="cta" href="mailto:kunalsatpal1@gmail.com">Say hello</a></div>
+  <div class="links"><a href="#work">Work</a><a class="wide-only" href="#builds">Experiments</a><a class="wide-only" href="#writing">Writing</a><a href="./cinematic-about.html">About</a><a class="wide-only" href="https://kunalsatpal.com/kunalsatpal_resume.pdf" target="_blank" rel="noopener">Resume ↗</a><a class="cta" href="mailto:kunalsatpal1@gmail.com">Say hello</a></div>
 </nav>
 
 <header class="hero" id="hero">
@@ -227,6 +244,33 @@
         <div class="chips"><span>0.8% view-to-purchase</span><span>40× the banners it replaced</span></div>
         <a class="read" href="./cinematic-case.html?c=cart_abandonment">Read case study →</a></div>
     </article>
+  </div>
+</section>
+
+<section class="wide builds-sec" id="builds">
+  <span class="label">I experiment<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M52 3 C 22 2, 3 10, 3 21 C 3 33, 28 38, 52 37 C 78 36, 97 30, 97 19 C 97 8, 76 3, 46 4"/></svg></span>
+  <h2>I <em>build</em> what I design.</h2>
+  <div class="builds">
+    <a class="build feature" href="https://kunalsatpal.com/career-map/" target="_blank" rel="noopener">
+      <span class="stage p-amber"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/map.jpg" alt="The map of the work, opening on its title" loading="lazy" /><span class="vignette"></span></span>
+      <h3>Map of the work <i>↗</i></h3><p>My career as a Marauder's Map, drawn in raw WebGL2.</p>
+    </a>
+    <a class="build feature" href="./universe.html">
+      <span class="stage p-pibit"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/universe.jpg" alt="The universe portfolio's opening" loading="lazy" /><span class="vignette"></span></span>
+      <h3>Universe</h3><p>Each project a planet, flown to as you scroll.</p>
+    </a>
+    <a class="build" href="#hero">
+      <span class="stage p-violet"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/cinematic.jpg" alt="This site's opening" loading="lazy" /><span class="vignette"></span></span>
+      <h3>Cinematic</h3><p>You're on it. Studio light, WebGPU shaders.</p>
+    </a>
+    <a class="build" href="https://kunalsatpal.com/home.html" target="_blank" rel="noopener">
+      <span class="stage p-sky"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/classic.jpg" alt="The classic portfolio's home" loading="lazy" /><span class="vignette"></span></span>
+      <h3>Classic <i>↗</i></h3><p>Where it began, hand-coded in 2018.</p>
+    </a>
+    <a class="build" href="./cinematic-case.html?c=portfolio">
+      <span class="stage p-mint"><span class="light"></span><span class="grain"></span><img class="prop screen" src="./site/img/builds/case.jpg" alt="The portfolio case study" loading="lazy" /><span class="vignette"></span></span>
+      <h3>The case study</h3><p>My portfolio, version by version.</p>
+    </a>
   </div>
 </section>
 
@@ -344,7 +388,7 @@
   // ---------- Many hats: a bento grid, each tile a hat and its proof ----------
   mountHats(document.getElementById('hp'))
 
-  boot({ onScroll, revealSelector: 'section > *, .case, .tile' })
+  boot({ onScroll, revealSelector: 'section > *, .case, .tile, .build' })
 </script>
 </body>
 </html>
